@@ -85,9 +85,9 @@ A Solr `range` facet starts where it is told, while OpenSearch aligns `1w` bucke
 
 Verified by running every translated request against OpenSearch 3.10.0 and Solr 10.1.0 on the same 998,872 documents (`--test-mode` corpus) and comparing the answers:
 
-* `significant_terms` operations return the same terms in a different order and with different scores, because the two engines use different significance heuristics.
+* `significant_terms` operations are a `terms` facet sorted by `relatedness`. Where both engines return a term its document count is the same, but OpenSearch returns only the terms it finds significant and Solr returns every term of the bucket (on a 990-document sample 110 buckets against 172, and no bucket at all in OpenSearch for five of six `TMAX` ranges), and the two score and order terms differently.
 * `geohash_grid` is a `heatmap` facet on the spatial field, so cells follow Solr's grid rather than geohash cells at the edges. Precision 3 or less is supported; `geotile_grid` up to precision 4 is one `query` facet per tile.
-* An average over an empty bucket is `null` in Solr and `0.0` in OpenSearch.
+* An average over a bucket whose documents have no value is `0.0` in Solr and `null` in OpenSearch (`min` and `max` are left out by Solr, `sum` is `0.0` in both).
 * `top_hits` and `top_metrics` inside a bucket are a nested `terms` facet on the document id (or on the sort field) with `limit` set to the requested size. When several documents tie on the sort value, which one is returned depends on index order.
 * Three `auto_date_histogram` operations and `last_max_temp_per_station_top_metrics_10_sort_by` (sorting stations by a `top_metrics` value) are not part of this workload; Solr has no facet that sorts buckets by a value taken from another document.
 
