@@ -51,6 +51,8 @@ docker run -d -p 8983:8983 \
 | `polygon` | points inside a six-corner polygon over Western Europe |
 | `bbox` | points inside a box (48°N to 61°N, 0.1°W to 15°E) |
 
+Both queries use `distErrPct=0`. On the full corpus Solr returns a few points more than OpenSearch Benchmark's `geo_shape` query on OpenSearch (11 of 11.5 million for `polygon`, 16 of 12.4 million for `bbox`): points on the query edge or less than 5e-7 degrees (about 5 cm) outside it, which Solr's `Intersects` includes.
+
 ## Parameters
 
 Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON file.
