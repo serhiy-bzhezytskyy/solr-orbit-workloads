@@ -51,7 +51,13 @@
           "gap": 1,
           "mincount": 1,
           "start": 0,
-          "end": 50
+          "end": 50,
+          "facet": {
+            "total_amount_stats_min": "min(total_amount)",
+            "total_amount_stats_max": "max(total_amount)",
+            "total_amount_stats_sum": "sum(total_amount)",
+            "total_amount_stats_avg": "avg(total_amount)"
+          }
         }
       }
     }
