@@ -89,6 +89,7 @@ Verified by running every translated request against OpenSearch 3.10.0 and Solr 
 * `geohash_grid` is a `heatmap` facet on the spatial field, so cells follow Solr's grid rather than geohash cells at the edges. Precision 3 or less is supported; `geotile_grid` up to precision 4 is one `query` facet per tile.
 * An average over a bucket whose documents have no value is `0.0` in Solr and `null` in OpenSearch (`min` and `max` are left out by Solr, `sum` is `0.0` in both).
 * `top_hits` and `top_metrics` inside a bucket are a nested `terms` facet on the document id (or on the sort field) with `limit` set to the requested size. When several documents tie on the sort value, which one is returned depends on index order.
+* `last_max_temp_top_hits` and `last_max_temp_top_metrics` are the same request in Solr: a search sorted by `date desc` with `limit 1`, because Solr has no `top_metrics` aggregation (OpenSearch 3.10.0 has none either and refuses the original with HTTP 400). Their body is identical, so the second one measures the same thing as the first. 154 documents share the latest date, so the document returned is one of them and differs between the engines.
 * Three `auto_date_histogram` operations and `last_max_temp_per_station_top_metrics_10_sort_by` (sorting stations by a `top_metrics` value) are not part of this workload; Solr has no facet that sorts buckets by a value taken from another document.
 
 ## Sample output
