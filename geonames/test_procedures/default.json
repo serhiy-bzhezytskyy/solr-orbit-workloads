@@ -205,6 +205,15 @@
       ]
     },
     {
+      "name": "append-fast-with-conflicts",
+      "description": "Indexes the whole document corpus using a setup that will lead to a larger indexing throughput than the default settings. Benchmark will produce duplicate ids in 25% of all documents (not configurable) so we can simulate a scenario with appends most of the time and some updates in between.",
+      "schedule": [
+        {% with configset_path="configsets/geonames_fast", configset_name="geonames_fast", num_shards=num_shards | default(6) %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    },
+    {
       "name": "relatedness",
       "description": "Indexes the whole document corpus using Solr default settings. Document ids are unique so all index operations are append only.",
       "schedule": [
