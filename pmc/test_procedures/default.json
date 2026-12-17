@@ -130,12 +130,12 @@
       "name": "append-fast-with-conflicts",
       "description": "Indexes the whole document corpus using a setup that will lead to a larger indexing throughput than the default settings. Solr Benchmark will produce duplicate ids in 25% of all documents (not configurable) so we can simulate a scenario with appends most of the time and some updates in between.",
       "schedule": [
-        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
+        {% with configset_name="pmc_fast" %}{{ benchmark.collect(parts="../common_operations/delete_index.json") }},{% endwith %}
         {% with default_index_settings={
           "index.refresh_interval": "30s",
           "index.number_of_shards": number_of_shards | default(6),
           "index.translog.flush_threshold_size": "4g"
-        } %}
+        }, configset_path="configsets/pmc_fast", configset_name="pmc_fast", num_shards=num_shards | default(6) %}
         {{ benchmark.collect(parts="../common_operations/create_index.json") }},
         {% endwith %}
         {% with default_index_settings={}, collection_name="pmc" %}

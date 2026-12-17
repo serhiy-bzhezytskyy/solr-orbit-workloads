@@ -5,7 +5,7 @@
       "schedule": [
         
         {
-          "operation": {"operation-type": "delete-collection", "collection": "treccovid", "delete-configset": true, "ignore-missing": true}
+          "operation": {"operation-type": "delete-collection", "collection": "treccovid", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
         },
         
         
@@ -15,7 +15,7 @@
         {% with default_index_settings={
           "index.refresh_interval": "5s",
           "index.translog.flush_threshold_size": "1g"
-        } %}
+        }, configset_path="configsets/treccovid_fast", configset_name="treccovid_fast" %}
         {{ benchmark.collect(parts="../common_operations/create_index.json") }},
         {% endwith %}
         {% with default_index_settings={}, collection_name="treccovid" %}

@@ -53,7 +53,7 @@
           "index.refresh_interval": "30s",
           "index.number_of_shards": number_of_shards | default(6),
           "index.translog.flush_threshold_size": "4g"
-        }, collection_name="osmgeopoints" %}
+        }, collection_name="osmgeopoints", configset_path="configsets/osmgeopoints_fast", configset_name="osmgeopoints_fast", num_shards=num_shards | default(6) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
         {% endwith %}
       ]
