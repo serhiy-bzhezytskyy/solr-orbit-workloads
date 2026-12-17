@@ -212,13 +212,13 @@
       "facet": {
         "matrix_count": "countvals(size)",
         "matrix_sum_size": "sum(size)",
-        "matrix_sum2_size": "sum(mul(size,size))",
-        "matrix_sum3_size": "sum(mul(size,mul(size,size)))",
-        "matrix_sum4_size": "sum(mul(mul(size,size),mul(size,size)))",
+        "matrix_sum2_size": "sum(pow(size,2))",
+        "matrix_sum3_size": "sum(pow(size,3))",
+        "matrix_sum4_size": "sum(pow(size,4))",
         "matrix_sum_status": "sum(status)",
-        "matrix_sum2_status": "sum(mul(status,status))",
-        "matrix_sum3_status": "sum(mul(status,mul(status,status)))",
-        "matrix_sum4_status": "sum(mul(mul(status,status),mul(status,status)))",
+        "matrix_sum2_status": "sum(pow(status,2))",
+        "matrix_sum3_status": "sum(pow(status,3))",
+        "matrix_sum4_status": "sum(pow(status,4))",
         "matrix_sumprod_size_status": "sum(mul(size,status))"
       }
     },

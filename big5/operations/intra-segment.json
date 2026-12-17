@@ -188,13 +188,13 @@
       "facet": {
         "matrix_count": "countvals(metrics_size)",
         "matrix_sum_metrics_size": "sum(metrics_size)",
-        "matrix_sum2_metrics_size": "sum(mul(metrics_size,metrics_size))",
-        "matrix_sum3_metrics_size": "sum(mul(metrics_size,mul(metrics_size,metrics_size)))",
-        "matrix_sum4_metrics_size": "sum(mul(mul(metrics_size,metrics_size),mul(metrics_size,metrics_size)))",
+        "matrix_sum2_metrics_size": "sum(pow(metrics_size,2))",
+        "matrix_sum3_metrics_size": "sum(pow(metrics_size,3))",
+        "matrix_sum4_metrics_size": "sum(pow(metrics_size,4))",
         "matrix_sum_metrics_tmin": "sum(metrics_tmin)",
-        "matrix_sum2_metrics_tmin": "sum(mul(metrics_tmin,metrics_tmin))",
-        "matrix_sum3_metrics_tmin": "sum(mul(metrics_tmin,mul(metrics_tmin,metrics_tmin)))",
-        "matrix_sum4_metrics_tmin": "sum(mul(mul(metrics_tmin,metrics_tmin),mul(metrics_tmin,metrics_tmin)))",
+        "matrix_sum2_metrics_tmin": "sum(pow(metrics_tmin,2))",
+        "matrix_sum3_metrics_tmin": "sum(pow(metrics_tmin,3))",
+        "matrix_sum4_metrics_tmin": "sum(pow(metrics_tmin,4))",
         "matrix_sumprod_metrics_size_metrics_tmin": "sum(mul(metrics_size,metrics_tmin))"
       }
     },
