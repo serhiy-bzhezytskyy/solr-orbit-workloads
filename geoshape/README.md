@@ -70,6 +70,10 @@ Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON 
 | `max_segments` | | Target segment count for the optimize step |
 | `polygon_search_clients`, `polygon_target_throughput`, `polygon_iterations`, `polygon_warmup_iterations` | per operation | Search settings of `polygon`; `bbox_*` for `bbox` |
 
+## Run time of the polygons
+
+Solr indexes a polygon in time proportional to its number of vertices. The 1,000 polygons of the test-mode file have 896,226 vertices between them (median 143, largest 26,807), and one request of 100 polygons took between 28 s and 359 s on one client. The default client timeout is 60 s, so a run with the defaults loses the batches that take longer (958 to 996 of 1,000 documents in three runs) and the commits behind them fail. Run it with `--client-options=timeout:3600`: all tasks end with error rate 0 % and the three collections hold 1,000 documents each.
+
 ## How the answers were checked
 
 OpenSearch 3.10.0 with a `geo_shape` field and Solr 10.1.0 holding the same documents, the set of matching documents compared by id. Sampled documents, `polygon` and `bbox`: 9,973 polygons (2,502 and 2,703 matches) and 4,973 multilinestrings (1,716 and 1,815) gave the same ids, and the 199,688 lines the same ids except for the extra shapes of the prefix tree described above. Through the runner (`--test-mode`, the three 1,000-document corpora) both operations returned 1,336 and 1,367 documents over the three collections, the counts OpenSearch gives for the same files. Only the default relation (intersects) was compared; other relations and polygons with holes are not translated.
