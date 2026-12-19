@@ -3,7 +3,15 @@
     "operation-type": "bulk-index",
     "bulk-size": {{bulk_size | default(500)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
-    "update-handler": "update/json/docs"
+    "update-handler": "update/json/docs",
+    "zoneless-date-fields": [
+      "@timestamp",
+      "ingested"
+    ],
+    "coerce-integer-fields": [
+      "size",
+      "tmin"
+    ]
   },
   {
     "name": "match-all",
@@ -513,12 +521,14 @@
           "type": "terms",
           "field": "process_name",
           "sort": "count desc",
+          "refine": true,
           "limit": -1,
           "facet": {
             "t1": {
               "type": "terms",
               "field": "cloud_region",
               "sort": "count desc",
+              "refine": true,
               "limit": 10
             }
           }

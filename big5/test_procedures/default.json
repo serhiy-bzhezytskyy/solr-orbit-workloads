@@ -8,6 +8,7 @@
     {{ benchmark.collect(parts="common/big5-schedule.json") }}
   ]
 },
+
 {
   "name": "test",
   "default": false,

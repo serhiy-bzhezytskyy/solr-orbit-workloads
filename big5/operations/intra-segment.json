@@ -273,12 +273,14 @@
           "type": "terms",
           "field": "process_name",
           "sort": "count desc",
+          "refine": true,
           "limit": -1,
           "facet": {
             "t1": {
               "type": "terms",
               "field": "cloud_region",
               "sort": "count desc",
+              "refine": true,
               "limit": 10
             }
           }
