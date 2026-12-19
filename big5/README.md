@@ -92,6 +92,8 @@ The operations are defined in `operations/default.json`, `operations/intra-segme
 | Terms | `keyword-terms`, `keyword-terms-low-cardinality`, `multi_terms-keyword`, `composite-terms`, `composite_terms-keyword`, `cardinality-facet-*`, `field-collapsing-*` | `cardinality` is `hll()`; collapsing is Solr's grouping |
 | Significant terms | `terms-significant-1`, `terms-significant-2` | Defined; no test procedure schedules them |
 
+`intra-percentiles-facet` is `percentile(metrics_size, ...)` and `intra-percentile-ranks-facet` counts the documents at or below each value instead of returning a percent; the percent is the count divided by `countvals`. The ranks 100, 500 and 1000 of the original are below the smallest `metrics.size` (1,001), so they return 0 on both engines. Both engines approximate with a t-digest, with different classes: on the 1,330-document sample the 99th percentile is 5,359 exactly, 5,370 in Solr and 5,557 in OpenSearch, and ranks inside the data's range differ from the exact value by up to 0.3 points in OpenSearch.
+
 Not in this workload: the two `auto_date_histogram` operations (Solr's range facet takes its interval in the
 request, so they would measure a different thing), `top_hits` under `terms`, and the gRPC procedure (Solr has no
 gRPC front end for requests). The PPL queries are the operations of `sql`.

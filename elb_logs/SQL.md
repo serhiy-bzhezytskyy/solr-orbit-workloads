@@ -12,7 +12,7 @@ Both need `SOLR_MODULES=sql` on the node.
 * Solr answers `200` with an `EXCEPTION` row in the body when it refuses a statement, so the error rate of a run does not show a refused request. Read the rows.
 * `like` in Solr SQL is case-sensitive and in PPL it is not: the requests that use it are streaming expressions with character classes (`t1-15`, `t1-17`).
 * Solr SQL ignores `OFFSET` without an error, and a streaming expression has no offset, so `t2-11` (`head 10 from 10000` over a grouped result) is left out.
-* Percentiles (`t1-18`, `t1-19`, `t1-20`, `t1-21`) are approximate in both engines and differ in method: on a group of a few dozen requests Solr interpolates toward the largest value.
+* Percentiles (`t1-18`, `t1-19`, `t1-20`, `t1-21`) are approximate in both engines and the two use different t-digest classes (Solr `AVLTreeDigest`, OpenSearch `MergingDigest`, both compression 100). On a large group they are close; on a small group of repeating values Solr's answer depends on the order the values reach the digest: for the 286 requests with status 404 the exact 95th percentile is 0.032, OpenSearch returns 0.0318 and Solr 0.0603, and loading the same file again can change Solr's value. Counts and averages are equal.
 * `t1-27` (`timechart` with the default limit of 10 series) lumps the rest into `OTHER` in OpenSearch; Solr keeps every status.
 * `t2-07` is `head 10` with no order: both engines return ten groups, not the same ten.
 * The sums of `t2-08` are streaming `add` and `mult`, not JSON-facet functions, which compute in 32 bits and lose digits above 16,777,216.
