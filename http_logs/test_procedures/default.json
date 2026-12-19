@@ -122,31 +122,31 @@
         },
         {
           "name": "force-merge-1-seg-logs-181998",
-          "operation": {"operation-type": "optimize", "collection": "logs-181998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-181998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-191998",
-          "operation": {"operation-type": "optimize", "collection": "logs-191998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-191998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-201998",
-          "operation": {"operation-type": "optimize", "collection": "logs-201998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-201998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-211998",
-          "operation": {"operation-type": "optimize", "collection": "logs-211998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-211998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-221998",
-          "operation": {"operation-type": "optimize", "collection": "logs-221998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-221998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-231998",
-          "operation": {"operation-type": "optimize", "collection": "logs-231998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-231998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-241998",
-          "operation": {"operation-type": "optimize", "collection": "logs-241998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-241998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "commit-after-force-merge-1-seg-logs-181998",
@@ -375,31 +375,31 @@
         },
         {
           "name": "force-merge-1-seg-logs-181998",
-          "operation": {"operation-type": "optimize", "collection": "logs-181998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-181998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-191998",
-          "operation": {"operation-type": "optimize", "collection": "logs-191998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-191998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-201998",
-          "operation": {"operation-type": "optimize", "collection": "logs-201998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-201998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-211998",
-          "operation": {"operation-type": "optimize", "collection": "logs-211998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-211998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-221998",
-          "operation": {"operation-type": "optimize", "collection": "logs-221998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-221998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-231998",
-          "operation": {"operation-type": "optimize", "collection": "logs-231998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-231998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-241998",
-          "operation": {"operation-type": "optimize", "collection": "logs-241998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "logs-241998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "commit-after-force-merge-1-seg-logs-181998",

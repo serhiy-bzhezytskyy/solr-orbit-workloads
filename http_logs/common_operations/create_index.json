@@ -5,7 +5,7 @@
       "collection": "logs-181998",
       {% if configset_suffix is defined %}"configset": "logs-181998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-181998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -15,7 +15,7 @@
       "collection": "logs-191998",
       {% if configset_suffix is defined %}"configset": "logs-191998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-191998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -25,7 +25,7 @@
       "collection": "logs-201998",
       {% if configset_suffix is defined %}"configset": "logs-201998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-201998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -35,7 +35,7 @@
       "collection": "logs-211998",
       {% if configset_suffix is defined %}"configset": "logs-211998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-211998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -45,7 +45,7 @@
       "collection": "logs-221998",
       {% if configset_suffix is defined %}"configset": "logs-221998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-221998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -55,7 +55,7 @@
       "collection": "logs-231998",
       {% if configset_suffix is defined %}"configset": "logs-231998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-231998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -65,6 +65,6 @@
       "collection": "logs-241998",
       {% if configset_suffix is defined %}"configset": "logs-241998{{ configset_suffix }}",{% endif %}"configset-path": "configsets/logs-241998{{ configset_suffix | default('') }}",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   }

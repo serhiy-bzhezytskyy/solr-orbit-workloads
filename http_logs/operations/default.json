@@ -4,9 +4,16 @@
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "http_logs",
+    "coerce-integer-fields": [
+      "size",
+      "status"
+    ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
-    }
+    },
+    "geo-point-fields": [
+      "location"
+    ]
   },
   {
     "name": "update",
@@ -18,9 +25,16 @@
     "conflict-probability": {{conflict_probability | default(25)}},
     "recency": {{recency | default(0)}},
     "corpora": "http_logs",
+    "coerce-integer-fields": [
+      "size",
+      "status"
+    ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
-    }
+    },
+    "geo-point-fields": [
+      "location"
+    ]
   },
   {
     "name": "match-all",
