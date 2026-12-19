@@ -44,8 +44,9 @@
   </fieldType>
 
   <!-- Spatial: lat/lon point -->
-  <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType" spatialContextFactory="JTS"
+  <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType" spatialContextFactory="JTS" validationRule="repairBuffer0"
              geo="true" distErrPct="0.025" maxDistErr="0.001" distanceUnits="kilometers" />
+
 
   <!-- Spatial: lat/lon point with doc values, beside the point field, for geo_bounding_box and geotile_grid -->
   <fieldType name="location_ll" class="solr.LatLonPointSpatialField" docValues="true" />
