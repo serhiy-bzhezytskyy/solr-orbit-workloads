@@ -44,8 +44,9 @@
   </fieldType>
 
   <!-- Spatial: lat/lon point -->
-  <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType" spatialContextFactory="JTS"
+  <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType" spatialContextFactory="JTS" validationRule="repairBuffer0"
              geo="true" distErrPct="0.025" maxDistErr="0.001" distanceUnits="kilometers" />
+
 
   <!-- Fields -->
   <!-- Required fields for SolrCloud -->
