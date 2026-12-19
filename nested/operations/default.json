@@ -6,6 +6,9 @@
     "zoneless-date-fields": [
       "creationDate",
       "date"
+    ],
+    "coerce-integer-fields": [
+      "answer_count"
     ]
   },
   {
