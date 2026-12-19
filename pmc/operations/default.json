@@ -2,7 +2,10 @@
     "name": "index-append",
     "operation-type": "bulk-index",
     "bulk-size": {{bulk_size | default(500)}},
-    "ingest-percentage": {{ingest_percentage | default(100)}}
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "coerce-integer-fields": [
+      "pmid"
+    ]
   },
   {
     "name": "index-update",
@@ -12,7 +15,10 @@
     "conflicts": "{{conflicts | default('random')}}",
     "on-conflict": "{{on_conflict | default('index')}}",
     "conflict-probability": {{conflict_probability | default(25)}},
-    "recency": {{recency | default(0)}}
+    "recency": {{recency | default(0)}},
+    "coerce-integer-fields": [
+      "pmid"
+    ]
   },
   {
     "name": "match-all",

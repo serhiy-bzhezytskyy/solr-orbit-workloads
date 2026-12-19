@@ -22,7 +22,10 @@
       "operation": {
         "operation-type": "bulk-index",
         "bulk-size": {{bulk_size | default(500)}},
-        "ingest-percentage": 50
+        "ingest-percentage": 50,
+        "coerce-integer-fields": [
+          "pmid"
+        ]
       },
       "warmup-time-period": 30,
       "clients": {{bulk_indexing_clients | default(8)}},
@@ -33,7 +36,7 @@
       "operation": {"operation-type": "commit", "collection": "pmc"}
     },
     {
-      "operation": {"operation-type": "optimize"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+      "operation": {"operation-type": "optimize", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
     },
     
     
@@ -45,7 +48,10 @@
             "operation": {
               "operation-type": "bulk-index",
               "bulk-size": {{bulk_size | default(500)}},
-              "ingest-percentage": 50
+              "ingest-percentage": 50,
+              "coerce-integer-fields": [
+                "pmid"
+              ]
             },
             "clients": {{bulk_indexing_clients | default(8)}},
             "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
