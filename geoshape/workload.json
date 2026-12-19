@@ -10,11 +10,11 @@
     },
     {
       "name": "osmmultilinestrings",
-      "configset-path": "configsets/osmlinestrings"
+      "configset-path": "configsets/osmmultilinestrings"
     },
     {
       "name": "osmpolygons",
-      "configset-path": "configsets/osmlinestrings"
+      "configset-path": "configsets/osmpolygons"
     }
   ],
   "corpora": [

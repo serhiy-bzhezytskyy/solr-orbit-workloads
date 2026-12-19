@@ -5,7 +5,7 @@
       "collection": "osmlinestrings",
       "configset-path": "configsets/osmlinestrings",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -15,7 +15,7 @@
       "collection": "osmmultilinestrings",
       "configset-path": "configsets/osmmultilinestrings",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   },
   {
@@ -25,6 +25,6 @@
       "collection": "osmpolygons",
       "configset-path": "configsets/osmpolygons",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   }
