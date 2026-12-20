@@ -128,6 +128,8 @@ class HybridComplexQueryParamSource(QueryParamSource):
     """
 
     def params(self):
+        if "sample" in self._params:
+            return HybridComplexAggsQueryParamSource.params(self)  # the same name serves the operation with aggregations, which samples
         body = json.loads(json.dumps(self._params["body"]))
         if self._texts:
             text = random.choice(self._texts)
@@ -169,8 +171,8 @@ class HybridComplexAggsQueryParamSource(QueryParamSource):
             queries["q0"]["lucene"]["query"] = 'text:"%s"~2^3.0' % phrase
             queries["q1"]["lucene"]["query"] = "text:(%s)^2.0" % fuzzy
             queries["q2"] = queries["q2"].partition("}")[0] + "}" + text
-            body["params"]["d0"] = '{!lucene df=text}"%s"~2' % phrase
-            body["params"]["d1"] = "{!lucene df=text}(%s)" % fuzzy
+            body["params"]["d0"] = '{!lucene}text:"%s"~2' % phrase
+            body["params"]["d1"] = "{!lucene}text:(%s)" % fuzzy
             body["params"]["d2"] = body["params"]["d2"].partition("}")[0] + "}" + text
         result = {"collection": self._params["collection"], "sample": sample, "body": body}
         if "cache" in self._params:
@@ -183,4 +185,3 @@ def register(registry):
     registry.register_param_source("neural-hybrid-search-source", HybridQueryParamSource)
     registry.register_param_source("neural-hybrid-search-complex-source", HybridComplexQueryParamSource)
     registry.register_param_source("neural-hybrid-search-bool-source", HybridBoolQueryParamSource)
-    registry.register_param_source("neural-hybrid-search-complex-aggs-source", HybridComplexAggsQueryParamSource)
