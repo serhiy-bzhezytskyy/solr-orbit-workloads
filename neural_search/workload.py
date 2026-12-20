@@ -106,8 +106,10 @@ class HybridBoolQueryParamSource(QueryParamSource):
         body = json.loads(json.dumps(self._params["body"]))
         if self._texts:
             text = random.choice(self._texts)
-            body["params"]["q0"] = "{!lucene df=text}(%s)" % " ".join(_escape(term) for term in text.split())
-            body["params"]["q1"] = body["params"]["q1"].partition("}")[0] + "}" + text
+            # the request is one query string: `(text:(words) _query_:"{!knn_text_to_vector ...}text")`; the local parameters are kept
+            local_params = re.search(r'_query_:"(\{![^}]*\})', body["query"]).group(1)
+            words = " ".join(_escape(term) for term in text.split())
+            body["query"] = '(text:(%s) _query_:"%s%s")' % (words, local_params, text.replace("\\", "\\\\").replace('"', '\\"'))
         result = {"collection": self._params["collection"], "body": body}
         if "cache" in self._params:
             result["cache"] = self._params["cache"]
