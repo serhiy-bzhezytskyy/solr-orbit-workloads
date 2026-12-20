@@ -11,7 +11,7 @@ Access logs of an Application Load Balancer: 56,048,585 documents (2.76 GB compr
 The queries need the `sql` module on the Solr node (`SOLR_MODULES=sql`).
 
 ```bash
-# Short check: indexes 1,000 documents and runs each of the 37 requests once
+# Short check: indexes 1,000 documents and runs each of the 38 requests once
 solr-orbit run \
   --pipeline=benchmark-only \
   --target-host=localhost:8983 \
@@ -32,7 +32,7 @@ solr-orbit run \
 | Name | Default | Description |
 |------|---------|-------------|
 | `append-no-conflicts-index-only` | ✓ | Indexes the whole corpus. No queries, so it needs no module. |
-| `sql` | | Indexes the corpus, then runs the 37 requests in `SQL.md`. |
+| `sql` | | Indexes the corpus, then runs the 38 requests in `SQL.md`. |
 | `sql-test` | | The same, with one iteration of each request: a short run to check the setup. |
 
 The upstream default runs the PPL queries and is left out, with `put-settings`.

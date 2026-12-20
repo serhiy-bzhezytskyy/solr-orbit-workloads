@@ -216,6 +216,13 @@
     "clients": 1
   },
   {
+    "operation": "t2-11-deep-pagination",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
     "operation": "t2-13-regex-alternation",
     "warmup-iterations": 1,
     "iterations": 1,

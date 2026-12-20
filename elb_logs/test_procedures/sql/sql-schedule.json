@@ -216,6 +216,13 @@
     "clients": {{ search_clients | default(1) }}
   },
   {
+    "operation": "t2-11-deep-pagination",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
     "operation": "t2-13-regex-alternation",
     "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
     "iterations": {{ test_iterations | default(100) | tojson }},
