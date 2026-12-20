@@ -147,8 +147,38 @@ class HybridComplexQueryParamSource(QueryParamSource):
         return result
 
 
+class HybridComplexAggsQueryParamSource(QueryParamSource):
+    """
+    The three lists of the hybrid request (the text as a phrase with slop 2, its words as a fuzzy match, the nearest vectors) pick
+    the sample, and the same three, without their boosts, are the domain of the two `filters` counts, which are not sampled.
+    A request that asks a query of the corpus keeps the words of more than two letters in the fuzzy list, as upstream does.
+    """
+
+    def params(self):
+        body = json.loads(json.dumps(self._params["body"]))
+        sample = json.loads(json.dumps(self._params["sample"]))
+        if self._texts:
+            text = random.choice(self._texts)
+            tokens = re.sub(r"[^a-zA-Z0-9\s]", "", text.lower()).split()
+            important = [word for word in dict.fromkeys(tokens) if len(word) > 2]
+            fuzzy = " ".join("%s~%d" % (_escape(term), _auto_fuzziness(term)) if _auto_fuzziness(term) else _escape(term) for term in important)
+            phrase = text.replace("\\", "\\\\").replace('"', '\\"')
+            queries = sample["request"]["queries"]
+            queries["q0"]["lucene"]["query"] = 'text:"%s"~2^3.0' % phrase
+            queries["q1"]["lucene"]["query"] = "text:(%s)^2.0" % fuzzy
+            queries["q2"] = queries["q2"].partition("}")[0] + "}" + text
+            body["params"]["d0"] = '{!lucene df=text}"%s"~2' % phrase
+            body["params"]["d1"] = "{!lucene df=text}(%s)" % fuzzy
+            body["params"]["d2"] = body["params"]["d2"].partition("}")[0] + "}" + text
+        result = {"collection": self._params["collection"], "sample": sample, "body": body}
+        if "cache" in self._params:
+            result["cache"] = self._params["cache"]
+        return result
+
+
 def register(registry):
     registry.register_param_source("neural-search-source", QueryParamSource)
     registry.register_param_source("neural-hybrid-search-source", HybridQueryParamSource)
     registry.register_param_source("neural-hybrid-search-complex-source", HybridComplexQueryParamSource)
     registry.register_param_source("neural-hybrid-search-bool-source", HybridBoolQueryParamSource)
+    registry.register_param_source("neural-hybrid-search-complex-aggs-source", HybridComplexAggsQueryParamSource)
