@@ -1,0 +1,35 @@
+  {
+    "operation": "stream-q19-user-minute-search",
+    "warmup-iterations": {{ warmup_iterations | default(0) | tojson }},
+    "iterations": {{ test_iterations | default(3) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.1) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q28-counter-url-length",
+    "warmup-iterations": {{ warmup_iterations | default(0) | tojson }},
+    "iterations": {{ test_iterations | default(3) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.1) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q29-referer-analysis",
+    "warmup-iterations": {{ warmup_iterations | default(0) | tojson }},
+    "iterations": {{ test_iterations | default(3) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.1) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q29-referer-min",
+    "warmup-iterations": {{ warmup_iterations | default(0) | tojson }},
+    "iterations": {{ test_iterations | default(3) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.1) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q40-traffic-source-analysis",
+    "warmup-iterations": {{ warmup_iterations | default(0) | tojson }},
+    "iterations": {{ test_iterations | default(3) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.1) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  }
