@@ -34,7 +34,7 @@ solr-orbit run \
 | `streaming-agg-clickbench` | | Indexes the corpus and runs the aggregation queries the upstream workload names streaming-eligible. |
 | `stream-clickbench` | | The four queries the conversion leaves out, as streaming expressions (`/stream`). It does not index: run it on a collection that is already loaded. |
 
-The upstream workload has more: two procedures that run the 43 queries as PPL, the piped query language of OpenSearch's SQL plugin, which Solr does not have, and a `clickbench-test` of the same. They are left out, and so is `put-settings`, the snapshot operations and `wait-for-recovery`. `dsl-clickbench` is the default here because the upstream default is the PPL one.
+The upstream workload has more: two procedures that run the 43 queries as PPL, the piped query language of OpenSearch's SQL plugin, which Solr does not have, and a `clickbench-test` of the same. The PPL procedures themselves are left out; their queries are here as Solr SQL in `sql-clickbench` (below), and so are `put-settings`, the snapshot operations and `wait-for-recovery` left out. `dsl-clickbench` is the default here because the upstream default is the PPL one.
 
 ## Queries
 
@@ -53,6 +53,18 @@ The 46 `dsl` operations upstream are ClickBench queries as the search requests t
 * `q28` and `q29` take the length as `sub(length(split(x,"")),1)`: `length` is for arrays, and `split(x,"")` has one element more than the string has characters. A string with a character above U+FFFF was not measured.
 * A field that a document lacks comes back from `rollup` as the string `NULL`; because empty strings are not loaded (above), `q19`, `q29` and `q40` group those documents under `NULL` where OpenSearch has `""`.
 * Solr answers a refused expression with `200` and an `EXCEPTION` row in the body, so the error rate of a run does not show a request that failed. Read the rows.
+
+## The PPL queries as Solr SQL
+
+`operations/sql.json` holds 33 of the 43 queries that the upstream PPL procedures run, written for Solr SQL (`GET /solr/<collection>/sql?stmt=...`, one `raw-request` each, procedure `sql-clickbench`). Each statement was run beside the original PPL query on OpenSearch 3.10.0 on the same 2,000,000 documents: 24 return the same rows, 5 differ only in a distinct count (`COUNT(DISTINCT ...)` and `dc` are both estimates, as for the DSL operations), 1 returns the same counts for other members at a tie, and 3 differ in what `LIKE` means. A refused expression is answered with HTTP 200 and an `EXCEPTION` tuple, which the runner does not count as an error; none of the 33 does that.
+
+* `LIKE` here is case-sensitive, as in ClickBench's SQL; the PPL function `like()` ignores case (375 documents contain `google` in `URL` ignoring case, 232 with it; `like(URL, '%GOOGLE%')` gives 375 on OpenSearch and `LIKE '%GOOGLE%'` gives 49 on Solr). `q21`, `q22` and `q24` therefore select fewer documents than the PPL ones.
+* `<> ''` is written `IS NOT NULL`: the loader leaves out a field whose value is the empty string (see Queries above), so a document with an empty `SearchPhrase` has no `SearchPhrase`.
+* `AVG` of an integer column is cast to `DOUBLE`; without the cast Solr SQL returns the integer part (1409 for 1409.152).
+* `q09` has a `WHERE RegionID IS NOT NULL`, which every document satisfies: Solr SQL refuses a grouped `COUNT(DISTINCT)` without a `WHERE`.
+* `q17`, `q18`, `q37` and `q38` run with `aggregationMode=map_reduce`: in the default `facet` mode a `GROUP BY` of two fields silently drops the documents that lack one of them (`q17` returned 1 row of 10, `q18` 6), and a sort on a count and a field is refused.
+* Left out because Solr SQL does not answer them: `q19` (`EXTRACT`), `q28` (`CHAR_LENGTH` in an average), `q29` (`REGEXP_REPLACE`), `q30` (a sum of an expression) and `q36` (an expression in `GROUP BY`); `q19`, `q28` and `q29` are streaming expressions above, and `q30` and `q36` are in `dsl-clickbench`. `q39` to `q43` end in `head N from M` and Solr SQL ignores `OFFSET` without an error, so they would return the first rows instead of the page; they are in `dsl-clickbench`.
+* The constant of `q20` (`UserID = 435090932899640449`) matches no document in the first 2,000,000, on either engine; with a `UserID` that exists the two return 2,496 rows each.
 
 ## Parameters
 

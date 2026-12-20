@@ -41,4 +41,12 @@
   "schedule": [
     {{ benchmark.collect(parts="stream/stream-clickbench-schedule.json") }}
   ]
+},
+{
+  "name": "sql-clickbench",
+  "description": "The ClickBench queries as Solr SQL (/sql), written by hand from the PPL operations of the OpenSearch workload: 33 of the 43 that Solr SQL can answer. Run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="sql/sql-clickbench-schedule.json") }}
+  ]
 }
