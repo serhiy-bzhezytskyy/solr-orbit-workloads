@@ -62,10 +62,12 @@ The `min`, `max`, `avg` and `sum` aggregations, a `terms` aggregation that holds
 
 `bool-3-subqueries-sort-by-two-fields-search-after` (sort on `PRCP` descending and `date` ascending after `[5, 2]`) runs as a `cursorMark` built from those values, and returned the same 100 documents as OpenSearch with the same sort values at every position, on a random 3 % sample of the corpus (1,010,826 documents); documents that tie on both sort fields come in a different order (Solr breaks the tie by `id`).
 
+`hybrid-query-3-subqueries-sort-by-two-fields-search-after` runs with a different mechanism than the OpenSearch operation. Solr 10.1.0 refuses a `cursorMark` next to the combiner (*Unsupported functionality for Combined Queries*), so the request carries a filter that keeps the documents after `[5, 2]` in the sort order, `PRCP:[* TO 5} OR (PRCP:5 AND date:{1970-01-01T00:00:00.002Z TO *])`, together with the sort `PRCP desc, date asc`. It selects the same documents as `search_after`, but it is a filter on every request, not a position in a cursor, so it cannot continue from the last row of a page that it returned. On the whole corpus (33,659,481 documents) it returned the same sequence of `PRCP` and `date` values as OpenSearch's hybrid `search_after`, and 98 of the 100 documents: the two that differ are among documents that tie on both sort fields (many stations report `PRCP` 5.0 on 2014-01-01), which each engine orders by its own document order.
+
 ### Left out
 
 * the `search_after` operation sorted by `_score` next to the `bool` query: OpenSearch 3.10.0 answers it with an empty page (the scores of that query stay below 5) and Solr's scores reach 5.39, so the two engines would not answer the same;
-* the two `search_after` operations next to a hybrid query: Solr 10.1.0 refuses a `cursorMark` with the combiner, and OpenSearch 3.10.0 itself refuses the one sorted by `_score` ascending;
+* the `search_after` operation sorted by `_score` ascending next to a hybrid query: OpenSearch 3.10.0 itself refuses it (*Sorting a hybrid query by _score in ascending order is not supported*);
 * the creation of the search pipeline and the concurrent segment search setting, which Solr does not have.
 
 The parameter files of the OpenSearch workload are not shipped: all four exist to switch concurrent segment search.
