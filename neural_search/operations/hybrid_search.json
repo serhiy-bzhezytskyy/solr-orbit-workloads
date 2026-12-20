@@ -28,6 +28,22 @@
     "collection": "{{ collection_name }}"
   },
   {
+    "name": "hybrid-search-bool",
+    "operation-type": "search",
+    "param-source": "neural-hybrid-search-bool-source",
+    "variable-queries": {{variable_queries | default(0)}},
+    "body": {
+      "query": "{!bool should=$q0 should=$q1}",
+      "params": {
+        "q0": "{!lucene df=text}(What are some of the best science projects\\?)",
+        "q1": "{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k | default(10)}}}What are some of the best science projects?"
+      },
+      "limit": {{query_size | default(10)}},
+      "fields": "_id,id,metadata_*,text,title"
+    },
+    "collection": "{{ collection_name }}"
+  },
+  {
     "name": "hybrid-search-complex-with-search-pipeline",
     "operation-type": "search",
     "param-source": "neural-hybrid-search-complex-source",

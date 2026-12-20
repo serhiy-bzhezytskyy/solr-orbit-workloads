@@ -99,6 +99,21 @@ class HybridQueryParamSource(QueryParamSource):
         return result
 
 
+class HybridBoolQueryParamSource(QueryParamSource):
+    """A plain bool of two clauses, a match on the text and a knn_text_to_vector on the same text; each request asks one text."""
+
+    def params(self):
+        body = json.loads(json.dumps(self._params["body"]))
+        if self._texts:
+            text = random.choice(self._texts)
+            body["params"]["q0"] = "{!lucene df=text}(%s)" % " ".join(_escape(term) for term in text.split())
+            body["params"]["q1"] = body["params"]["q1"].partition("}")[0] + "}" + text
+        result = {"collection": self._params["collection"], "body": body}
+        if "cache" in self._params:
+            result["cache"] = self._params["cache"]
+        return result
+
+
 def _auto_fuzziness(term):
     """fuzziness AUTO: no edits up to two characters, one up to five, two beyond."""
     return 0 if len(term) <= 2 else 1 if len(term) <= 5 else 2
@@ -136,3 +151,4 @@ def register(registry):
     registry.register_param_source("neural-search-source", QueryParamSource)
     registry.register_param_source("neural-hybrid-search-source", HybridQueryParamSource)
     registry.register_param_source("neural-hybrid-search-complex-source", HybridComplexQueryParamSource)
+    registry.register_param_source("neural-hybrid-search-bool-source", HybridBoolQueryParamSource)
