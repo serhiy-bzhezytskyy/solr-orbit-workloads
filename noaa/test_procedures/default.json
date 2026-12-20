@@ -182,6 +182,13 @@
           "clients": {{ last_max_temp_per_station_top_metrics_10_search_clients or search_clients | default(1) }}
         },
         {
+          "operation": "stream-last-max-temp-per-station-top-metrics-10-sort-by",
+          "warmup-iterations": {{ last_max_temp_per_station_top_metrics_10_sort_by_warmup_iterations or warmup_iterations | default(1) | tojson }},
+          "iterations": {{ last_max_temp_per_station_top_metrics_10_sort_by_iterations or iterations | default(5) | tojson }},
+          "target-throughput": {{ last_max_temp_per_station_top_metrics_10_sort_by_target_throughput or target_throughput | default(0.2) | tojson }},
+          "clients": {{ last_max_temp_per_station_top_metrics_10_sort_by_search_clients or search_clients | default(1) }}
+        },
+        {
           "operation": "last_min_and_max_temp_per_station_top_metrics_10",
           "warmup-iterations": {{ last_min_and_max_temp_per_station_top_metrics_10_warmup_iterations or warmup_iterations | default(10) | tojson }},
           "iterations": {{ last_min_and_max_temp_per_station_top_metrics_10_iterations or iterations | default(100) | tojson }},
