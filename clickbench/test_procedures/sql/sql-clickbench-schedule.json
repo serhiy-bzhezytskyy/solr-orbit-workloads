@@ -228,4 +228,25 @@
     "iterations": {{ test_iterations | default(5) | tojson }},
     "target-throughput": {{ target_throughput | default(0) | tojson }},
     "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "sql-q39-counter-62-links-page",
+    "warmup-iterations": {{ warmup_iterations | default(1) | tojson }},
+    "iterations": {{ test_iterations | default(5) | tojson }},
+    "target-throughput": {{ target_throughput | default(0) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "sql-q41-url-hash-date-page",
+    "warmup-iterations": {{ warmup_iterations | default(1) | tojson }},
+    "iterations": {{ test_iterations | default(5) | tojson }},
+    "target-throughput": {{ target_throughput | default(0) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "sql-q42-window-client-dimensions-page",
+    "warmup-iterations": {{ warmup_iterations | default(1) | tojson }},
+    "iterations": {{ test_iterations | default(5) | tojson }},
+    "target-throughput": {{ target_throughput | default(0) | tojson }},
+    "clients": {{ search_clients | default(1) }}
   }
