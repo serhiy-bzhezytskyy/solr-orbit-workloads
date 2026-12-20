@@ -114,6 +114,8 @@ procedures above:
 | `asc_sort_passenger_count` | `*:*` sort `passenger_count asc` | Ascending sort |
 | `trip_query_boolean` | Boolean OR of geo rings (Times Square pickup, JFK dropoff), rate codes and trip distance tiers, each with a boost | Boolean match; query text passed as a `trip_query` param via `{!lucene v=$trip_query}` |
 
+Not ported: the four `auto_date_histogram` operations of the OpenSearch workload (`autohisto_agg`, `auto_date_histogram`, `auto_date_histogram_with_tz`, `auto_date_histogram_with_metrics`). OpenSearch chooses the bucket interval from the documents the query matched, merging buckets while it collects; a Solr range facet takes its `gap` from the request, so a Solr operation would measure a different mechanism under the same name. On the whole corpus's extent the buckets of a range facet with the interval OpenSearch would choose equal OpenSearch's, but that agreement comes from the query, not from the mechanism.
+
 ## Parameters
 
 Pass parameters with `--workload-params`, either inline or via a JSON file:
