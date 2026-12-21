@@ -5,7 +5,7 @@
   "description": "This benchmark indexes HTTP access logs generated based sample logs from the elastic.co website using a generator",
   "collections": [
     {
-      "name": "eventdata",
+      "name": "{{ collection_name | default('eventdata') }}",
       "configset-path": "configsets/eventdata"
     }
   ],

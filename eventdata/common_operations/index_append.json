@@ -8,6 +8,6 @@
     "name": "commit-after-index",
     "operation": {
       "operation-type": "commit",
-      "collection": "eventdata"
+      "collection": "{{ collection_name | default('eventdata') }}"
     }
   }
