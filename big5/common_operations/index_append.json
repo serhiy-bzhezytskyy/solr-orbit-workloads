@@ -8,6 +8,6 @@
     "name": "commit-after-index",
     "operation": {
       "operation-type": "commit",
-      "collection": "big5"
+      "collection": "{{ collection_name | default('big5') }}"
     }
   }

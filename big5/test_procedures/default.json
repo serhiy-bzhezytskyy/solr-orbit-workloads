@@ -2,7 +2,7 @@
   "name": "big5",
   "default": true,
   "schedule": [
-    {% with default_index_settings={}, collection_name="big5" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('big5')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="common/big5-schedule.json") }}
@@ -13,7 +13,7 @@
   "name": "test",
   "default": false,
   "schedule": [
-    {% with default_index_settings={}, collection_name="big5" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('big5')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="common/test-schedule.json") }}
@@ -24,7 +24,7 @@
   "description": "Indexes the whole document corpus using Solr default settings and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler). Needs Solr started with the module sql (SOLR_MODULES=sql).",
   "default": false,
   "schedule": [
-    {% with default_index_settings={}, collection_name="big5" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('big5')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="sql/sql-schedule.json") }},
@@ -37,7 +37,7 @@
   "description": "Indexes the whole document corpus and runs a single query to test that the module sql is available.",
   "default": false,
   "schedule": [
-    {% with default_index_settings={}, collection_name="big5" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('big5')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="sql/sql-test-schedule.json") }}
@@ -49,7 +49,7 @@
   "description": "Runs search queries for testing intra-segment search",
   "default": false,
   "schedule": [
-    {% with default_index_settings={}, collection_name="big5" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('big5')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="intra_segment/intra-segment-schedule.json") }}
