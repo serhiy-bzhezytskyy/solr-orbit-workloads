@@ -5,7 +5,7 @@
   "description": "Full text benchmark with academic papers from PMC",
   "collections": [
     {
-      "name": "pmc",
+      "name": "{{ collection_name | default('pmc') }}",
       "configset-path": "configsets/pmc"
     }
   ],

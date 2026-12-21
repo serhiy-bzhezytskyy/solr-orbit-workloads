@@ -1,7 +1,7 @@
 {
     "operation": {
       "operation-type": "create-collection",
-      "collection": "pmc",
+      "collection": "{{ collection_name | default('pmc') }}",
       {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/pmc') }}",
       "num-shards": {{ num_shards | default(1) }},
       "replication-factor": {{ replication_factor | default(1) }}

@@ -5,7 +5,7 @@
   "description": "Global daily weather measurements from NOAA",
   "collections": [
     {
-      "name": "weather-data-2016",
+      "name": "{{ collection_name | default('weather-data-2016') }}",
       "configset-path": "configsets/weather-data-2016"
     }
   ],

@@ -3,7 +3,7 @@
       "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. After that a couple of queries are run.",
       "default": true,
       "schedule": [
-        {% with default_index_settings={}, collection_name="osmgeoshapes" %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('osmgeoshapes')) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
         {% endwith %}
         {
@@ -26,7 +26,7 @@
       "name": "append-no-conflicts-index-only",
       "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only.",
       "schedule": [
-        {% with default_index_settings={}, collection_name="osmgeoshapes" %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('osmgeoshapes')) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
         {% endwith %}
       ]
@@ -39,7 +39,7 @@
           "index.refresh_interval": "30s",
           "index.number_of_shards": number_of_shards | default(6),
           "index.translog.flush_threshold_size": "4g"
-        }, collection_name="osmgeoshapes", configset_path="configsets/osmgeoshapes_fast", configset_name="osmgeoshapes_fast", num_shards=num_shards | default(6) %}
+        }, collection_name=(collection_name | default('osmgeoshapes')), configset_path="configsets/osmgeoshapes_fast", configset_name="osmgeoshapes_fast", num_shards=num_shards | default(6) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
         {% endwith %}
       ]

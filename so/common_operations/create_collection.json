@@ -1,8 +1,8 @@
 {
     "operation": {
       "operation-type": "create-collection",
-      "collection": "weather-data-2016",
-      "configset-path": "configsets/weather-data-2016",
+      "collection": "{{ collection_name | default('so') }}",
+      "configset-path": "configsets/so",
       "num-shards": {{ num_shards | default(1) }},
       "replication-factor": {{ replication_factor | default(1) }}
     }

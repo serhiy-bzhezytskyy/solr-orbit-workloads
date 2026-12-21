@@ -5,7 +5,7 @@
   "description": "StackOverflow Q&A stored as nested docs",
   "collections": [
     {
-      "name": "sonested",
+      "name": "{{ collection_name | default('sonested') }}",
       "configset-path": "configsets/sonested"
     }
   ],

@@ -36,6 +36,8 @@ class QueryParamSource:
     # noinspection PyUnusedLocal
     def __init__(self, workload, params, **kwargs):
         self._params = params
+        # the collection the workload declares: it carries the workload parameter collection_name when a run sets it
+        self._collection = workload.collections[0].name if workload.collections else COLLECTION
         self.infinite = True
         # here we read the queries data file into arrays which we'll then later use randomly.
         self.tags = []
@@ -55,7 +57,7 @@ class QueryParamSource:
         return self
 
     def _result(self, body):
-        result = {"collection": COLLECTION, "body": body}
+        result = {"collection": self._collection, "body": body}
         if "cache" in self._params:
             result["cache"] = self._params["cache"]
         return result

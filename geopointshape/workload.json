@@ -5,7 +5,7 @@
   "description": "Point coordinates from PlanetOSM indexed as geoshapes",
   "collections": [
     {
-      "name": "osmgeoshapes",
+      "name": "{{ collection_name | default('osmgeoshapes') }}",
       "configset-path": "configsets/osmgeoshapes"
     }
   ],

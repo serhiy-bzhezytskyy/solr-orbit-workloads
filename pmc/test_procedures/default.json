@@ -4,9 +4,9 @@
       "default": true,
       "schedule": [
         
-        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
-        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
-        {% with default_index_settings={}, collection_name="pmc" %}
+        {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
+        {% with default_index_settings={}, collection_name=(collection_name | default('pmc')) %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {% endwith %}
         {
@@ -17,9 +17,9 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {"operation-type": "commit", "collection": "pmc"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('pmc') }}"}
         },
-        {{ benchmark.collect(parts="../common_operations/force_merge.json") }},
+        {{ benchmark.collect(parts="../common_operations/optimize.json") }},
         {
           "operation": "match-all",
           "warmup-iterations": {{ match_all_warmup_iterations or warmup_iterations | default(500) | tojson }},
@@ -96,9 +96,9 @@
       "name": "append-no-conflicts-index-only",
       "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Solr Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only.",
       "schedule": [
-        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
-        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
-        {% with default_index_settings={}, collection_name="pmc" %}
+        {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
+        {% with default_index_settings={}, collection_name=(collection_name | default('pmc')) %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {% endwith %}
         {
@@ -109,9 +109,9 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {"operation-type": "commit", "collection": "pmc"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('pmc') }}"}
         },
-        {{ benchmark.collect(parts="../common_operations/force_merge.json") }}
+        {{ benchmark.collect(parts="../common_operations/optimize.json") }}
       ]
     },
     {
@@ -121,7 +121,7 @@
         {% with default_index_settings={
           "index.sort.field": "timestamp", 
           "index.sort.order": "desc"
-        }, collection_name="pmc", configset_path="configsets/pmc_sorted", configset_name="pmc_sorted" %}
+        }, collection_name=(collection_name | default('pmc')), configset_path="configsets/pmc_sorted", configset_name="pmc_sorted" %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
         {% endwith %}
       ]
@@ -130,15 +130,15 @@
       "name": "append-fast-with-conflicts",
       "description": "Indexes the whole document corpus using a setup that will lead to a larger indexing throughput than the default settings. Solr Benchmark will produce duplicate ids in 25% of all documents (not configurable) so we can simulate a scenario with appends most of the time and some updates in between.",
       "schedule": [
-        {% with configset_name="pmc_fast" %}{{ benchmark.collect(parts="../common_operations/delete_index.json") }},{% endwith %}
+        {% with configset_name="pmc_fast" %}{{ benchmark.collect(parts="../common_operations/delete_collection.json") }},{% endwith %}
         {% with default_index_settings={
           "index.refresh_interval": "30s",
           "index.number_of_shards": number_of_shards | default(6),
           "index.translog.flush_threshold_size": "4g"
         }, configset_path="configsets/pmc_fast", configset_name="pmc_fast", num_shards=num_shards | default(6) %}
-        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
         {% endwith %}
-        {% with default_index_settings={}, collection_name="pmc" %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('pmc')) %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {% endwith %}
         {
@@ -149,8 +149,8 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {"operation-type": "commit", "collection": "pmc"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('pmc') }}"}
         },
-        {{ benchmark.collect(parts="../common_operations/force_merge.json") }}
+        {{ benchmark.collect(parts="../common_operations/optimize.json") }}
       ]
     }

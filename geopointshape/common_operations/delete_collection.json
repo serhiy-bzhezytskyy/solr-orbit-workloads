@@ -1,7 +1,7 @@
 {
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "osmgeopoints",
+      "collection": "{{ collection_name | default('osmgeoshapes') }}",
       {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true,
       "ignore-missing": true
     }

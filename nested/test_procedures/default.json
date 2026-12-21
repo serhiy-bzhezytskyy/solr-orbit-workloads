@@ -3,7 +3,7 @@
       "description": "Indexes the document corpus for an hour using Solr default settings. After that randomized nested queries are run.",
       "default": true,
       "schedule": [
-        {% with default_index_settings={}, collection_name="sonested" %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('sonested')) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
         {% endwith %}
         {
@@ -61,7 +61,7 @@
       "name": "index-only",
       "description": "Indexes the document corpus for an hour using Solr default settings.",
       "schedule": [
-        {% with default_index_settings={}, collection_name="sonested" %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('sonested')) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
         {% endwith %}
       ]

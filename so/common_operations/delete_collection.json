@@ -1,7 +1,7 @@
 {
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "weather-data-2016",
+      "collection": "{{ collection_name | default('so') }}",
       "delete-configset": true,
       "ignore-missing": true
     }

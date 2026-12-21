@@ -5,12 +5,12 @@
   "schedule": [
     
     {
-      "operation": {"operation-type": "delete-collection", "collection": "pmc", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+      "operation": {"operation-type": "delete-collection", "collection": "{{ collection_name | default('pmc') }}", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
     },
     {
       "operation": {
         "operation-type": "create-collection",
-        "collection": "pmc",
+        "collection": "{{ collection_name | default('pmc') }}",
         {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/pmc') }}",
         "num-shards": {{ num_shards | default(1) }},
         "replication-factor": {{ replication_factor | default(1) }}
@@ -33,7 +33,7 @@
     },
     {
       "name": "commit-after-index",
-      "operation": {"operation-type": "commit", "collection": "pmc"}
+      "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('pmc') }}"}
     },
     {
       "operation": {"operation-type": "optimize", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
