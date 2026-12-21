@@ -8,7 +8,7 @@
       "name": "t1-20-latency-percentiles-over-time",
       "operation-type": "raw-request",
       "method": "GET",
-      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=timeseries%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%5B%2A+TO+-1%7D+OR+target_processing_time%3A%7B-1+TO+%2A%5D%22%2C+field%3D%22%40timestamp%22%2C+start%3D%22{{ date_range_start | default('2026-09-14T05:05:00Z') }}%22%2C+end%3D%22{{ date_range_end | default('2026-10-09T21:00:00Z') }}%22%2C+gap%3D%22%2B5MINUTE%22%2C+format%3D%22yyyy-MM-dd+HH%3Amm%3Ass%22%2C+avg%28target_processing_time%29%2C+per%28target_processing_time%2C50%29%2C+per%28target_processing_time%2C90%29%2C+per%28target_processing_time%2C99%29%2C+count%28%2A%29%29"
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28having%28timeseries%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%5B%2A+TO+-1%7D+OR+target_processing_time%3A%7B-1+TO+%2A%5D%22%2C+field%3D%22%40timestamp%22%2C+start%3D%22{{ date_range_start | default('2026-09-14T05:05:00Z') }}%22%2C+end%3D%22{{ date_range_end | default('2026-10-09T21:00:00Z') }}%22%2C+gap%3D%22%2B5MINUTE%22%2C+format%3D%22yyyy-MM-dd+HH%3Amm%3Ass%22%2C+avg%28target_processing_time%29%2C+per%28target_processing_time%2C50%29%2C+per%28target_processing_time%2C90%29%2C+per%28target_processing_time%2C99%29%2C+count%28%2A%29%29%2C+gt%28count%28%2A%29%2C0%29%29%2C+by%3D%22%40timestamp+desc%22%29"
   },
   {
       "name": "t1-27-timechart-by-status",
