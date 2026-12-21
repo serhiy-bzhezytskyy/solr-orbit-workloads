@@ -1,11 +1,32 @@
-
-
+{
+  "name": "clickbench",
+  "description": "Indexes the ClickBench dataset and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler) to benchmark analytical use case performance. Needs Solr started with the module sql (SOLR_MODULES=sql).",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
+    {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }},
+    {{ benchmark.collect(parts="sql/sql-extra-schedule.json") }}
+  ]
+},
+{
+  "name": "clickbench-test",
+  "description": "Lightweight test procedure for validating ClickBench workload setup and basic functionality. Needs Solr started with the module sql (SOLR_MODULES=sql).",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
+    {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="sql/test-schedule.json") }}
+  ]
+},
 {
   "name": "dsl-clickbench",
   "description": "Indexes the whole document corpus using Solr default settings and runs DSL (Domain-Specific Language) queries. The DSL queries were converted from PPL via Solr's _plugins/_sql/_explain API.",
   "default": true,
   "schedule": [
-    {% with default_index_settings={}, collection_name="clickbench" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="dsl/dsl-clickbench-schedule.json") }}
@@ -16,22 +37,51 @@
   "description": "Lightweight test procedure for validating ClickBench workload setup and basic functionality. Runs DSL (Domain-Specific Language) queries. The DSL queries were converted from PPL via Solr's _plugins/_sql/_explain API.",
   "default": false,
   "schedule": [
-    {% with default_index_settings={}, collection_name="clickbench" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="dsl/dsl-clickbench-test-schedule.json") }}
   ]
 },
-
+{
+  "name": "datafusion-sql",
+  "description": "Indexes the ClickBench dataset and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler) to benchmark analytical use case performance. Specific to the datafusion branch. Needs Solr started with the module sql (SOLR_MODULES=sql).",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
+    {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
+    {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
+    {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
+    {{ benchmark.collect(parts="../common_operations/index_append.json") }},
+    {% endwith %}
+    {
+      "operation": "flush-index",
+      "warmup-iterations": {{ flush_index_warmup_iterations or warmup_iterations | default(1) | tojson }},
+      "iterations": {{ flush_index_iterations or test_iterations | default(1) | tojson }},
+      "target-throughput": {{ flush_index_target_throughput or target_throughput | default(1) | tojson }},
+      "clients": {{ flush_index_clients or search_clients | default(1) }}
+    },
+    {{ benchmark.collect(parts="sql/mustang-clickbench-schedule.json") }}
+  ]
+},
 {
   "name": "streaming-agg-clickbench",
   "description": "Prepares the ClickBench dataset and runs streaming-eligible DSL aggregation queries.",
   "default": false,
   "schedule": [
-    {% with default_index_settings={}, collection_name="clickbench" %}
+    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
     {{ benchmark.collect(parts="common/streaming-agg-workload-setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="dsl/streaming-agg-clickbench-schedule.json") }}
+  ]
+},
+{
+  "name": "sql-clickbench",
+  "description": "The ClickBench queries as Solr requests, without indexing: run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }},
+    {{ benchmark.collect(parts="sql/sql-extra-schedule.json") }}
   ]
 },
 {
@@ -40,13 +90,5 @@
   "default": false,
   "schedule": [
     {{ benchmark.collect(parts="stream/stream-clickbench-schedule.json") }}
-  ]
-},
-{
-  "name": "sql-clickbench",
-  "description": "The ClickBench queries as Solr SQL (/sql), written by hand from the PPL operations of the OpenSearch workload: 33 of the 43 that Solr SQL can answer. Run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
-  "default": false,
-  "schedule": [
-    {{ benchmark.collect(parts="sql/sql-clickbench-schedule.json") }}
   ]
 }

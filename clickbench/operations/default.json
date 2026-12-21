@@ -97,4 +97,214 @@
     "operation-type": "raw-request",
     "path": "/{{ collection_name | default('clickbench') }}/_flush",
     "method": "POST"
+  },
+  {
+    "name": "sql-q01-count-all",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+COUNT%28%2A%29+FROM+{{collection_name | default('clickbench')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q02-count-adv-engine",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+COUNT%28%2A%29+FROM+{{collection_name | default('clickbench')}}+WHERE+AdvEngineID+%3C%3E+0",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q03-sum-count-avg",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SUM%28AdvEngineID%29%2C+COUNT%28%2A%29%2C+AVG%28CAST%28ResolutionWidth+AS+DOUBLE%29%29+FROM+{{collection_name | default('clickbench')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q04-avg-userid",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+AVG%28UserID%29+FROM+{{collection_name | default('clickbench')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q05-distinct-userid",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+COUNT%28DISTINCT+UserID%29+FROM+{{collection_name | default('clickbench')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q06-distinct-searchphrase",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+COUNT%28DISTINCT+SearchPhrase%29+FROM+{{collection_name | default('clickbench')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q07-min-max-eventdate",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+MIN%28EventDate%29%2C+MAX%28EventDate%29+FROM+{{collection_name | default('clickbench')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q08-group-by-adv-engine",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+AdvEngineID%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+WHERE+AdvEngineID+%3C%3E+0+GROUP+BY+AdvEngineID+ORDER+BY+c+DESC",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q09-region-users",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+RegionID%2C+COUNT%28DISTINCT+UserID%29+AS+u+FROM+{{collection_name | default('clickbench')}}+WHERE+RegionID+IS+NOT+NULL+GROUP+BY+RegionID+ORDER+BY+u+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q10-region-stats",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+RegionID%2C+SUM%28AdvEngineID%29%2C+COUNT%28%2A%29+AS+c%2C+AVG%28CAST%28ResolutionWidth+AS+DOUBLE%29%29%2C+COUNT%28DISTINCT+UserID%29+FROM+{{collection_name | default('clickbench')}}+WHERE+RegionID+IS+NOT+NULL+GROUP+BY+RegionID+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q11-mobile-phone-model",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+MobilePhoneModel%2C+COUNT%28DISTINCT+UserID%29+AS+u+FROM+{{collection_name | default('clickbench')}}+WHERE+MobilePhoneModel+IS+NOT+NULL+GROUP+BY+MobilePhoneModel+ORDER+BY+u+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q12-mobile-phone-stats",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+MobilePhone%2C+MobilePhoneModel%2C+COUNT%28DISTINCT+UserID%29+AS+u+FROM+{{collection_name | default('clickbench')}}+WHERE+MobilePhoneModel+IS+NOT+NULL+GROUP+BY+MobilePhone%2C+MobilePhoneModel+ORDER+BY+u+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q13-search-phrase-count",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchPhrase%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+GROUP+BY+SearchPhrase+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q14-search-phrase-users",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchPhrase%2C+COUNT%28DISTINCT+UserID%29+AS+u+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+GROUP+BY+SearchPhrase+ORDER+BY+u+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q15-search-engine-phrase",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchEngineID%2C+SearchPhrase%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+GROUP+BY+SearchEngineID%2C+SearchPhrase+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q16-user-activity",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+UserID%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+GROUP+BY+UserID+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q17-user-search-activity",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+UserID%2C+SearchPhrase%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+GROUP+BY+UserID%2C+SearchPhrase+ORDER+BY+c+DESC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q18-user-search-limit",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+UserID%2C+SearchPhrase%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+GROUP+BY+UserID%2C+SearchPhrase+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q20-specific-user",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+UserID+FROM+{{collection_name | default('clickbench')}}+WHERE+UserID+%3D+435090932899640449+LIMIT+100000",
+    "method": "GET"
+  },
+  {
+    "name": "stream-q21-google-urls",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/stream?expr=stats%28{{collection_name | default('clickbench')}}%2C+q%3D%22URL%3A%2F.%2A%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D.%2A%2F%22%2C+count%28%2A%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (like() ignores case in PPL, LIKE in Solr's SQL does not and LOWER() has no form there: the select handler and a streaming search read it as a case-insensitive Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-q22-google-search-phrases",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28search%28{{collection_name | default('clickbench')}}%2C+q%3D%22%28URL%3A%2F.%2A%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D.%2A%2F+AND+SearchPhrase%3A%2A%29%22%2C+fl%3D%22SearchPhrase%22%2C+sort%3D%22SearchPhrase+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22SearchPhrase%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (like() ignores case in PPL, LIKE in Solr's SQL does not and LOWER() has no form there: the select handler and a streaming search read it as a case-insensitive Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-q23-google-title-search",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/stream?expr=facet%28{{collection_name | default('clickbench')}}%2C+q%3D%22%28Title%3A%2F.%2A%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D.%2A%2F+AND+%28%2A%3A%2A+-URL%3A%2F.%2A%5C%5C.%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D%5C%5C..%2A%2F%29+AND+SearchPhrase%3A%2A%29%22%2C+buckets%3D%22SearchPhrase%22%2C+bucketSorts%3D%22count%28%2A%29+desc%22%2C+bucketSizeLimit%3D10%2C+count%28%2A%29%2C+countDist%28UserID%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (like() ignores case in PPL, LIKE in Solr's SQL does not and LOWER() has no form there: the select handler and a streaming search read it as a case-insensitive Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "select-q24-google-urls-sorted",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/select?q=URL%3A%2F.%2A%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D.%2A%2F&sort=EventTime+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "sql-q25-search-phrases-by-time",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchPhrase+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+ORDER+BY+EventTime+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q26-search-phrases-sorted",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchPhrase+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+ORDER+BY+SearchPhrase+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q27-search-phrases-multi-sort",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchPhrase+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+ORDER+BY+EventTime+ASC%2C+SearchPhrase+ASC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q31-search-engine-client-stats",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+SearchEngineID%2C+ClientIP%2C+COUNT%28%2A%29+AS+c%2C+SUM%28IsRefresh%29%2C+AVG%28CAST%28ResolutionWidth+AS+DOUBLE%29%29+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+GROUP+BY+SearchEngineID%2C+ClientIP+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q32-watch-client-stats",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+WatchID%2C+ClientIP%2C+COUNT%28%2A%29+AS+c%2C+SUM%28IsRefresh%29%2C+AVG%28CAST%28ResolutionWidth+AS+DOUBLE%29%29+FROM+{{collection_name | default('clickbench')}}+WHERE+SearchPhrase+IS+NOT+NULL+GROUP+BY+WatchID%2C+ClientIP+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q33-watch-client-all",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+WatchID%2C+ClientIP%2C+COUNT%28%2A%29+AS+c%2C+SUM%28IsRefresh%29%2C+AVG%28CAST%28ResolutionWidth+AS+DOUBLE%29%29+FROM+{{collection_name | default('clickbench')}}+GROUP+BY+WatchID%2C+ClientIP+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q34-url-popularity",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+URL%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('clickbench')}}+GROUP+BY+URL+ORDER+BY+c+DESC+LIMIT+10",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q37-counter-62-urls",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+URL%2C+COUNT%28%2A%29+AS+PageViews+FROM+{{collection_name | default('clickbench')}}+WHERE+CounterID+%3D+62+AND+EventDate+%3E%3D+%272013-07-01%27+AND+EventDate+%3C%3D+%272013-07-31%27+AND+DontCountHits+%3D+0+AND+IsRefresh+%3D+0+AND+URL+IS+NOT+NULL+GROUP+BY+URL+ORDER+BY+PageViews+DESC%2C+URL+ASC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q38-counter-62-titles",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+Title%2C+COUNT%28%2A%29+AS+PageViews+FROM+{{collection_name | default('clickbench')}}+WHERE+CounterID+%3D+62+AND+EventDate+%3E%3D+%272013-07-01%27+AND+EventDate+%3C%3D+%272013-07-31%27+AND+DontCountHits+%3D+0+AND+IsRefresh+%3D+0+AND+Title+IS+NOT+NULL+GROUP+BY+Title+ORDER+BY+PageViews+DESC%2C+Title+ASC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-q39-counter-62-links",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+URL%2C+COUNT%28%2A%29+AS+PageViews+FROM+{{collection_name | default('clickbench')}}+WHERE+CounterID+%3D+62+AND+EventDate+%3E%3D+%272013-07-01%27+AND+EventDate+%3C%3D+%272013-07-31%27+AND+IsRefresh+%3D+0+AND+IsLink+%3C%3E+0+AND+IsDownload+%3D+0+GROUP+BY+URL+ORDER+BY+PageViews+DESC%2C+URL+ASC+OFFSET+1000+FETCH+NEXT+10+ROWS+ONLY&aggregationMode=map_reduce",
+    "method": "GET",
+    "description": "Solr 10.1.0 drops OFFSET on an aggregation without an error, so until that is fixed this request returns the first page instead of the page that starts at the offset; with the defect fixed the same statement returns the Solr page."
+  },
+  {
+    "name": "sql-q41-url-hash-date",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+URLHash%2C+EventDate%2C+COUNT%28%2A%29+AS+PageViews+FROM+{{collection_name | default('clickbench')}}+WHERE+CounterID+%3D+62+AND+EventDate+%3E%3D+%272013-07-01%27+AND+EventDate+%3C%3D+%272013-07-31%27+AND+IsRefresh+%3D+0+AND+TraficSourceID+IN+%28-1%2C+6%29+AND+RefererHash+%3D+3594120000172545465+GROUP+BY+URLHash%2C+EventDate+ORDER+BY+PageViews+DESC%2C+URLHash+ASC%2C+EventDate+ASC+OFFSET+100+FETCH+NEXT+10+ROWS+ONLY&aggregationMode=map_reduce",
+    "method": "GET",
+    "description": "Solr 10.1.0 drops OFFSET on an aggregation without an error, so until that is fixed this request returns the first page instead of the page that starts at the offset; with the defect fixed the same statement returns the Solr page."
   }

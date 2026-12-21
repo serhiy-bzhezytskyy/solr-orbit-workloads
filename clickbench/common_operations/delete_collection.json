@@ -1,7 +1,7 @@
 {
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "clickbench",
+      "collection": "{{ collection_name | default('clickbench') }}",
       {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true,
       "ignore-missing": true
     }
