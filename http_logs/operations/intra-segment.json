@@ -339,8 +339,8 @@
           "field": "size",
           "gap": 100,
           "mincount": 1,
-          "start": 0,
-          "end": 2891900
+          "start": "{{ size_histogram_start | default('0') }}",
+          "end": "{{ size_histogram_end | default('2891900') }}"
         }
       }
     },

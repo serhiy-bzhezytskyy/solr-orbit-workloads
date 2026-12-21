@@ -304,8 +304,8 @@
           "field": "metrics_size",
           "gap": 100,
           "mincount": 1,
-          "start": 1000,
-          "end": 10000
+          "start": "{{ metrics_size_histogram_start | default('1000') }}",
+          "end": "{{ metrics_size_histogram_end | default('10000') }}"
         }
       },
       "params": {
