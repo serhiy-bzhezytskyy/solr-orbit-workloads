@@ -42,7 +42,7 @@
     "body": {
       "query": "*:*"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "term",
@@ -59,7 +59,7 @@
         "value": 10000
       }
     ],
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "multi-term-filter",
@@ -79,7 +79,7 @@
         "value": 10000
       }
     ],
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "range",
@@ -95,7 +95,7 @@
         "value": 10000
       }
     ],
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "200s-in-range",
@@ -111,7 +111,7 @@
         "value": 10000
       }
     ],
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "400s-in-range",
@@ -127,7 +127,7 @@
         "value": 20
       }
     ],
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "hourly_facet",
@@ -146,7 +146,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "hourly_facet_with_filter",
@@ -165,7 +165,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "hourly_facet_with_filter_and_metrics",
@@ -188,7 +188,7 @@
         "size_stats_avg": "avg(size)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "multi_term_facet",
@@ -224,14 +224,14 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "cursor_pagination",
     "operation-type": "paginated-search",
     "pages": 25,
     "results-per-page": 1000,
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998",
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998",
     "q": "*:*",
     "sort": "id asc"
   },
@@ -242,7 +242,7 @@
       "query": "*:*",
       "sort": "size desc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "asc_sort_size",
@@ -251,7 +251,7 @@
       "query": "*:*",
       "sort": "size asc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "range_size",
@@ -259,7 +259,7 @@
     "body": {
       "query": "size:[20 TO 200]"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "desc_sort_timestamp",
@@ -268,7 +268,7 @@
       "query": "*:*",
       "sort": "@timestamp desc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "desc_sort_with_cursor_timestamp",
@@ -281,7 +281,7 @@
       },
       "sort": "@timestamp desc,id desc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "asc_sort_timestamp",
@@ -290,7 +290,7 @@
       "query": "*:*",
       "sort": "@timestamp asc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "asc_sort_with_cursor_timestamp",
@@ -303,7 +303,7 @@
       },
       "sort": "@timestamp asc,id asc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "range_with_desc_sort",
@@ -313,7 +313,7 @@
       "limit": 100,
       "sort": "size desc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "range_with_asc_sort",
@@ -323,5 +323,5 @@
       "limit": 100,
       "sort": "size asc"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   }

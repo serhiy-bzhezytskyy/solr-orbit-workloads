@@ -6,33 +6,33 @@
   },
   {
     "name": "commit-after-index-lineitem",
-    "operation": {"operation-type": "commit", "collection": "lineitem"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}lineitem"}
   },
 {
     "name": "commit-after-index-orders",
-    "operation": {"operation-type": "commit", "collection": "orders"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}orders"}
   },
 {
     "name": "commit-after-index-partsupp",
-    "operation": {"operation-type": "commit", "collection": "partsupp"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}partsupp"}
   },
 {
     "name": "commit-after-index-part",
-    "operation": {"operation-type": "commit", "collection": "part"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}part"}
   },
 {
     "name": "commit-after-index-customer",
-    "operation": {"operation-type": "commit", "collection": "customer"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}customer"}
   },
 {
     "name": "commit-after-index-supplier",
-    "operation": {"operation-type": "commit", "collection": "supplier"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}supplier"}
   },
 {
     "name": "commit-after-index-nation",
-    "operation": {"operation-type": "commit", "collection": "nation"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}nation"}
   },
 {
     "name": "commit-after-index-region",
-    "operation": {"operation-type": "commit", "collection": "region"}
+    "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}region"}
   }

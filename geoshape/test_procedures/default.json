@@ -3,8 +3,8 @@
       "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. After that a couple of queries are run.",
       "default": true,
       "schedule": [
-        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
-        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
+        {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
         {% with default_index_settings={}, collection_name="osm*" %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {% endwith %}
@@ -16,27 +16,27 @@
         },
         {
           "name": "commit-after-linestrings-index-osmlinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmlinestrings"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmlinestrings"},
           "index": "osmlinestrings"
         },
 {
           "name": "commit-after-linestrings-index-osmmultilinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings"},
           "index": "osmlinestrings"
         },
 {
           "name": "commit-after-linestrings-index-osmpolygons",
-          "operation": {"operation-type": "commit", "collection": "osmpolygons"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmpolygons"},
           "index": "osmlinestrings"
         },
         {
           "name": "force-merge-linestrings",
-          "operation": {"operation-type": "optimize", "collection": "osmlinestrings", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}osmlinestrings", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "wait-until-linestrings-merges-finish-osmlinestrings",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmlinestrings",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmlinestrings",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -45,7 +45,7 @@
 {
           "name": "wait-until-linestrings-merges-finish-osmmultilinestrings",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmmultilinestrings",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -54,7 +54,7 @@
 {
           "name": "wait-until-linestrings-merges-finish-osmpolygons",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmpolygons",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmpolygons",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -68,27 +68,27 @@
         },
         {
           "name": "commit-after-multilinestrings-index-osmlinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmlinestrings"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmlinestrings"},
           "index": "osmmultilinestrings"
         },
 {
           "name": "commit-after-multilinestrings-index-osmmultilinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings"},
           "index": "osmmultilinestrings"
         },
 {
           "name": "commit-after-multilinestrings-index-osmpolygons",
-          "operation": {"operation-type": "commit", "collection": "osmpolygons"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmpolygons"},
           "index": "osmmultilinestrings"
         },
         {
           "name": "force-merge-multilinestrings",
-          "operation": {"operation-type": "optimize", "collection": "osmmultilinestrings", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "wait-until-multilinestrings-merges-finish-osmlinestrings",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmlinestrings",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmlinestrings",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -97,7 +97,7 @@
 {
           "name": "wait-until-multilinestrings-merges-finish-osmmultilinestrings",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmmultilinestrings",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -106,7 +106,7 @@
 {
           "name": "wait-until-multilinestrings-merges-finish-osmpolygons",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmpolygons",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmpolygons",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -120,39 +120,39 @@
         },
         {
           "name": "commit-after-polygons-index-osmlinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmlinestrings"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmlinestrings"},
           "index": "osmpolygons"
         },
 {
           "name": "commit-after-polygons-index-osmmultilinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings"},
           "index": "osmpolygons"
         },
 {
           "name": "commit-after-polygons-index-osmpolygons",
-          "operation": {"operation-type": "commit", "collection": "osmpolygons"},
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmpolygons"},
           "index": "osmpolygons"
         },
         {
           "name": "force-merge-polygons",
-          "operation": {"operation-type": "optimize", "collection": "osmpolygons", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}osmpolygons", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "commit-after-all-indices-osmlinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmlinestrings"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmlinestrings"}
         },
 {
           "name": "commit-after-all-indices-osmmultilinestrings",
-          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings"}
         },
 {
           "name": "commit-after-all-indices-osmpolygons",
-          "operation": {"operation-type": "commit", "collection": "osmpolygons"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}osmpolygons"}
         },
         {
           "name": "wait-until-polygon-merges-finish-osmlinestrings",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmlinestrings",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmlinestrings",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -161,7 +161,7 @@
 {
           "name": "wait-until-polygon-merges-finish-osmmultilinestrings",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmmultilinestrings",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmmultilinestrings",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -170,7 +170,7 @@
 {
           "name": "wait-until-polygon-merges-finish-osmpolygons",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "osmpolygons",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}osmpolygons",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false

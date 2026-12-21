@@ -122,64 +122,64 @@
         },
         {
           "name": "force-merge-1-seg-logs-181998",
-          "operation": {"operation-type": "optimize", "collection": "logs-181998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-181998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-191998",
-          "operation": {"operation-type": "optimize", "collection": "logs-191998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-191998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-201998",
-          "operation": {"operation-type": "optimize", "collection": "logs-201998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-201998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-211998",
-          "operation": {"operation-type": "optimize", "collection": "logs-211998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-211998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-221998",
-          "operation": {"operation-type": "optimize", "collection": "logs-221998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-221998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-231998",
-          "operation": {"operation-type": "optimize", "collection": "logs-231998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-231998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-241998",
-          "operation": {"operation-type": "optimize", "collection": "logs-241998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-241998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "commit-after-force-merge-1-seg-logs-181998",
-          "operation": {"operation-type": "commit", "collection": "logs-181998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-181998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-191998",
-          "operation": {"operation-type": "commit", "collection": "logs-191998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-191998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-201998",
-          "operation": {"operation-type": "commit", "collection": "logs-201998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-201998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-211998",
-          "operation": {"operation-type": "commit", "collection": "logs-211998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-211998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-221998",
-          "operation": {"operation-type": "commit", "collection": "logs-221998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-221998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-231998",
-          "operation": {"operation-type": "commit", "collection": "logs-231998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-231998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-241998",
-          "operation": {"operation-type": "commit", "collection": "logs-241998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-241998"}
         },
         {
           "name": "wait-until-merges-1-seg-finish-logs-181998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-181998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-181998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -188,7 +188,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-191998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-191998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-191998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -197,7 +197,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-201998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-201998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-201998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -206,7 +206,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-211998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-211998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-211998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -215,7 +215,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-221998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-221998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-221998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -224,7 +224,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-231998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-231998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-231998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -233,7 +233,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-241998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-241998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-241998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -375,64 +375,64 @@
         },
         {
           "name": "force-merge-1-seg-logs-181998",
-          "operation": {"operation-type": "optimize", "collection": "logs-181998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-181998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-191998",
-          "operation": {"operation-type": "optimize", "collection": "logs-191998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-191998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-201998",
-          "operation": {"operation-type": "optimize", "collection": "logs-201998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-201998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-211998",
-          "operation": {"operation-type": "optimize", "collection": "logs-211998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-211998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-221998",
-          "operation": {"operation-type": "optimize", "collection": "logs-221998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-221998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-231998",
-          "operation": {"operation-type": "optimize", "collection": "logs-231998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-231998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
 {
           "name": "force-merge-1-seg-logs-241998",
-          "operation": {"operation-type": "optimize", "collection": "logs-241998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+          "operation": {"operation-type": "optimize", "collection": "{{ collection_prefix | default('') }}logs-241998", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
         },
         {
           "name": "commit-after-force-merge-1-seg-logs-181998",
-          "operation": {"operation-type": "commit", "collection": "logs-181998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-181998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-191998",
-          "operation": {"operation-type": "commit", "collection": "logs-191998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-191998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-201998",
-          "operation": {"operation-type": "commit", "collection": "logs-201998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-201998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-211998",
-          "operation": {"operation-type": "commit", "collection": "logs-211998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-211998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-221998",
-          "operation": {"operation-type": "commit", "collection": "logs-221998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-221998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-231998",
-          "operation": {"operation-type": "commit", "collection": "logs-231998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-231998"}
         },
 {
           "name": "commit-after-force-merge-1-seg-logs-241998",
-          "operation": {"operation-type": "commit", "collection": "logs-241998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-241998"}
         },
         {
           "name": "wait-until-merges-1-seg-finish-logs-181998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-181998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-181998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -441,7 +441,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-191998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-191998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-191998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -450,7 +450,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-201998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-201998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-201998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -459,7 +459,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-211998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-211998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-211998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -468,7 +468,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-221998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-221998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-221998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -477,7 +477,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-231998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-231998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-231998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -486,7 +486,7 @@
 {
           "name": "wait-until-merges-1-seg-finish-logs-241998",
           "operation": {
-            "operation-type": "wait-for-merges", "collection": "logs-241998",
+            "operation-type": "wait-for-merges", "collection": "{{ collection_prefix | default('') }}logs-241998",
             "retry-wait-period": 2.0,
             "max-wait-seconds": 600,
             "include-in-reporting": false
@@ -552,13 +552,13 @@
     {
       "name": "update",
       "schedule": [
-        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
+        {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
         {% with default_index_settings={
           "index.number_of_shards": number_of_shards | default(1),
           "index.number_of_replicas": number_of_replicas | default(0),
           "index.store.type": store_type | default('fs')
         }, collection_name="logs-*" %}
-        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
         {% endwith %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {
@@ -569,33 +569,33 @@
         },
         {
           "name": "commit-after-index-logs-181998",
-          "operation": {"operation-type": "commit", "collection": "logs-181998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-181998"}
         },
 {
           "name": "commit-after-index-logs-191998",
-          "operation": {"operation-type": "commit", "collection": "logs-191998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-191998"}
         },
 {
           "name": "commit-after-index-logs-201998",
-          "operation": {"operation-type": "commit", "collection": "logs-201998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-201998"}
         },
 {
           "name": "commit-after-index-logs-211998",
-          "operation": {"operation-type": "commit", "collection": "logs-211998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-211998"}
         },
 {
           "name": "commit-after-index-logs-221998",
-          "operation": {"operation-type": "commit", "collection": "logs-221998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-221998"}
         },
 {
           "name": "commit-after-index-logs-231998",
-          "operation": {"operation-type": "commit", "collection": "logs-231998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-231998"}
         },
 {
           "name": "commit-after-index-logs-241998",
-          "operation": {"operation-type": "commit", "collection": "logs-241998"}
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-241998"}
         },
-        {{ benchmark.collect(parts="../common_operations/force_merge.json") }}
+        {{ benchmark.collect(parts="../common_operations/optimize.json") }}
       ]
     },
     

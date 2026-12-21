@@ -11,7 +11,7 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-cardinality-facet-with-total-hits",
@@ -22,7 +22,7 @@
         "unique_clients": "hll(clientip)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-multi-cardinality-facet",
@@ -36,7 +36,7 @@
         "size_cardinality": "hll(size)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-span-near-query",
@@ -44,7 +44,7 @@
     "body": {
       "query": "_query_:\"{!xmlparser}<SpanNear slop='10' inOrder='false'><SpanTerm fieldName='request'>images</SpanTerm><SpanTerm fieldName='request'>french</SpanTerm></SpanNear>\""
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-intervals-ordered-query",
@@ -52,7 +52,7 @@
     "body": {
       "query": "_query_:\"{!intervals df=request}{\\\"all_of\\\":{\\\"ordered\\\":true,\\\"intervals\\\":[{\\\"match\\\":{\\\"query\\\":\\\"french\\\"}},{\\\"match\\\":{\\\"query\\\":\\\"images\\\"}}]}}\""
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-bool-must-double-phrase",
@@ -60,7 +60,7 @@
     "body": {
       "query": "+(request:\"french images\") +(request:\"HTTP\")"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-bool-must-match",
@@ -68,7 +68,7 @@
     "body": {
       "query": "+(request:french) +(request:images)"
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-bool-should-match",
@@ -79,7 +79,7 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-query-string",
@@ -90,7 +90,7 @@
         "df": "_text_"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-stats-facet",
@@ -104,7 +104,7 @@
         "size_stats_avg": "avg(size)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-sum-facet",
@@ -115,7 +115,7 @@
         "size_stats": "sum(size)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-percentiles-facet",
@@ -126,7 +126,7 @@
         "size_percentiles": "percentile(size,1,5,25,50,75,95,99)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-extended-stats-facet",
@@ -147,7 +147,7 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-multi-metrics-facet",
@@ -168,7 +168,7 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-value-count-facet",
@@ -179,7 +179,7 @@
         "count_values": "countvals(size)"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-percentile-ranks-facet",
@@ -202,7 +202,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-matrix-stats-facet",
@@ -222,7 +222,7 @@
         "matrix_sumprod_size_status": "sum(mul(size,status))"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-terms-significant-terms-facet",
@@ -251,7 +251,7 @@
         "back": "*:*"
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-significant-terms-facet",
@@ -274,7 +274,7 @@
         "back": "*:*"
       }
     },
-    "collection": "logs-181998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998"
   },
   {
     "name": "intra-match-significant-terms-facet",
@@ -297,7 +297,7 @@
         "back": "*:*"
       }
     },
-    "collection": "logs-181998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998"
   },
   {
     "name": "intra-multi-terms-facet",
@@ -326,7 +326,7 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-histogram-facet",
@@ -344,7 +344,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-filter-facet",
@@ -358,7 +358,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-filters-facet",
@@ -376,7 +376,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-adjacency-matrix-facet",
@@ -413,7 +413,7 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-global-facet-with-query",
@@ -437,7 +437,7 @@
         }
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
     "name": "intra-global-facet",
@@ -463,5 +463,5 @@
         "minExactCount": 1
       }
     },
-    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   }

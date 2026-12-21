@@ -9,31 +9,31 @@
   "#TODO": "Replace index definitions with a template after setting the workload version to 2. Explicit index definitions are not necessary anymore.",
   "collections": [
     {
-	"name": "logs-181998",
+	"name": "{{ collection_prefix | default('') }}logs-181998",
 	"configset-path": "configsets/logs-181998"
       },
       {
-	"name": "logs-191998",
+	"name": "{{ collection_prefix | default('') }}logs-191998",
 	"configset-path": "configsets/logs-191998"
       },
       {
-	"name": "logs-201998",
+	"name": "{{ collection_prefix | default('') }}logs-201998",
 	"configset-path": "configsets/logs-201998"
       },
       {
-	"name": "logs-211998",
+	"name": "{{ collection_prefix | default('') }}logs-211998",
 	"configset-path": "configsets/logs-211998"
       },
       {
-	"name": "logs-221998",
+	"name": "{{ collection_prefix | default('') }}logs-221998",
 	"configset-path": "configsets/logs-221998"
       },
       {
-	"name": "logs-231998",
+	"name": "{{ collection_prefix | default('') }}logs-231998",
 	"configset-path": "configsets/logs-231998"
       },
       {
-	"name": "logs-241998",
+	"name": "{{ collection_prefix | default('') }}logs-241998",
 	"configset-path": "configsets/logs-241998"
       }
   ],
@@ -42,7 +42,7 @@
         "name": "http_logs",
         "documents": [
           {
-            "target-collection": "logs-181998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-181998",
             {% if use_zstd %}
             "source-file": "documents-181998.json.zst",
             "compressed-bytes": 16098947,
@@ -54,7 +54,7 @@
             "uncompressed-bytes": 363512754
           },
           {
-            "target-collection": "logs-191998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-191998",
             {% if use_zstd %}
             "source-file": "documents-191998.json.zst",
             "compressed-bytes": 58306789,
@@ -66,7 +66,7 @@
             "uncompressed-bytes": 1301732149
           },
           {
-            "target-collection": "logs-201998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-201998",
             {% if use_zstd %}
             "source-file": "documents-201998.json.zst",
             "compressed-bytes": 77690696,
@@ -78,7 +78,7 @@
             "uncompressed-bytes": 1744012279
           },
           {
-            "target-collection": "logs-211998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-211998",
             {% if use_zstd %}
             "source-file": "documents-211998.json.zst",
             "compressed-bytes": 105769843,
@@ -90,7 +90,7 @@
             "uncompressed-bytes": 2364230815
           },
           {
-            "target-collection": "logs-221998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-221998",
             {% if use_zstd %}
             "source-file": "documents-221998.json.zst",
             "compressed-bytes": 65227695,
@@ -102,7 +102,7 @@
             "uncompressed-bytes": 1438320123
           },
           {
-            "target-collection": "logs-231998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-231998",
             {% if use_zstd %}
             "source-file": "documents-231998.json.zst",
             "compressed-bytes": 74590323,
@@ -114,7 +114,7 @@
             "uncompressed-bytes": 1597530673
           },
           {
-            "target-collection": "logs-241998",
+            "target-collection": "{{ collection_prefix | default('') }}logs-241998",
             {% if use_zstd %}
             "source-file": "documents-241998.json.zst",
             "compressed-bytes": 1111746761,

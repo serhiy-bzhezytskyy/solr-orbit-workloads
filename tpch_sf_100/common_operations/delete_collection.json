@@ -2,7 +2,7 @@
     "name": "delete-collection-lineitem",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "lineitem",
+      "collection": "{{ collection_prefix | default('') }}lineitem",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -11,7 +11,7 @@
     "name": "delete-collection-orders",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "orders",
+      "collection": "{{ collection_prefix | default('') }}orders",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -20,7 +20,7 @@
     "name": "delete-collection-partsupp",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "partsupp",
+      "collection": "{{ collection_prefix | default('') }}partsupp",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -29,7 +29,7 @@
     "name": "delete-collection-part",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "part",
+      "collection": "{{ collection_prefix | default('') }}part",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -38,7 +38,7 @@
     "name": "delete-collection-customer",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "customer",
+      "collection": "{{ collection_prefix | default('') }}customer",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -47,7 +47,7 @@
     "name": "delete-collection-supplier",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "supplier",
+      "collection": "{{ collection_prefix | default('') }}supplier",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -56,7 +56,7 @@
     "name": "delete-collection-nation",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "nation",
+      "collection": "{{ collection_prefix | default('') }}nation",
       "delete-configset": true,
       "ignore-missing": true
     }
@@ -65,7 +65,7 @@
     "name": "delete-collection-region",
     "operation": {
       "operation-type": "delete-collection",
-      "collection": "region",
+      "collection": "{{ collection_prefix | default('') }}region",
       "delete-configset": true,
       "ignore-missing": true
     }

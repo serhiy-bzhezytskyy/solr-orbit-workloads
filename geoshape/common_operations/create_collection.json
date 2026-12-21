@@ -2,7 +2,7 @@
     "name": "create-collection-osmlinestrings",
     "operation": {
       "operation-type": "create-collection",
-      "collection": "osmlinestrings",
+      "collection": "{{ collection_prefix | default('') }}osmlinestrings",
       "configset-path": "configsets/osmlinestrings",
       "num-shards": {{ num_shards | default(1) }},
       "replication-factor": {{ replication_factor | default(1) }}
@@ -12,7 +12,7 @@
     "name": "create-collection-osmmultilinestrings",
     "operation": {
       "operation-type": "create-collection",
-      "collection": "osmmultilinestrings",
+      "collection": "{{ collection_prefix | default('') }}osmmultilinestrings",
       "configset-path": "configsets/osmmultilinestrings",
       "num-shards": {{ num_shards | default(1) }},
       "replication-factor": {{ replication_factor | default(1) }}
@@ -22,7 +22,7 @@
     "name": "create-collection-osmpolygons",
     "operation": {
       "operation-type": "create-collection",
-      "collection": "osmpolygons",
+      "collection": "{{ collection_prefix | default('') }}osmpolygons",
       "configset-path": "configsets/osmpolygons",
       "num-shards": {{ num_shards | default(1) }},
       "replication-factor": {{ replication_factor | default(1) }}

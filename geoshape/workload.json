@@ -5,22 +5,22 @@
   "description": "Shapes from PlanetOSM",
   "collections": [
     {
-      "name": "osmlinestrings",
+      "name": "{{ collection_prefix | default('') }}osmlinestrings",
       "configset-path": "configsets/osmlinestrings"
     },
     {
-      "name": "osmmultilinestrings",
+      "name": "{{ collection_prefix | default('') }}osmmultilinestrings",
       "configset-path": "configsets/osmmultilinestrings"
     },
     {
-      "name": "osmpolygons",
+      "name": "{{ collection_prefix | default('') }}osmpolygons",
       "configset-path": "configsets/osmpolygons"
     }
   ],
   "corpora": [
     {
       "name": "linestrings",
-      "target-collection": "osmlinestrings",
+      "target-collection": "{{ collection_prefix | default('') }}osmlinestrings",
       "documents": [
         {
           "source-file": "linestrings.json.bz2",
@@ -32,7 +32,7 @@
     },
     {
       "name": "multilinestrings",
-      "target-collection": "osmmultilinestrings",
+      "target-collection": "{{ collection_prefix | default('') }}osmmultilinestrings",
       "documents": [
         {
           "source-file": "multilinestrings.json.bz2",
@@ -44,7 +44,7 @@
     },
     {
       "name": "polygons",
-      "target-collection": "osmpolygons",
+      "target-collection": "{{ collection_prefix | default('') }}osmpolygons",
       "documents": [
         {
           "source-file": "polygons.json.bz2",

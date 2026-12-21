@@ -25,7 +25,7 @@
     "body": {
       "query": "{!field f=shape}Intersects(POLYGON((-0.1 49,5 48,15 49,14 60,-0.1 61,-0.1 49))) distErrPct=0"
     },
-    "collection": "osmlinestrings,osmmultilinestrings,osmpolygons"
+    "collection": "{{ collection_prefix | default('') }}osmlinestrings,{{ collection_prefix | default('') }}osmmultilinestrings,{{ collection_prefix | default('') }}osmpolygons"
   },
   {
     "name": "bbox",
@@ -33,5 +33,5 @@
     "body": {
       "query": "{!field f=shape}Intersects(ENVELOPE(-0.1,15,61,48)) distErrPct=0"
     },
-    "collection": "osmlinestrings,osmmultilinestrings,osmpolygons"
+    "collection": "{{ collection_prefix | default('') }}osmlinestrings,{{ collection_prefix | default('') }}osmmultilinestrings,{{ collection_prefix | default('') }}osmpolygons"
   }
