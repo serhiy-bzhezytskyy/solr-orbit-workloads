@@ -41,4 +41,176 @@
     "retry-wait-period": 2.0,
     "max-wait-seconds": 600,
     "include-in-reporting": false
+  },
+  {
+    "name": "select-t1-01-status-504",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/select?q=elb_status_code%3A504&rows=100000&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "stream-t1-03-5xx-count-5min-by-status",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%28elb_status_code%3A%5B500+TO+%2A%5D%29+AND+%40timestamp%3A%2A%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+elb_status_code%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C300000%29%29%2C300000%29+as+span%29%2C+over%3D%22elb_status_code%2Cspan%22%2C+count%28%2A%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a group key span() has no form in Solr's SQL, which has no date truncation). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-t1-04-status-mix-over-time",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%40timestamp%3A%2A%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+elb_status_code%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C300000%29%29%2C300000%29+as+time_bin%29%2C+over%3D%22elb_status_code%2Ctime_bin%22%2C+count%28%2A%29%29%2C+by%3D%22time_bin+desc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a group key span() has no form in Solr's SQL, which has no date truncation). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-t1-05-hourly-requests-errors",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%40timestamp%3A%2A%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+if%28gteq%28elb_status_code%2C400%29%2C1%2C0%29+as+is_err%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C3600000%29%29%2C3600000%29+as+hour%29%2C+over%3D%22hour%22%2C+count%28%2A%29%2C+sum%28is_err%29%29%2C+by%3D%22hour+asc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a group key span() has no form in Solr's SQL, which has no date truncation). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "sql-t1-07-top-urls-5xx",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+url_path%2C+COUNT%28%2A%29+AS+requestCount+FROM+{{collection_name | default('elb_logs')}}+WHERE+elb_status_code+%3E%3D+500+GROUP+BY+url_path+ORDER+BY+requestCount+DESC",
+    "method": "GET"
+  },
+  {
+    "name": "select-t1-08-5xx-newest-1000",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/select?q=elb_status_code%3A%5B500+TO+%2A%5D&sort=%40timestamp+desc%2Ctrace_id+asc&rows=1000&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "stream-t1-09-elb-vs-target-status",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb_status_code%2Ctarget_status_code%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22elb_status_code%2Ctarget_status_code%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a grouping by a field of an integer type sorted by several keys has no mode that Solr's SQL runs (facet refuses the sort, map_reduce fails on the key)). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL. The sort leaves out the numeric group keys elb_status_code, target_status_code, which Solr's sort cannot compare with NULL; equal counts come in Solr's order."
+  },
+  {
+    "name": "sql-t1-11-requests-per-client",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+client_ip%2C+COUNT%28%2A%29+AS+%60count%60+FROM+{{collection_name | default('elb_logs')}}+GROUP+BY+client_ip+ORDER+BY+%60count%60+DESC",
+    "method": "GET"
+  },
+  {
+    "name": "sql-t1-13-top-verb-client",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+http_method%2C+client_ip%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('elb_logs')}}+GROUP+BY+http_method%2C+client_ip+ORDER+BY+c+DESC%2C+http_method+ASC%2C+client_ip+ASC+LIMIT+100&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-t1-14-client-elb-url-counts",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+client_ip%2C+elb%2C+request_url%2C+COUNT%28%2A%29+AS+%60count%60+FROM+{{collection_name | default('elb_logs')}}+GROUP+BY+client_ip%2C+elb%2C+request_url+ORDER+BY+%60count%60+DESC+LIMIT+100000&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "stream-t1-15-safari-urls",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22user_agent%3A%2F.%2A%5BsS%5D%5BaA%5D%5BfF%5D%5BaA%5D%5BrR%5D%5BiI%5D.%2A%2F%22%2C+fl%3D%22request_url%2Ctrace_id%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (like() ignores case in PPL, LIKE in Solr's SQL does not and LOWER() has no form there: the select handler and a streaming search read it as a case-insensitive Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-t1-17-scanner-hunting",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D20%2C+sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%28request%3A%2F.%2A%5C%5C.%5BeE%5D%5BnN%5D%5BvV%5D.%2A%2F+OR+request%3A%2F.%2A%5BaA%5D%5BdD%5D%5BmM%5D%5BiI%5D%5BnN%5D.%2A%2F+OR+request%3A%2F.%2A%5BlL%5D%5BoO%5D%5BgG%5D%5BiI%5D%5BnN%5D.%2A%2F+OR+request%3A%2F.%2A%5BcC%5D%5BgG%5D%5BiI%5D%5C%5C-%5BbB%5D%5BiI%5D%5BnN%5D.%2A%2F+OR+request%3A%2F.%2A%5BrR%5D%5BeE%5D%5BmM%5D%5BoO%5D%5BtT%5D%5BeE%5D%5C%5C%2F%5BlL%5D%5BoO%5D%5BgG%5D%5BiI%5D%5BnN%5D.%2A%2F+OR+request%3A%2F.%2A%5C%5C%2B%5BcC%5D%5BsS%5D%5BcC%5D%5BoO%5D%5BeE%5D%5C%5C%2B.%2A%2F%29%22%2C+fl%3D%22client_ip%2Cuser_agent%2C%40timestamp%22%2C+sort%3D%22client_ip+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+client_ip%2C+user_agent%2C+epoch%28%40timestamp%29+as+ts_timestamp%29%2C+over%3D%22client_ip%2Cuser_agent%22%2C+count%28%2A%29%2C+min%28ts_timestamp%29%2C+max%28ts_timestamp%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (like() ignores case in PPL, LIKE in Solr's SQL does not and LOWER() has no form there: the select handler and a streaming search read it as a case-insensitive Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-t1-19-latency-per-backend",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B0+TO+%2A%5D%22%2C+buckets%3D%22target_ip%22%2C+bucketSorts%3D%22avg%28target_processing_time%29+desc%22%2C+bucketSizeLimit%3D-1%2C+count%28%2A%29%2C+avg%28target_processing_time%29%2C+per%28target_processing_time%2C99%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a percentile has no form in Solr's SQL). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL. A percentile is Solr's t-digest estimate: on a group of a few hundred values at p99 it can lie far from Solr's, which returned the exact nearest-rank value there (0.262 against Solr's 1.36 on a group of 182)."
+  },
+  {
+    "name": "stream-t1-21-p95-latency-per-status",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%5B0+TO+%2A%5D%22%2C+buckets%3D%22elb_status_code%22%2C+bucketSorts%3D%22elb_status_code+asc%22%2C+bucketSizeLimit%3D-1%2C+per%28target_processing_time%2C95%29%2C+count%28%2A%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a percentile has no form in Solr's SQL). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL. A percentile is Solr's t-digest estimate: on a group of a few hundred values at p99 it can lie far from Solr's, which returned the exact nearest-rank value there (0.262 against Solr's 1.36 on a group of 182)."
+  },
+  {
+    "name": "sql-t1-23-avg-processing-times",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+AVG%28request_processing_time%29+AS+average_request_processing_time%2C+AVG%28target_processing_time%29+AS+average_target_processing_time%2C+AVG%28response_processing_time%29+AS+average_response_processing_time+FROM+{{collection_name | default('elb_logs')}}",
+    "method": "GET"
+  },
+  {
+    "name": "stream-t1-24-slowest-requests",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D1000%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B5+TO+%2A%5D%22%2C+fl%3D%22request_url%2Ctarget_processing_time%2Celb_status_code%2Ctarget_status_code%2C%40timestamp%22%2C+sort%3D%22target_processing_time+desc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22target_processing_time+desc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a field whose name starts with @ in the selection, a sort or an aggregate: Solr's fl parameter cannot start with it). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "sql-t1-28-distinct-clients",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+COUNT%28DISTINCT+client_ip%29+AS+unique_clients+FROM+{{collection_name | default('elb_logs')}}",
+    "method": "GET"
+  },
+  {
+    "name": "select-t1-33-one-day-rows",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/select?q=%28%40timestamp%3A%5B2026-09-23T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2026-09-24T00%3A00%3A00Z%7D%29&sort=%40timestamp+asc%2Ctrace_id+asc&rows=5000&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-t1-34-oldest-100",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/select?q=%2A%3A%2A&sort=%40timestamp+asc&rows=100&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "sql-t2-01-count-all",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('elb_logs')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-t2-04-two-key-topn",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+client_ip%2C+url_path%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('elb_logs')}}+WHERE+url_path+IS+NOT+NULL+GROUP+BY+client_ip%2C+url_path+ORDER+BY+c+DESC%2C+client_ip+ASC%2C+url_path+ASC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-t2-07-topn-no-order",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+conn_trace_id%2C+url_path%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('elb_logs')}}+WHERE+url_path+IS+NOT+NULL+GROUP+BY+conn_trace_id%2C+url_path+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "stream-t2-09-ten-key-groupby",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%22%2C+sort%3D%22type+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%2Ctype+asc%2Celb+asc%2Chttp_method+asc%2Chttp_version+asc%2Cssl_cipher+asc%2Cssl_protocol+asc%2Ctarget_group_arn+asc%22%29%2C+sort%3D%22count%28%2A%29+desc%2Ctype+asc%2Celb+asc%2Chttp_method+asc%2Chttp_version+asc%2Cssl_cipher+asc%2Cssl_protocol+asc%2Ctarget_group_arn+asc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a grouping by a field of an integer type sorted by several keys has no mode that Solr's SQL runs (facet refuses the sort, map_reduce fails on the key)). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL. The sort leaves out the numeric group keys target_port, elb_status_code, target_status_code, which Solr's sort cannot compare with NULL; equal counts come in Solr's order."
+  },
+  {
+    "name": "stream-t2-10-twenty-key-groupby",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D5%2C+sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%2Cchosen_cert_arn%2Cmatched_rule_priority%2Cactions_executed%2Ctarget_status_code_list%2Cclassification%2Cclassification_reason%2Clb_node_ip%2Cdomain_name%2Curl_host%2Ctarget_ip%22%2C+sort%3D%22type+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%2Cchosen_cert_arn%2Cmatched_rule_priority%2Cactions_executed%2Ctarget_status_code_list%2Cclassification%2Cclassification_reason%2Clb_node_ip%2Cdomain_name%2Curl_host%2Ctarget_ip%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%2Ctype+asc%2Celb+asc%2Chttp_method+asc%2Chttp_version+asc%2Cssl_cipher+asc%2Cssl_protocol+asc%2Ctarget_group_arn+asc%2Cchosen_cert_arn+asc%2Cactions_executed+asc%2Ctarget_status_code_list+asc%2Cclassification+asc%2Cclassification_reason+asc%2Clb_node_ip+asc%2Cdomain_name+asc%2Curl_host+asc%2Ctarget_ip+asc%22%29%2C+sort%3D%22count%28%2A%29+desc%2Ctype+asc%2Celb+asc%2Chttp_method+asc%2Chttp_version+asc%2Cssl_cipher+asc%2Cssl_protocol+asc%2Ctarget_group_arn+asc%2Cchosen_cert_arn+asc%2Cactions_executed+asc%2Ctarget_status_code_list+asc%2Cclassification+asc%2Cclassification_reason+asc%2Clb_node_ip+asc%2Cdomain_name+asc%2Curl_host+asc%2Ctarget_ip+asc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (a grouping by a field of an integer type sorted by several keys has no mode that Solr's SQL runs (facet refuses the sort, map_reduce fails on the key)). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL. The sort leaves out the numeric group keys target_port, elb_status_code, target_status_code, matched_rule_priority, which Solr's sort cannot compare with NULL; equal counts come in Solr's order."
+  },
+  {
+    "name": "sql-t2-11-deep-pagination",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+received_bytes%2C+sent_bytes%2C+COUNT%28%2A%29+AS+pv+FROM+{{collection_name | default('elb_logs')}}+WHERE+http_method+%3D+%27POST%27+AND+%60%40timestamp%60+%3E%3D+%272026-09-18T00%3A00%3A00Z%27+AND+%60%40timestamp%60+%3C%3D+%272026-09-27T23%3A59%3A59Z%27+AND+elb_status_code+%3D+200+AND+url_path+%3D+%27%2F_bulk%27+GROUP+BY+received_bytes%2C+sent_bytes+ORDER+BY+pv+DESC+OFFSET+10000+FETCH+NEXT+10+ROWS+ONLY&aggregationMode=map_reduce",
+    "method": "GET",
+    "description": "Solr 10.1.0 drops OFFSET on an aggregation without an error, so until that is fixed this request returns the first page instead of the page that starts at the offset; with the defect fixed the same statement returns the Solr page."
+  },
+  {
+    "name": "sql-t2-16-numeric-point-lookup",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=SELECT+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('elb_logs')}}+WHERE+client_port+%3D+2829",
+    "method": "GET"
   }
