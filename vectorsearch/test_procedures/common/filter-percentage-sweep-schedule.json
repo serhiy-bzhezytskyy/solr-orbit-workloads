@@ -8,7 +8,7 @@
         {% if query_body is defined and query_body.query is defined %}
         "param-source": "vector-search-full-body-unsupported",
         {% endif %}
-        "index": "{{ target_index_name | default('target_index') }}",
+        "collection": "{{ target_index_name | default('target_index') }}",
         "detailed-results": true,
         {% if query_k is defined %}
         "k": {{ query_k }},

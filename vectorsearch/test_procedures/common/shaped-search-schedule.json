@@ -4,7 +4,6 @@
       "operation-type": "vector-search",
       {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
       "param-source": "corpus-sample-vector-search-param-source",
-      "index": "{{ target_index_name | default('target_index') }}",
       "detailed-results": true,
       "k": {{ query_k }},
       "field": "{{ target_field_name | default('target_field') }}",
@@ -21,7 +20,8 @@
       "query_space_type": "{{ target_index_space_type | default('l2') }}",
       "time_period": {{ time_period | default(86400) }},
       "timed": true,
-      "body": {{ query_body | default ({}) | tojson }}
+      "body": {{ query_body | default ({}) | tojson }},
+      "collection": "{{ target_index_name | default('target_index') }}"
     },
     "clients": {{ search_clients | default(1) }},
     "schedule": "shape",
