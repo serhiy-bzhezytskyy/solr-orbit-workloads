@@ -40,6 +40,8 @@ class QueryParamSource:
     # noinspection PyUnusedLocal
     def __init__(self, workload, params, **kwargs):
         self._params = params
+        # the collection the workload declares: it carries the workload parameter collection_name when a run sets it
+        self._collection = workload.collections[0].name if workload.collections else "geonames"
         self.infinite = True
         cwd = os.path.dirname(__file__)
         # The terms.txt file has been generated with:
@@ -58,7 +60,7 @@ class PureTermsQueryParamSource(QueryParamSource):
         query_terms = list(self.terms)  # copy
         query_terms.append(str(random.randint(1, 100)))  # avoid caching
         result = {
-            "collection": "geonames",
+            "collection": self._collection,
             "body": {
                 "query": TERMS_QUERY_PREFIX + TERMS_SEPARATOR.join(query_terms)
             }
@@ -74,7 +76,7 @@ class FilteredTermsQueryParamSource(QueryParamSource):
         query_terms = list(self.terms)  # copy
         query_terms.append(str(random.randint(1, 1000)))  # avoid caching
         result = {
-            "collection": "geonames",
+            "collection": self._collection,
             "body": {
                 "query": "feature_class_raw:T",
                 "filter": TERMS_QUERY_PREFIX + TERMS_SEPARATOR.join(query_terms)
@@ -91,7 +93,7 @@ class ProhibitedTermsQueryParamSource(QueryParamSource):
         query_terms = list(self.terms)  # copy
         query_terms.append(str(random.randint(1, 1000)))  # avoid caching
         result = {
-            "collection": "geonames",
+            "collection": self._collection,
             "body": {
                 "query": {
                     "bool": {

@@ -39,7 +39,7 @@
           "index.refresh_interval": "30s",
           "index.number_of_shards": number_of_shards | default(6),
           "index.translog.flush_threshold_size": "4g"
-        }, collection_name=(collection_name | default('osmgeoshapes')), configset_path="configsets/osmgeoshapes_fast", configset_name="osmgeoshapes_fast", num_shards=num_shards | default(6) %}
+        }, collection_name=(collection_name | default('osmgeoshapes')), configset_path="configsets/osmgeoshapes_fast", configset_name=((collection_name | default('osmgeoshapes')) ~ "_fast"), num_shards=num_shards | default(6) %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
         {% endwith %}
       ]

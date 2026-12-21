@@ -258,7 +258,7 @@
       "query": "*:*",
       "sort": "tip_amount desc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "asc_sort_tip_amount",
@@ -267,7 +267,7 @@
       "query": "*:*",
       "sort": "tip_amount asc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "desc_sort_passenger_count",
@@ -276,7 +276,7 @@
       "query": "*:*",
       "sort": "passenger_count desc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "asc_sort_passenger_count",
@@ -285,7 +285,7 @@
       "query": "*:*",
       "sort": "passenger_count asc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "trip_query_boolean",

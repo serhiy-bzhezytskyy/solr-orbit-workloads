@@ -3,10 +3,10 @@
       "description": "Indexes half the data for NYC Taxis, then concurrently queries Solr while indexing again.",
       "default": false,
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
+        {% with collection_name=(collection_name | default('nyc_taxis')) %}
         {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
+        {% with collection_name=(collection_name | default('nyc_taxis')), configset_path="configsets/nyc_taxis" %}
         {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
         {% endwith %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
@@ -25,7 +25,7 @@
           "name": "commit-after-index",
           "operation": {
             "operation-type": "commit",
-            "collection": "nyc_taxis"
+            "collection": "{{ collection_name | default('nyc_taxis') }}"
           }
         },
         {{ benchmark.collect(parts="../../common_operations/optimize.json") }},
@@ -93,7 +93,7 @@
                 "name": "commit-loop",
                 "operation": {
                   "operation-type": "commit",
-                  "collection": "nyc_taxis"
+                  "collection": "{{ collection_name | default('nyc_taxis') }}"
                 },
                 "clients": 1,
                 "target-interval": 30,
@@ -109,10 +109,10 @@
       "description": "Concurrently indexes and queries NYC Taxis data in Solr.",
       "default": false,
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
+        {% with collection_name=(collection_name | default('nyc_taxis')) %}
         {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
+        {% with collection_name=(collection_name | default('nyc_taxis')), configset_path="configsets/nyc_taxis" %}
         {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
         {% endwith %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
@@ -180,7 +180,7 @@
                 "name": "commit-loop",
                 "operation": {
                   "operation-type": "commit",
-                  "collection": "nyc_taxis"
+                  "collection": "{{ collection_name | default('nyc_taxis') }}"
                 },
                 "clients": 1,
                 "target-interval": 30,

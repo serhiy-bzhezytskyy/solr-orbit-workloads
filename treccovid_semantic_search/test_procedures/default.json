@@ -15,7 +15,7 @@
         {% with default_index_settings={
           "index.refresh_interval": "5s",
           "index.translog.flush_threshold_size": "1g"
-        }, configset_path="configsets/treccovid_fast", configset_name="treccovid_fast" %}
+        }, configset_path="configsets/treccovid_fast", configset_name=((collection_name | default('treccovid')) ~ "_fast") %}
         {{ benchmark.collect(parts="../common_operations/create_index.json") }},
         {% endwith %}
         {% with default_index_settings={}, collection_name="treccovid" %}

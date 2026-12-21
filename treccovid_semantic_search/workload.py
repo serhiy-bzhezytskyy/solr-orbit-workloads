@@ -52,6 +52,8 @@ class QueryParamSource:
     # noinspection PyUnusedLocal
     def __init__(self, workload, params, **kwargs):
         self._params = params
+        # the collection the workload declares: it carries the workload parameter collection_name when a run sets it
+        self._collection = workload.collections[0].name if workload.collections else COLLECTION
         self.infinite = True
         # with num-variable-queries above 0 each request asks one of the 50 queries of the corpus; with 0 it asks the one the operation holds
         self._texts = _query_texts() if params.get("num-variable-queries", 0) > 0 else []
@@ -68,7 +70,7 @@ class QueryParamSource:
             local_params = body["query"].partition("}")[0]
             text = random.choice(self._texts).replace("\\", "\\\\").replace('"', '\\"')
             body["query"] = local_params + "}" + text + '"'
-        result = {"collection": COLLECTION, "body": body}
+        result = {"collection": self._collection, "body": body}
         if "cache" in self._params:
             result["cache"] = self._params["cache"]
         return result
