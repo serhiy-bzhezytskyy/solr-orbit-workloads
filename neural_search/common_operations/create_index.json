@@ -4,6 +4,6 @@
       "collection": "quora-dense-embedding",
       "configset-path": "configsets/quora-dense-embedding",
       "num-shards": {{ num_shards | default(1) }},
-      "replication-factor": {{ replication_factor | default(2) }}
+      "replication-factor": {{ replication_factor | default(1) }}
     }
   }
