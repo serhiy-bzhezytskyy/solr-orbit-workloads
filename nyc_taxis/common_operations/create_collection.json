@@ -1,0 +1,9 @@
+{
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "{{ collection_name | default('nyc_taxis') }}",
+      {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/nyc_taxis') }}",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  }

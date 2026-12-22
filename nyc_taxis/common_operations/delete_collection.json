@@ -1,0 +1,8 @@
+{
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "{{ collection_name | default('nyc_taxis') }}",
+      {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  }

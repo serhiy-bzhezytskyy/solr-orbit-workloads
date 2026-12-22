@@ -3,13 +3,20 @@
       "description": "Indexes half the data for NYC Taxis, then concurrently queries Solr while indexing again.",
       "default": false,
       "schedule": [
-        {% with collection_name=(collection_name | default('nyc_taxis')) %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
-        {% endwith %}
-        {% with collection_name=(collection_name | default('nyc_taxis')), configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
-        {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        
+        {
+          "operation": {"operation-type": "delete-collection", "collection": "{{ collection_name | default('nyc_taxis') }}", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+        },
+        {
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "{{ collection_name | default('nyc_taxis') }}",
+            {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/nyc_taxis') }}",
+            "num-shards": {{ num_shards | default(1) }},
+            "replication-factor": {{ replication_factor | default(1) }}
+          }
+        },
+        {"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
         {
           "name": "initial-index-append",
           "operation": {
@@ -30,12 +37,13 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {
-            "operation-type": "commit",
-            "collection": "{{ collection_name | default('nyc_taxis') }}"
-          }
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('nyc_taxis') }}"}
         },
-        {{ benchmark.collect(parts="../../common_operations/optimize.json") }},
+        {
+          "operation": {"operation-type": "optimize", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        
+        
         {
           "parallel": {
             "tasks": [
@@ -74,6 +82,7 @@
                 "target-throughput": {{ distance_amount_facet_target_throughput or target_throughput | default(2) | tojson }},
                 "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
               },
+              
               {
                 "operation": "date_range_facet",
                 "time-period": {{ date_range_facet_time_period or time_period | default(300) | tojson }},
@@ -118,18 +127,24 @@
         }
       ]
     },
-    {
+{
       "name": "indexing-search-longevity-test",
-      "description": "Concurrently indexes and queries NYC Taxis data in Solr.",
+      "description": "Indexes half the data for NYC Taxis, then concurrently queries Solr while indexing again.",
       "default": false,
       "schedule": [
-        {% with collection_name=(collection_name | default('nyc_taxis')) %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
-        {% endwith %}
-        {% with collection_name=(collection_name | default('nyc_taxis')), configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
-        {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {
+          "operation": {"operation-type": "delete-collection", "collection": "{{ collection_name | default('nyc_taxis') }}", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+        },
+        {
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "{{ collection_name | default('nyc_taxis') }}",
+            {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/nyc_taxis') }}",
+            "num-shards": {{ num_shards | default(1) }},
+            "replication-factor": {{ replication_factor | default(1) }}
+          }
+        },
+        {"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
         {
           "parallel": {
             "tasks": [
@@ -168,6 +183,7 @@
                 "target-throughput": {{ distance_amount_facet_target_throughput or target_throughput | default(2) | tojson }},
                 "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
               },
+              
               {
                 "operation": "date_range_facet",
                 "time-period": {{ date_range_facet_time_period or time_period | default(300) | tojson }},
@@ -211,4 +227,4 @@
           }
         }
       ]
-    }
+ }

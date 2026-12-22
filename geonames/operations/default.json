@@ -52,27 +52,6 @@
     }
   },
   {
-    "name": "expression",
-    "operation-type": "search",
-    "body": {
-      "query": "{!func}custom_func_expression(population,location_lon,location_lat)"
-    }
-  },
-  {
-    "name": "painless_static",
-    "operation-type": "search",
-    "body": {
-      "query": "{!func}custom_func_painless_static(population,location_lon,location_lat)"
-    }
-  },
-  {
-    "name": "painless_dynamic",
-    "operation-type": "search",
-    "body": {
-      "query": "{!func}custom_func_painless_dynamic(population,location_lon,location_lat)"
-    }
-  },
-  {
     "name": "country_facet_uncached",
     "operation-type": "search",
     "body": {
@@ -110,10 +89,31 @@
   {
     "name": "cursor_pagination",
     "operation-type": "paginated-search",
-    "q": "*:*",
     "pages": 25,
     "results-per-page": 1000,
+    "q": "*:*",
     "sort": "id asc"
+  },
+  {
+    "name": "expression",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_expression(population,location_lon,location_lat)"
+    }
+  },
+  {
+    "name": "painless_static",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_painless_static(population,location_lon,location_lat)"
+    }
+  },
+  {
+    "name": "painless_dynamic",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_painless_dynamic(population,location_lon,location_lat)"
+    }
   },
   {
     "name": "decay_geo_gauss_function_query",
@@ -198,11 +198,11 @@
     "operation-type": "search",
     "body": {
       "query": "*:*",
-      "sort": "geonameid desc,id desc",
       "params": {
         "minExactCount": 1,
         "cursorMark": "AoJwtIkTIA=="
-      }
+      },
+      "sort": "geonameid desc,id desc"
     }
   },
   {
@@ -218,26 +218,11 @@
     "operation-type": "search",
     "body": {
       "query": "*:*",
-      "sort": "geonameid asc,id asc",
       "params": {
         "minExactCount": 1,
         "cursorMark": "AoJwtIkTIX4="
-      }
-    }
-  },
-  {
-    "name": "numeric-term-cardinality-facet-high",
-    "operation-type": "search",
-    "body": {
-      "query": "*:*",
-      "limit": 0,
-      "facet": {
-        "geonameids": {
-          "type": "terms",
-          "field": "geonameid",
-          "limit": 50000
-        }
-      }
+      },
+      "sort": "geonameid asc,id asc"
     }
   },
   {
@@ -334,5 +319,20 @@
     "sample": {
       "query": "timezone:America",
       "size": 100
+    }
+  },
+  {
+    "name": "numeric-term-cardinality-facet-high",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "geonameids": {
+          "type": "terms",
+          "field": "geonameid",
+          "limit": 50000
+        }
+      }
     }
   }
