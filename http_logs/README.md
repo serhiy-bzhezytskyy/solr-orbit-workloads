@@ -51,11 +51,12 @@ The converter writes a marker where OpenSearch needed no value and Solr does; th
 
 ### Reindex
 
-The procedure `append-no-conflicts-index-reindex-only` indexes the corpus and then copies the seven collections into one new collection, `reindexed-logs`. Solr's `REINDEXCOLLECTION` takes one source and creates and locks its own target, so the copy is a streaming expression sent to the destination: `merge` of the `/export` of each source (sorted on `id`) inside `update` and `commit`. The procedure deletes and creates the destination first, from the config set of the first source, and no other procedure declares it.
+The procedure `append-no-conflicts-index-reindex-only` indexes the corpus and then copies the seven collections into one new collection, `reindexed-logs`. Solr's `REINDEXCOLLECTION` takes one source and creates and locks its own target, so the copy is a streaming expression sent to the destination: a `list` of seven copies, each an `update` and `commit` over the `/export` of one source (sorted on `id`), run one after the other. The procedure deletes and creates the destination first, from the config set of the first source, and no other procedure declares it.
 
 * Every stored field that no `copyField` fills is copied; `request_raw` is not read, the destination's `copyField` fills it again. A field without doc values (`request`, `geoip_location`) is read from its stored value (`includeStoredFields`).
 * A field name that starts with `@` has to be the last in the field list: `/export` refuses it at the start of a list.
 * The request waits for the whole copy (`request-timeout` 7200, as upstream's `request_timeout`).
+* The sources are not read side by side: a `merge` of two sources ended with `Idle timeout 60000 ms elapsed` at 386,000 documents on one node, while one source after the other copied 1.6 million.
 
 ### Left out
 

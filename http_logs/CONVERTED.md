@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `http_logs`
-- **Converted at**: `2026-12-22T15:44:55Z`
+- **Converted at**: `2026-12-22T15:51:55Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -45,7 +45,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - collection 'reindexed-logs' is not declared: only the reindex fills it, and the procedure of the reindex creates it itself, so no other procedure makes an empty one
 - ingest pipeline 'http-log-geoip-pipeline': its geoip processor is the class org.solrorbit.geoip.GeoIpUpdateProcessorFactory of the workload (source in _tools/geoip), and sits in the config sets named <collection>_geoip that the procedure takes when the pipeline is chosen: the node needs a module that holds its jar and MaxMind's reader (SOLR_MODULES), and the database file, named by -Dgeoip.database (default /opt/geoip/GeoLite2-City.mmdb)
 - test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 9 (char 459)); copied verbatim
-- reindex: written as a streaming expression that merges the export of logs-181998, logs-191998, logs-201998, logs-211998, logs-221998, logs-231998, logs-241998 into 'reindexed-logs', which the procedure creates from the config set of 'logs-181998'; REINDEXCOLLECTION takes one source and creates and locks its own
+- reindex: written as a streaming expression that copies the export of logs-181998, logs-191998, logs-201998, logs-211998, logs-221998, logs-231998, logs-241998, one after the other, into 'reindexed-logs', which the procedure creates from the config set of 'logs-181998'; REINDEXCOLLECTION takes one source and creates and locks its own
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - cluster-health (cluster-health): target 'logs-*' matches 7 collections and a Solr update request acts on the first one only, so it was pointed at 'logs-181998'; not covered: logs-191998, logs-201998, logs-211998, logs-221998, logs-231998, logs-241998
 - create-collection: OpenSearch index settings dropped, Solr does not read them
