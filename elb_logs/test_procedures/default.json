@@ -6,8 +6,7 @@
         {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
         {% endwith %}
-        {{ benchmark.collect(parts="sql/elb-logs-schedule.json") }},
-    {{ benchmark.collect(parts="sql/sql-extra-schedule.json") }}
+        {{ benchmark.collect(parts="sql/elb-logs-schedule.json") }}
       ]
     },
     {
@@ -18,8 +17,7 @@
         {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
         {% endwith %}
-        {{ benchmark.collect(parts="sql/test-schedule.json") }},
-    {{ benchmark.collect(parts="sql/sql-extra-test-schedule.json") }}
+        {{ benchmark.collect(parts="sql/test-schedule.json") }}
       ]
     },
     {

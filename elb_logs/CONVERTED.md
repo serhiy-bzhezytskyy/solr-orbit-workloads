@@ -6,20 +6,16 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `elb_logs`
-- **Converted at**: `2026-12-22T18:01:37Z`
+- **Converted at**: `2026-12-22T18:13:24Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
-- `t1-18-latency-errors-by-consumer`
 - `put-settings`
 - `put-settings`
-- `t1-18-latency-errors-by-consumer`
-- `t1-18-latency-errors-by-consumer`
 
 ### Why they were left out
 
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: a condition after stats filters the groups and has no form in Solr's SQL here; a streaming expression was tried too and refused: a condition after this stats has no streaming form here: `t1-18-latency-errors-by-consumer`
 - it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
 
 ## Conversion Issues
@@ -37,6 +33,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 't1-14-client-elb-url-counts' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 't1-15-safari-urls' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-17-scanner-hunting' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 't1-18-latency-errors-by-consumer' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-19-latency-per-backend' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-20-latency-percentiles-over-time' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-21-p95-latency-per-status' is a PPL query written as a streaming expression over /export, which Solr runs without a module
@@ -76,6 +73,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 't1-14-client-elb-url-counts' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 't1-15-safari-urls' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-17-scanner-hunting' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 't1-18-latency-errors-by-consumer' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-19-latency-per-backend' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-20-latency-percentiles-over-time' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't1-21-p95-latency-per-status' is a PPL query written as a streaming expression over /export, which Solr runs without a module
@@ -109,8 +107,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - optimize.json: the force-merge part is an optimize alone: Solr's optimize returns when the merge is done, so the refresh and the wait for merges that follow it upstream are left out
 - index.json: the index sort it declares was not applied: only a sort named in a procedure's index settings is carried over, and every procedure here runs on an unsorted collection
 - removed inline task of type 'put-settings' in elb-logs-schedule.json
-- removed task of 't1-18-latency-errors-by-consumer' in elb-logs-schedule.json
-- removed task of 't1-18-latency-errors-by-consumer' in test-schedule.json
 - procedure 'append-no-conflicts-index-only' is the default: the upstream default was left out and a workload needs one
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files

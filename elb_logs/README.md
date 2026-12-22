@@ -1,6 +1,6 @@
 # elb_logs workload
 
-Access logs of an Application Load Balancer: 56,048,585 documents (2.76 GB compressed), one per request, with the request line broken out into method, URL, host, path and query. This workload is the OpenSearch Benchmark workload of the same name, converted with `solr-orbit convert-workload`, with one addition: the 38 queries of the original are written in PPL, which Solr does not have, so they are rewritten by hand as Solr requests (see `SQL.md`).
+Access logs of an Application Load Balancer: 56,048,585 documents (2.76 GB compressed), one per request, with the request line broken out into method, URL, host, path and query. This workload is the OpenSearch Benchmark workload of the same name, converted with `solr-orbit convert-workload`. The 38 queries of the original are written in PPL, which Solr does not have, so the conversion writes them as Solr requests (see `SQL.md`).
 
 ## The corpus
 

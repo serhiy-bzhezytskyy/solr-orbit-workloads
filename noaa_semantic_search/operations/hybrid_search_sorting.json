@@ -98,42 +98,42 @@
       "sort": "PRCP desc, date asc"
     }
   },
-{
-  "name": "hybrid-query-3-subqueries-sort-by-two-fields-search-after",
-  "operation-type": "search",
-  "body": {
-    "queries": {
-      "q0": {
-        "lucene": {
-          "query": "station_country_code:JA"
+  {
+    "name": "hybrid-query-3-subqueries-sort-by-two-fields-search-after",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
         }
       },
-      "q1": {
-        "lucene": {
-          "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
-        }
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
       },
-      "q2": {
-        "lucene": {
-          "query": "date:[2016-06-04T00:00:00Z TO *]"
-        }
-      }
-    },
-    "limit": 100,
-    "params": {
-      "combiner": true,
-      "combiner.algorithm": "rrf",
-      "combiner.rrf.k": 60,
-      "combiner.query": [
-        "q0",
-        "q1",
-        "q2"
-      ],
-      "shards.rows": 100
-    },
-    "sort": "PRCP desc, date asc",
-    "filter": [
-      "(PRCP:[* TO 5} OR (PRCP:5 AND date:{1970-01-01T00:00:00.002Z TO *]))"
-    ]
+      "sort": "PRCP desc, date asc",
+      "filter": [
+        "(PRCP:[* TO 5.0} OR (PRCP:5.0 AND date:{\"1970-01-01T00:00:00.002Z\" TO *]))"
+      ]
+    }
   }
-}

@@ -90,7 +90,13 @@
     "target-throughput": {{ stream_t1_17_scanner_hunting_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ stream_t1_17_scanner_hunting_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-t1-18-latency-errors-by-consumer",
+    "warmup-iterations": {{ stream_t1_18_latency_errors_by_consumer_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t1_18_latency_errors_by_consumer_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t1_18_latency_errors_by_consumer_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t1_18_latency_errors_by_consumer_clients or search_clients | default(1) }}
+  },
   {
     "operation": "stream-t1-19-latency-per-backend",
     "warmup-iterations": {{ stream_t1_19_latency_per_backend_warmup_iterations or warmup_iterations | default(100) | tojson }},

@@ -89,7 +89,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-t1-18-latency-errors-by-consumer",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "stream-t1-19-latency-per-backend",
     "warmup-iterations": 1,

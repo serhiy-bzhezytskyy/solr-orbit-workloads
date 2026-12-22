@@ -1,7 +1,0 @@
-  {
-    "operation": "t1-18-latency-errors-by-consumer",
-    "warmup-iterations": 1,
-    "iterations": 1,
-    "target-throughput": 1,
-    "clients": 1
-  }

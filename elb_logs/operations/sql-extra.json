@@ -1,6 +1,0 @@
-  {
-      "name": "t1-18-latency-errors-by-consumer",
-      "operation-type": "raw-request",
-      "method": "GET",
-      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D25%2C+sort%28having%28select%28leftOuterJoin%28facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B0+TO+%2A%5D%22%2C+buckets%3D%22user_agent%2Chttp_method%2Curl_path%22%2C+bucketSorts%3D%22user_agent+asc%2Chttp_method+asc%2Curl_path+asc%22%2C+bucketSizeLimit%3D-1%2C+count%28%2A%29%2C+per%28target_processing_time%2C99%29%29%2C+select%28facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B0+TO+%2A%5D+AND+elb_status_code%3A%5B500+TO+%2A%5D%22%2C+buckets%3D%22user_agent%2Chttp_method%2Curl_path%22%2C+bucketSorts%3D%22user_agent+asc%2Chttp_method+asc%2Curl_path+asc%22%2C+bucketSizeLimit%3D-1%2C+count%28%2A%29%29%2C+user_agent%2C+http_method%2C+url_path%2C+count%28%2A%29+as+errors%29%2C+on%3D%22user_agent%2Chttp_method%2Curl_path%22%29%2C+user_agent%2C+http_method%2C+url_path%2C+count%28%2A%29+as+requests%2C+per%28target_processing_time%2C99%29+as+latency_p99%2C+coalesce%28errors%2C0%29+as+errors%29%2C+gteq%28requests%2C10%29%29%2C+by%3D%22latency_p99+desc%22%29%2C+sort%3D%22latency_p99+desc%22%29"
-  }

@@ -54,4 +54,11 @@
     "iterations": {{ hybrid_query_3_subqueries_sort_by_two_fields_test_iteration or test_iterations | default(100) | tojson }},
     "target-throughput": {{ hybrid_query_3_subqueries_sort_by_two_fields_target_throughput or target_throughput | default(0) | tojson }},
     "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "hybrid-query-3-subqueries-sort-by-two-fields-search-after",
+    "warmup-iterations": {{ hybrid_query_3_subqueries_sort_by_two_fields_search_after_warmup_iterations or warmup_iterations | default(25) | tojson }},
+    "iterations": {{ hybrid_query_3_subqueries_sort_by_two_fields_search_after_test_iteration or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ hybrid_query_3_subqueries_sort_by_two_fields_search_after_target_throughput or target_throughput | default(0) | tojson }},
+    "clients": {{ search_clients | default(1) }}
   }
