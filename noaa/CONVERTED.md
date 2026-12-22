@@ -6,26 +6,26 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `noaa`
-- **Converted at**: `2026-12-22T15:44:58Z`
+- **Converted at**: `2026-12-22T17:51:23Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
-- `last_max_temp_per_station_top_metrics_10_sort_by (not translated: terms aggregation 'station' has option(s) ['order'] that are not translated)`
 - `range-auto-date-histo (auto_date_histogram)`
 - `range-auto-date-histo-with-metrics (auto_date_histogram)`
 - `range-auto-date-histo-with-time-zone (auto_date_histogram)`
-- `last_max_temp_per_station_top_metrics_10_sort_by (not translated: terms aggregation 'station' has option(s) ['order'] that are not translated)`
 - `range-auto-date-histo (auto_date_histogram)`
 - `range-auto-date-histo-with-metrics (auto_date_histogram)`
 - `range-auto-date-histo-with-time-zone (auto_date_histogram)`
 
 ## Conversion Issues
 
+- operation 'last_max_temp_per_station_top_metrics_10_sort_by' orders the buckets of a terms aggregation by the last document of each: written as a streaming expression over /export, which returns those documents and reads every match
 - test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 9 column 9 (char 553)); copied verbatim
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
+- operation 'last_max_temp_per_station_top_metrics_10_sort_by' orders the buckets of a terms aggregation by the last document of each: written as a streaming expression over /export, which returns those documents and reads every match
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - check_cluster_health.json: check-cluster-health reads the cluster state and does not wait for a status: a Solr collection creation has returned when it is read
@@ -34,7 +34,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - default.json: the commit-after-force-merge task written as in the shared parts
 - default.json: the force-merge task named by its type written as in the shared parts
 - default.json: the commit-after-force-merge task written as in the shared parts
-- removed task of 'last_max_temp_per_station_top_metrics_10_sort_by' in default.json
 - removed task of 'range-auto-date-histo' in default.json
 - removed task of 'range-auto-date-histo-with-metrics' in default.json
 - removed task of 'range-auto-date-histo-with-time-zone' in default.json

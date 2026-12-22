@@ -300,6 +300,12 @@
     }
   },
   {
+    "name": "last_max_temp_per_station_top_metrics_10_sort_by",
+    "operation-type": "raw-request",
+    "method": "GET",
+    "path": "/solr/{{collection_name | default('weather-data-2016')}}/stream?expr=top%28n%3D10%2C+unique%28search%28{{collection_name | default('weather-data-2016')}}%2C+q%3D%22%28station_elevation%3A%7B1000+TO+%2A%5D%29+AND+station_id%3A%2A+AND+date%3A%2A%22%2C+fl%3D%22station_id%2Cdate%2CTMAX%22%2C+sort%3D%22station_id+asc%2Cdate+desc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22station_id%22%29%2C+sort%3D%22TMAX+desc%22%29"
+  },
+  {
     "name": "max_temp_per_station_5000",
     "operation-type": "search",
     "body": {
