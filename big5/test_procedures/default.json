@@ -28,8 +28,7 @@
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
     {{ benchmark.collect(parts="sql/sql-schedule.json") }},
-    {{ benchmark.collect(parts="sql/sql-schedule-histogram-only.json") }},
-    {{ benchmark.collect(parts="sql/sql-timeseries-schedule.json") }}
+    {{ benchmark.collect(parts="sql/sql-schedule-histogram-only.json") }}
   ]
 },
 {
