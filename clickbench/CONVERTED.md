@@ -6,12 +6,11 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `clickbench`
-- **Converted at**: `2026-12-22T18:01:36Z`
+- **Converted at**: `2026-12-22T19:18:53Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
-- `q29-referer-analysis`
 - `q43-hourly-pageviews`
 - `dsl-q19-user-minute-search (not translated: multi_terms agg 'UserID|m|SearchPhrase' has a setting (an order other than by count or by a sub-aggregation, min_doc_count, missing, a script) that is not translated)`
 - `dsl-q28-counter-url-length (not translated: avg aggregation 'l' has a script that is not '_value + N', '_value - N' or '_value * N' on a field's sum)`
@@ -36,7 +35,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 ### Why they were left out
 
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'referer' has no form in Solr's SQL here: `q29-referer-analysis`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: a group key span() has no form in Solr's SQL, which has no date truncation; a streaming expression was tried too and refused: 'head N from M' has a streaming form only after a count, sum, min, max or avg by group keys: `q43-hourly-pageviews`
 - operation type 'wait-for-recovery' has no Solr counterpart: `wait-for-recovery`
 - snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart: `restore-snapshot`, `create-snapshot-repository`
@@ -72,6 +70,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 'q26-search-phrases-sorted' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q27-search-phrases-multi-sort' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q28-counter-url-length' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 'q29-referer-analysis' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q30-resolution-width-sums' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q31-search-engine-client-stats' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q32-watch-client-stats' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql

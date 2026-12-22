@@ -81,12 +81,4 @@
   "schedule": [
     {{ benchmark.collect(parts="sql/clickbench-schedule.json") }}
   ]
-},
-{
-  "name": "stream-clickbench",
-  "description": "Hand-written Solr streaming expressions (/stream) for the ClickBench query the conversion leaves out: q29. Run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
-  "default": false,
-  "schedule": [
-    {{ benchmark.collect(parts="stream/stream-clickbench-schedule.json") }}
-  ]
 }
