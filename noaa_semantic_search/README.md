@@ -52,6 +52,8 @@ The workload indexes a daily weather measurement dataset from [NOAA](ftp://ftp.n
 
 Solr's combiner has one built-in algorithm, reciprocal rank fusion. The workload merges the lists with it, `rank_constant` 60 (`combiner.rrf.k`), and every list contributes `shards.rows` documents from each shard. The OpenSearch workload of this name merges them with its normalization processor, which scales each list to 0..1 (`min_max`) and averages the scores. The fused order is therefore not the one the `min_max` pipeline gives. Against OpenSearch 3.10.0 running its own reciprocal rank fusion, the six hybrid operations without aggregations returned the same set of documents on the first 100,000 documents. On a random 3 % sample of the corpus (1,010,826 documents) only the sorted one did: the queries of the others are constant-score (`term` on a string, `range`), so all the documents of a list tie, and which 100 of them come first depends on each engine's internal document order. Compare those operations by their cost and not by the documents they return.
 
+On Solr 10.1.0 the `numFound` of a combined query is the count of its largest query, not the number of distinct documents the queries match (SOLR-18550, fixed in 9.12 and 10.2). On 1,000 documents, queries that match 197 and 535 of them, 643 together, answer `numFound` 535; OpenSearch answers 643.
+
 A hybrid query with one query is accepted. The combiner takes up to five (`maxCombinerQueries`).
 
 ### Aggregations next to a hybrid query
