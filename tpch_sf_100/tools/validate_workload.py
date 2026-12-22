@@ -85,15 +85,15 @@ def check_indices(workload_dir):
 
 
 QUERY_OPS = [
-    "q01-pricing-summary", "q02-minimum-cost-supplier", "q03-shipping-priority",
-    "q04-order-priority-checking", "q05-local-supplier-volume", "q06-forecasting-revenue-change",
-    "q07-volume-shipping", "q08-national-market-share", "q09-product-type-profit-measure",
-    "q10-returned-item-reporting", "q11-important-stock-identification",
-    "q12-shipping-modes-and-order-priority", "q13-customer-distribution",
-    "q14-promotion-effect", "q15-top-supplier", "q16-parts-supplier-relationship",
-    "q17-small-quantity-order-revenue", "q18-large-volume-customer",
-    "q19-discounted-revenue", "q20-potential-part-promotion",
-    "q21-suppliers-who-kept-orders-waiting", "q22-global-sales-opportunity",
+    "stream-q01-pricing-summary", "stream-q02-minimum-cost-supplier", "stream-q03-shipping-priority",
+    "stream-q04-order-priority-checking", "stream-q05-local-supplier-volume", "stream-q06-forecasting-revenue-change",
+    "stream-q07-volume-shipping", "stream-q08-national-market-share", "stream-q09-product-type-profit-measure",
+    "stream-q10-returned-item-reporting", "stream-q11-important-stock-identification",
+    "stream-q12-shipping-modes-and-order-priority", "stream-q13-customer-distribution",
+    "stream-q14-promotion-effect", "stream-q15-top-supplier", "stream-q16-parts-supplier-relationship",
+    "stream-q17-small-quantity-order-revenue", "stream-q18-large-volume-customer",
+    "stream-q19-discounted-revenue", "stream-q20-potential-part-promotion",
+    "stream-q21-suppliers-who-kept-orders-waiting", "stream-q22-global-sales-opportunity",
 ]
 
 
