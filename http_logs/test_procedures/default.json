@@ -548,7 +548,53 @@
         {% endwith %}
       ]
     },
-    
+    {
+      "name": "append-index-only-with-ingest-pipeline",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. Runs the documents through an ingest node pipeline to parse the http logs. May require --opensearch-plugins='ingest-geoip' ",
+      "schedule": [
+        {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
+        {% with default_index_settings={}, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
+        {% endwith %}
+        
+        {
+          "operation": "index-append-with-ingest-{{ingest_pipeline | default('baseline')}}-pipeline",
+          "warmup-time-period": 240,
+          "clients": {{bulk_indexing_clients | default(8)}},
+          "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+        },
+        {
+          "name": "commit-after-index-logs-181998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-181998"}
+        },
+{
+          "name": "commit-after-index-logs-191998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-191998"}
+        },
+{
+          "name": "commit-after-index-logs-201998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-201998"}
+        },
+{
+          "name": "commit-after-index-logs-211998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-211998"}
+        },
+{
+          "name": "commit-after-index-logs-221998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-221998"}
+        },
+{
+          "name": "commit-after-index-logs-231998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-231998"}
+        },
+{
+          "name": "commit-after-index-logs-241998",
+          "operation": {"operation-type": "commit", "collection": "{{ collection_prefix | default('') }}logs-241998"}
+        },
+        {{ benchmark.collect(parts="../common_operations/optimize.json") }}
+      ]
+    },
     {
       "name": "update",
       "schedule": [

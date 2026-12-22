@@ -31,6 +31,7 @@ Modifications to the source data:
 * `append-no-conflicts-index-only`: indexes the whole corpus, no queries.
 * `append-sorted-no-conflicts`: indexes the whole corpus into collections whose index is sorted by `@timestamp`, newest first. Each collection gets a config set of its own (`configsets/<collection>_sorted`) whose merge policy is `SortingMergePolicyFactory`; the procedure only passes the suffix `_sorted`.
 * `update`: indexes the corpus with a quarter of the ids repeated (`conflict_probability`, default 25), so that the repeated documents update the earlier ones; on the 7,000-line test corpus of `--test-mode` it leaves 5,212 documents.
+* `append-index-only-with-ingest-pipeline`: indexes the whole corpus through an update chain of the config set, chosen by `ingest_pipeline` (see below), then commits and optimizes. No queries.
 * `intra-segment`: indexes the whole corpus, then runs the 27 operations of `operations/intra-segment.json` (facets, cardinality, percentiles, significant terms, span and interval queries, a histogram of `size`, …).
 
 ### Values written by hand
@@ -52,11 +53,23 @@ The converter writes a marker where OpenSearch needed no value and Solr does; th
 
 * `grpc-index-append`, `grpc-cbor-index-append` and the procedure `grpc-append-no-conflicts-index-only`: Solr has no gRPC request transport.
 * The seven `create-http-log-*-search-pipeline` operations and the procedure `search-pipeline`: they measure OpenSearch's search-pipeline framework, which Solr does not have.
-* The four ingest-pipeline operations and the procedure `append-index-only-with-ingest-pipeline`: Solr has no grok or GeoIP processor.
+* `index-append-with-ingest-geoip-pipeline` and `ingest_pipeline: geoip`: Solr has no update processor that looks an address up in a GeoIP database; one needs a processor of our own on the node and a database file. The operation is not part of this workload.
 * `reindex` and the procedure `append-no-conflicts-index-reindex-only`: `REINDEXCOLLECTION` takes one source and creates its own target, and the operation copies seven indexes into one. The collection `reindexed-logs`, which only the reindex filled, is not declared either.
 * `intra-terms-top-hits-facet` asks for three documents of each of five status buckets with no query, so every document scores the same; it is a `terms` facet on `id` ordered by the index (`method` `stream`) under the bucket. On the 65.8 million documents both engines return the same five buckets with the same counts (55,316,315, 10,170,927, 165,750, 126,648, 4,186) and three documents of each bucket's status, which are not the same documents.
 * `intra-match-top-hits-facet` is not under a bucket, so it is a search with `limit` 3: the same 57,637,748 hits and the same top score (1.61969) as OpenSearch; the documents that share that score come in each engine's own order.
-* The generated-corpus option of upstream (`expand-data-corpus.py`) and the `unparsed` data set belong to the ingest pipelines and are not part of this workload.
+* The generated-corpus option of upstream (`expand-data-corpus.py`) is not part of this workload.
+
+### Ingest pipelines
+
+OpenSearch's ingest pipelines are update chains in the `solrconfig.xml` of each config set, each with an update handler of the same name (`/update/http-log-grok-pipeline`); the bulk operation names the handler (`update-handler`). The procedure `append-index-only-with-ingest-pipeline` takes `ingest_pipeline`:
+
+* `baseline` (default): the pipeline of upstream that changes nothing (an `uppercase` of a field that does not exist), as a chain with a processor that matches no field. It measures the cost of going through a chain. The documents are those of the parsed corpus.
+* `grok`: the documents of the `unparsed` corpus (`documents-<n>.unparsed.json.bz2`, one `message` field with the log line, the timestamp in the zone -05:00; 247,249,096 lines in all), cut into `clientip`, `@timestamp`, `request`, `status` and `size` by the chain: the field is copied once for each capture, each copy is cut by a regular expression expanded from the grok pattern of upstream, copies that matched nothing are dropped, and the timestamp is parsed. `message` stays in the document. Like the parsed corpus it has to be provided locally (see the note at the top).
+* `geoip`: left out, see above.
+
+`index-append-with-timestamp-pipeline` (the grok of the timestamp alone) is converted too, but no procedure selects it: upstream's procedure creates `create-http-log-<ingest_pipeline>-pipeline` and the pipeline of that operation is named `create-timestamp-pipeline`.
+
+How it differs from OpenSearch's grok: a line the pattern does not match fails the document there, and here it is indexed with `message` only; a pattern is matched once there and five times here (once for each field), so the indexing rate of `grok` is not the rate of OpenSearch's pipeline for the same work. Measured on 1,000 lines of the first file written in the unparsed form, against OpenSearch 3.10.0 (`_simulate` of the pipeline of upstream): the same five fields on every line (0 of 1,000 differ), and the instants equal the epoch seconds of the parsed corpus. Run through the procedure on the 1,000-line test corpus of each of the seven files (`--test-mode`), the seven collections hold 7,000 documents whose fields equal the parsed corpus's, for `grok` and `baseline` with no error. The whole unparsed corpus has not been run.
 
 ### Parameters
 
@@ -70,6 +83,7 @@ This workload allows the following parameters to be specified using `--workload-
 * `date_range_start` and `date_range_end`: The range of the hourly facets, see above.
 * `conflicts`, `on_conflict` and `conflict_probability` (defaults: random, update, 25): used by the procedure `update` only.
 * `max_segments`: If set, the force-merge after indexing merges down to this number of segments.
+* `ingest_pipeline` (default: `baseline`): Only for `append-index-only-with-ingest-pipeline`: `baseline` or `grok`, see above.
 * `error_level` (default: "non-fatal"): Available for bulk operations only to specify ignore-response-error-level.
 * `warmup_iterations` and `iterations`: For the search operations; each operation also has `<operation>_warmup_iterations` and `<operation>_iterations`.
 * `target_throughput` (default: default values for each operation): Number of requests per second; each operation also has `<operation>_target_throughput`.
