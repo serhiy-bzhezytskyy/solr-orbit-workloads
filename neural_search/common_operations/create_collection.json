@@ -1,7 +1,7 @@
 {
     "operation": {
       "operation-type": "create-collection",
-      "collection": "quora-dense-embedding",
+      "collection": "{{ collection_name | default('quora-dense-embedding') }}",
       "configset-path": "configsets/quora-dense-embedding",
       "num-shards": {{ num_shards | default(1) }},
       "replication-factor": {{ replication_factor | default(1) }}
