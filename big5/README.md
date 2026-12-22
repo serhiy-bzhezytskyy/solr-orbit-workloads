@@ -95,8 +95,10 @@ The operations are defined in `operations/default.json`, `operations/intra-segme
 `intra-percentiles-facet` is `percentile(metrics_size, ...)` and `intra-percentile-ranks-facet` counts the documents at or below each value instead of returning a percent; the percent is the count divided by `countvals`. The ranks 100, 500 and 1000 of the original are below the smallest `metrics.size` (1,001), so they return 0 on both engines. Both engines approximate with a t-digest, with different classes: on the 1,330-document sample the 99th percentile is 5,359 exactly, 5,370 in Solr and 5,557 in OpenSearch, and ranks inside the data's range differ from the exact value by up to 0.3 points in OpenSearch.
 
 Not in this workload: the two `auto_date_histogram` operations (Solr's range facet takes its interval in the
-request, so they would measure a different thing), `top_hits` under `terms`, and the gRPC procedure (Solr has no
-gRPC front end for requests). The PPL queries are the operations of `sql`.
+request, so they would measure a different thing), and the gRPC procedure (Solr has no gRPC front end for requests).
+The PPL queries are the operations of `sql`.
+
+`intra-terms-top-hits-facet` asks for three documents of each of five `terms` buckets with no query, so every document scores the same and OpenSearch's choice is its segment order. It is a `terms` facet on `id` ordered by the index (`method` `stream`) under the bucket: on the 1,330-document sample both engines return the same five buckets with the same counts and three documents of each, which are not the same documents.
 
 ## Parameters
 

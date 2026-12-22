@@ -225,6 +225,30 @@
     "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
   },
   {
+    "name": "intra-terms-top-hits-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "by_status": {
+          "type": "terms",
+          "field": "status",
+          "limit": 5,
+          "facet": {
+            "top_docs": {
+              "type": "terms",
+              "field": "id",
+              "method": "stream",
+              "limit": 3,
+              "sort": "index asc"
+            }
+          }
+        }
+      }
+    },
+    "collection": "{{ collection_prefix | default('') }}logs-181998,{{ collection_prefix | default('') }}logs-191998,{{ collection_prefix | default('') }}logs-201998,{{ collection_prefix | default('') }}logs-211998,{{ collection_prefix | default('') }}logs-221998,{{ collection_prefix | default('') }}logs-231998,{{ collection_prefix | default('') }}logs-241998"
+  },
+  {
     "name": "intra-match-top-hits-facet",
     "operation-type": "search",
     "body": {

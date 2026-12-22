@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `big5`
-- **Converted at**: `2026-12-21T14:38:56Z`
+- **Converted at**: `2026-12-22T11:18:21Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -16,7 +16,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `grpc-index-append`
 - `grpc-match-all`
 - `grpc-term`
-- `intra-terms-top-hits-facet (not translated: top_hits aggregation 'top_docs' needs one sort field)`
 - `ppl-range-auto-date-histo-with-metrics`
 - `ppl-range-auto-date-histo`
 - `range-auto-date-histo (auto_date_histogram)`
@@ -26,7 +25,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `grpc-term`
 - `ppl-range-auto-date-histo-with-metrics`
 - `ppl-range-auto-date-histo`
-- `intra-terms-top-hits-facet (not translated: top_hits aggregation 'top_docs' needs one sort field)`
 
 ### Why they were left out
 
@@ -145,12 +143,12 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed task of 'ppl-range-auto-date-histo' in ppl-schedule-histogram-only.json
 - removed task of 'range-auto-date-histo' in big5-schedule.json
 - removed task of 'range-auto-date-histo-with-metrics' in big5-schedule.json
-- removed task of 'intra-terms-top-hits-facet' in intra-segment-schedule.json
 - removed procedure 'grpc-big5': every task of grpc/grpc-schedule.json was left out
 - removed common_operations/grpc_index_append.json: only a procedure that was left out collected it
 - removed common_operations/grpc_workload_setup.json: only a procedure that was left out collected it
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - a composite aggregation with a date_histogram source is written as the date_histogram facet and its size is not carried: the composite returns the first size non-empty buckets by key, the facet every bucket of the range, so a range with more than size buckets returns more here
+- a top_hits without a sort in a bucket, over a match_all (every document scores 1), is a terms facet on the unique key, limit = size, ordered by the index, method stream: n documents of the bucket, the lowest ids in Solr and the first in segment order in OpenSearch, so the documents differ and the bucket keys and counts are what is compared
 - cardinality is written as hll(<field>): the facet function hll() has a fixed size (log2m 13) and takes no parameters (the stats component has its own accuracy parameter), so execution_hint is dropped; the count is exact on a one-shard collection and a HyperLogLog estimate across shards, so it differs from OpenSearch's estimate by the two methods' error once a field has many distinct values
 - cardinality is written as hll(<field>): the facet function hll() has a fixed size (log2m 13) and takes no parameters (the stats component has its own accuracy parameter); the count is exact on a one-shard collection and a HyperLogLog estimate across shards, so it differs from OpenSearch's estimate by the two methods' error once a field has many distinct values
 - extended_stats is written as eight functions (<name>_count, _min, _max, _avg, _sum, _sumsq, _variance, _stddev): the variance and the standard deviation are Solr's sample ones, which OpenSearch calls variance_sampling and std_deviation_sampling, and its default population ones and the sigma bounds are not produced
@@ -159,6 +157,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - percentile_ranks is written as the exact counts <name>_le_<value> and <name>_count: the rank is 100 * le / count, computed by the reader; OpenSearch's rank is a t-digest estimate, so the two differ by that estimate's error
 - percentiles is written as percentile(<field>, <percents>), an array in the order of the percents: both engines use a t-digest, and the values agree within each one's estimation error, not to the digit
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
+- the steps that delete, create and fill the collection take the workload parameter collection_name (default 'big5')
 
 ## Notes
 

@@ -201,6 +201,34 @@
     "collection": "{{collection_name | default('big5')}}"
   },
   {
+    "name": "intra-terms-top-hits-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "by_region": {
+          "type": "terms",
+          "field": "cloud_region",
+          "limit": 5,
+          "facet": {
+            "top_docs": {
+              "type": "terms",
+              "field": "id",
+              "method": "stream",
+              "limit": 3,
+              "sort": "index asc"
+            }
+          }
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
     "name": "intra-cardinality-facet",
     "operation-type": "search",
     "body": {

@@ -54,7 +54,7 @@ The converter writes a marker where OpenSearch needed no value and Solr does; th
 * The seven `create-http-log-*-search-pipeline` operations and the procedure `search-pipeline`: they measure OpenSearch's search-pipeline framework, which Solr does not have.
 * The four ingest-pipeline operations and the procedure `append-index-only-with-ingest-pipeline`: Solr has no grok or GeoIP processor.
 * `reindex` and the procedure `append-no-conflicts-index-reindex-only`: `REINDEXCOLLECTION` takes one source and creates its own target, and the operation copies seven indexes into one. The collection `reindexed-logs`, which only the reindex filled, is not declared either.
-* `intra-terms-top-hits-facet`: a `top_hits` aggregation per facet bucket has no counterpart in Solr's JSON facets.
+* `intra-terms-top-hits-facet` asks for three documents of each of five status buckets with no query, so every document scores the same; it is a `terms` facet on `id` ordered by the index (`method` `stream`) under the bucket. On the 65.8 million documents both engines return the same five buckets with the same counts (55,316,315, 10,170,927, 165,750, 126,648, 4,186) and three documents of each bucket's status, which are not the same documents.
 * `intra-match-top-hits-facet` is not under a bucket, so it is a search with `limit` 3: the same 57,637,748 hits and the same top score (1.61969) as OpenSearch; the documents that share that score come in each engine's own order.
 * The generated-corpus option of upstream (`expand-data-corpus.py`) and the `unparsed` data set belong to the ingest pipelines and are not part of this workload.
 
