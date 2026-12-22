@@ -229,7 +229,7 @@
   {
     "name": "stream-q23-google-title-search",
     "operation-type": "raw-request",
-    "path": "/solr/{{collection_name | default('clickbench')}}/stream?expr=facet%28{{collection_name | default('clickbench')}}%2C+q%3D%22%28Title%3A%2F.%2A%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D.%2A%2F+AND+%28%2A%3A%2A+-URL%3A%2F.%2A%5C%5C.%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D%5C%5C..%2A%2F%29+AND+SearchPhrase%3A%2A%29%22%2C+buckets%3D%22SearchPhrase%22%2C+bucketSorts%3D%22count%28%2A%29+desc%22%2C+bucketSizeLimit%3D10%2C+count%28%2A%29%2C+countDist%28UserID%29%29",
+    "path": "/solr/{{collection_name | default('clickbench')}}/stream?expr=facet%28{{collection_name | default('clickbench')}}%2C+q%3D%22%28Title%3A%2F.%2A%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D.%2A%2F+AND+%28%2A%3A%2A+-URL%3A%2F.%2A%5C.%5BgG%5D%5BoO%5D%5BoO%5D%5BgG%5D%5BlL%5D%5BeE%5D%5C..%2A%2F%29+AND+SearchPhrase%3A%2A%29%22%2C+buckets%3D%22SearchPhrase%22%2C+bucketSorts%3D%22count%28%2A%29+desc%22%2C+bucketSizeLimit%3D10%2C+count%28%2A%29%2C+countDist%28UserID%29%29",
     "method": "GET",
     "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (like() ignores case in PPL, LIKE in Solr's SQL does not and LOWER() has no form there: the select handler and a streaming search read it as a case-insensitive Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
   },
