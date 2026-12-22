@@ -72,7 +72,7 @@ Streaming expressions read the matching documents through `/export`, so every fi
 * `collection_name` (default: `clickbench`), `num_shards` (1), `replication_factor` (2), `configset_path`: the collection
 * `cluster_health` (default: `green`), `request_timeout` (60), `error_level` (`non-fatal`). `optimize_timeout` (600) is the timeout of each `optimize`; a `request_timeout` that a run sets applies to it too
 * `search_clients` (default: 1), `target_throughput` (2), `warmup_iterations` (100), `test_iterations` (100), `time_period` (300), `warmup_time_period` (120): the queries
-* `date_range_start`, `date_range_end`: the range of the streaming aggregation of `streaming-agg-clickbench`; the default is a placeholder to be replaced
+* `date_range_start`, `date_range_end`: the range of the buckets of `dsl-q43-hourly-pageviews`, a count by minute (default: `2013-07-01T00:00:00Z` to `2013-08-02T00:00:00Z`, the month the hits were collected in). Rows with an `EventTime` outside the range are in no bucket
 
 ## Checks
 

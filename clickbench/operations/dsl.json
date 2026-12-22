@@ -886,8 +886,8 @@
           "field": "EventTime",
           "gap": "+1MINUTE",
           "mincount": 1,
-          "start": "{{ date_range_start | default('REPLACE_WITH_START') }}",
-          "end": "{{ date_range_end | default('REPLACE_WITH_END') }}"
+          "start": "{{ date_range_start | default('2013-07-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2013-08-02T00:00:00Z') }}"
         }
       },
       "params": {

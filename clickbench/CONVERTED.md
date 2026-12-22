@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `clickbench`
-- **Converted at**: `2026-12-22T19:18:53Z`
+- **Converted at**: `2026-12-22T20:27:16Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
