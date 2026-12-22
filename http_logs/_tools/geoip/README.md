@@ -12,7 +12,7 @@ The schema of the workload has the Solr counterparts: `geoip_country_name` and `
 
 ## What `GeoIpUpdateProcessorFactory.java` does
 
-An update processor of about 70 lines (our code, Apache-2.0). Parameters of the chain entry: `database` (required, the path of the database file on the node), `fieldName` (default `clientip`), `countryField`, `cityField`, `locationField` (defaults `geoip_country_name`, `geoip_city_name`, `geoip_location`). For each document it looks the address up with MaxMind's `DatabaseReader` and sets the three fields, each only when the database has the value. An address that cannot be read fails the document with a 400, as the pipeline of OpenSearch fails it.
+An update processor of about 70 lines (our code, Apache-2.0). Parameters of the chain entry: `database` (required, the path of the database file on the node), `fieldName` (default `clientip`), `countryField`, `cityField`, `locationField` (defaults `geoip_country_name`, `geoip_city_name`, `geoip_location`). For each document it looks the address up with MaxMind's `DatabaseReader` and sets the three fields, each only when the database has the value. The value must be an IPv4 or IPv6 literal: anything else (a host name included) fails the document with a 400 before anything is looked up, so a value in a document never makes the node resolve a name through DNS; OpenSearch's pipeline also fails the document for a value that is not an address.
 
 ## What you need
 

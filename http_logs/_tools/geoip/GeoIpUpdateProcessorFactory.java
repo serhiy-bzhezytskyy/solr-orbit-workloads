@@ -62,6 +62,22 @@ public class GeoIpUpdateProcessorFactory extends UpdateRequestProcessorFactory {
     }
   }
 
+  private static final java.util.regex.Pattern IPV4 = java.util.regex.Pattern.compile("(?:[0-9]{1,3}\\.){3}[0-9]{1,3}");
+  private static final java.util.regex.Pattern IPV6 = java.util.regex.Pattern.compile("[0-9A-Fa-f:.]+(?:%[A-Za-z0-9._-]+)?");
+
+  /**
+   * The address of a literal, and nothing else: a value that is not an IPv4 or IPv6 literal is refused before anything resolves it, since
+   * InetAddress.getByName looks a host name up in DNS and the value comes from a document.
+   */
+  static InetAddress literal(String value) throws java.net.UnknownHostException {
+    boolean v4 = IPV4.matcher(value).matches();
+    boolean v6 = value.indexOf(':') >= 0 && IPV6.matcher(value).matches();
+    if (!v4 && !v6) {
+      throw new java.net.UnknownHostException("not an IP address literal: " + value);
+    }
+    return InetAddress.getByName(value);
+  }
+
   @Override
   public UpdateRequestProcessor getInstance(SolrQueryRequest req, SolrQueryResponse rsp, UpdateRequestProcessor next) {
     return new UpdateRequestProcessor(next) {
@@ -71,7 +87,7 @@ public class GeoIpUpdateProcessorFactory extends UpdateRequestProcessorFactory {
         Object ip = doc.getFieldValue(fieldName);
         if (ip != null) {
           try {
-            Optional<CityResponse> found = reader.tryCity(InetAddress.getByName(ip.toString()));
+            Optional<CityResponse> found = reader.tryCity(literal(ip.toString()));
             if (found.isPresent()) {
               CityResponse r = found.get();
               if (r.getCountry().getName() != null) doc.setField(countryField, r.getCountry().getName());
