@@ -1,6 +1,6 @@
 # clickbench workload
 
-ClickBench is the web analytics benchmark of ClickHouse: about 100 million page hits from Yandex.Metrica (99,997,497 documents, 23.7 GB compressed) and a set of analytical queries over them: counts, distinct counts, group-bys with sorts and limits, URL and search phrase filters. This workload is the OpenSearch Benchmark workload of the same name, converted with `solr-orbit convert-workload`. The requests the conversion cannot write are added by hand in `operations/sql-extra.json` and `operations/stream.json`.
+ClickBench is the web analytics benchmark of ClickHouse: about 100 million page hits from Yandex.Metrica (99,997,497 documents, 23.7 GB compressed) and a set of analytical queries over them: counts, distinct counts, group-bys with sorts and limits, URL and search phrase filters. This workload is the OpenSearch Benchmark workload of the same name, converted with `solr-orbit convert-workload`. The requests the conversion cannot write are added by hand in `operations/stream.json`.
 
 ## The corpus is not hosted
 
@@ -33,7 +33,7 @@ solr-orbit run \
 | `dsl-clickbench-test` | | The same, as a short run to check the setup. |
 | `streaming-agg-clickbench` | | Indexes the corpus and runs the aggregation queries the upstream workload names streaming-eligible. |
 | `sql-clickbench` | | The PPL queries as Solr requests (SQL handler, streaming expressions, select handler), without indexing. |
-| `stream-clickbench` | | `q29` and `q40`, hand-written streaming expressions (`/stream`). It does not index: run it on a collection that is already loaded. |
+| `stream-clickbench` | | `q29`, hand-written streaming expressions (`/stream`). It does not index: run it on a collection that is already loaded. |
 
 The upstream workload has more: two procedures that run the 43 queries as PPL, the piped query language of OpenSearch's SQL plugin, which Solr does not have, and a `clickbench-test` of the same. The PPL procedures themselves are left out; their queries are here as Solr SQL in `sql-clickbench` (below), and so are `put-settings`, the snapshot operations and `wait-for-recovery` left out. `dsl-clickbench` is the default here because the upstream default is the PPL one.
 
@@ -41,28 +41,28 @@ The upstream workload has more: two procedures that run the 43 queries as PPL, t
 
 The 46 `dsl` operations upstream are ClickBench queries as the search requests that OpenSearch's SQL plugin writes for them. 42 are here, converted to Solr JSON requests and facets:
 
-* `q19` (the minute of `EventTime` as the second key of a `multi_terms`), `q29` (`REGEXP_REPLACE(Referer, ...)` as the group key) and `q40` (a `CASE` as the group key) have no form in Solr's JSON facets, and `q28` (`AVG(CHAR_LENGTH(URL))`) averages a script, so `dsl-clickbench` leaves them out, and `CONVERTED.md` says why. Their PPL forms are below: `q19` and `q28` as streaming expressions written by the conversion, `q29` and `q40` by hand.
+* `q19` (the minute of `EventTime` as the second key of a `multi_terms`), `q29` (`REGEXP_REPLACE(Referer, ...)` as the group key) and `q40` (a `CASE` as the group key) have no form in Solr's JSON facets, and `q28` (`AVG(CHAR_LENGTH(URL))`) averages a script, so `dsl-clickbench` leaves them out, and `CONVERTED.md` says why. Their PPL forms are below: `q19`, `q28` and `q40` as streaming expressions written by the conversion, `q29` by hand.
 * A distinct count is `hll()`, an estimate, as `cardinality` is on OpenSearch, and the two engines differ by about 2 % on the 189,390-document sample (UserID: 35,769 exact, 35,604 on OpenSearch, 36,379 on Solr).
 * The index sort that upstream declares in `index.json` is not applied: every procedure runs on an unsorted collection.
 * Empty strings are not loaded. The loader adds documents through `pysolr`, which leaves out a field whose value is `""`, so a document with `"SearchPhrase": ""` has no `SearchPhrase` in Solr, where OpenSearch keeps the empty string. On the 1,000-document sample that is 17,865 values in 23 fields; for `SearchPhrase` 860 of the 1,000 documents are affected, and `q06`, `q17` and `q18` answer differently (OpenSearch 3.10.0: 1000 documents have the field and 113 distinct values; Solr: 140 and 112).
 
 ## The PPL queries as Solr requests
 
-The conversion writes 39 of the 43 queries of the upstream PPL procedures (`operations/default.json`): 30 in Solr SQL, 8 as streaming expressions (`q19`, `q21`, `q22`, `q23`, `q28`, `q30`, `q35`, `q36`) and one as a select request (`q24`). `q42` is hand-written SQL (`operations/sql-extra.json`), `q29` and `q40` are hand-written streaming expressions (`operations/stream.json`), and `q43` has a DSL form only. SQL needs `SOLR_MODULES=sql` on the node.
+The conversion writes 41 of the 43 queries of the upstream PPL procedures (`operations/default.json`): 30 in Solr SQL, 10 as streaming expressions (`q19`, `q21`, `q22`, `q23`, `q28`, `q30`, `q35`, `q36`, `q40`, `q42`) and one as a select request (`q24`). `q29` is a hand-written streaming expression (`operations/stream.json`), and `q43` has a DSL form only. SQL needs `SOLR_MODULES=sql` on the node.
 
 Each request was compared with the PPL query on OpenSearch 3.10.0 on 1,066 documents (the first 1,000 of the corpus and 66 added):
 
 * `q04` differs in the last digits of an average computed in double, and `q06` by one distinct value, the empty string (see Queries above).
 * `q20`, `q28` and `q29` select nothing there. On synthetic rows `q20` returns the same 7 rows and `q28`, with its own threshold of 100,000, the same 2 groups.
-* `q39`, `q41` and `q42` end in `head N from M`, written as `OFFSET`. ⚠️ Solr 10.1.0 ignores `OFFSET` on an aggregation without an error (SOLR-9078), so these three return the first page, not the page at the offset; their whole results are equal.
-* `q40` is a streaming expression, which has no skip: it returns the first 1,010 groups. Its whole result is equal.
+* `q39` and `q41` end in `head N from M`, written as `OFFSET`. ⚠️ Solr 10.1.0 ignores `OFFSET` on an aggregation without an error (SOLR-9078), so these two return the first page, not the page at the offset; their whole results are equal.
+* `q40` and `q42` are streaming expressions, which have no skip: they return the first 1,010 and 10,010 groups, and the page asked for is the last 10. On synthetic rows `q40` equals OpenSearch over all 1,010, and `q42` over the first 10,000 (all OpenSearch returns) and on its page.
 * The other queries return the same rows.
 
 ## The streaming expressions
 
 Streaming expressions read the matching documents through `/export`, so every field they name needs doc values and a large corpus needs heap on the node. Solr answers a refused expression or statement with `200` and an `EXCEPTION` row in the body, so the error rate of a run does not show a request that failed. Read the rows.
 
-The hand-written `q29` and `q40` were also run on 2,000,000 consecutive rows of the original file, where every group equals the answer computed from the file and the one OpenSearch gives: `q29` 46,856 groups (count, average length and minimum `Referer`, 41 seconds and 22 for the minimum), `q40` 354,662 groups and its first 1,010 (9 seconds).
+`q29` and `q40` were also run on 2,000,000 consecutive rows of the original file: `q29`'s 46,856 groups (count, average length and minimum `Referer`, 41 seconds and 22 for the minimum) and `q40`'s first 1,010 groups (8 seconds) equal the answer computed from the file and the one OpenSearch gives.
 
 * `q29` has a second request for `min(Referer)`, which `rollup` cannot take on a string. It takes the length as `sub(length(split(x,"")),1)`: `length` is for arrays, and `split(x,"")` has one element more than the string has characters. A string with a character above U+FFFF was not measured.
 * A field that a document lacks comes back from `rollup` as the string `NULL`; because empty strings are not loaded (above), `q29` and `q40` group those documents under `NULL` where OpenSearch has `""`.

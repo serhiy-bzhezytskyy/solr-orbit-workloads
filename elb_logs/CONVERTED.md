@@ -6,24 +6,20 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `elb_logs`
-- **Converted at**: `2026-12-22T17:46:07Z`
+- **Converted at**: `2026-12-22T18:01:37Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
 - `t1-18-latency-errors-by-consumer`
-- `t2-14-rex-extraction-topn`
 - `put-settings`
 - `put-settings`
 - `t1-18-latency-errors-by-consumer`
-- `t2-14-rex-extraction-topn`
 - `t1-18-latency-errors-by-consumer`
-- `t2-14-rex-extraction-topn`
 
 ### Why they were left out
 
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: a condition after stats filters the groups and has no form in Solr's SQL here; a streaming expression was tried too and refused: a condition after this stats has no streaming form here: `t1-18-latency-errors-by-consumer`
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'rex' has no form in Solr's SQL here: `t2-14-rex-extraction-topn`
 - it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
 
 ## Conversion Issues
@@ -62,6 +58,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 't2-10-twenty-key-groupby' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't2-11-deep-pagination' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 't2-13-regex-alternation' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 't2-14-rex-extraction-topn' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't2-15-dedup-latest-per-key' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't2-16-numeric-point-lookup' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 9 (char 240)); copied verbatim
@@ -100,6 +97,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 't2-10-twenty-key-groupby' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't2-11-deep-pagination' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 't2-13-regex-alternation' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 't2-14-rex-extraction-topn' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't2-15-dedup-latest-per-key' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 't2-16-numeric-point-lookup' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - create-collection: OpenSearch index settings dropped, Solr does not read them
@@ -112,9 +110,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - index.json: the index sort it declares was not applied: only a sort named in a procedure's index settings is carried over, and every procedure here runs on an unsorted collection
 - removed inline task of type 'put-settings' in elb-logs-schedule.json
 - removed task of 't1-18-latency-errors-by-consumer' in elb-logs-schedule.json
-- removed task of 't2-14-rex-extraction-topn' in elb-logs-schedule.json
 - removed task of 't1-18-latency-errors-by-consumer' in test-schedule.json
-- removed task of 't2-14-rex-extraction-topn' in test-schedule.json
 - procedure 'append-no-conflicts-index-only' is the default: the upstream default was left out and a workload needs one
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files

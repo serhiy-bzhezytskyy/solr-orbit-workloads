@@ -258,11 +258,24 @@
     "target-throughput": {{ sql_q39_counter_62_links_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_q39_counter_62_links_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-q40-traffic-source-analysis",
+    "warmup-iterations": {{ stream_q40_traffic_source_analysis_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q40_traffic_source_analysis_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q40_traffic_source_analysis_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q40_traffic_source_analysis_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-q41-url-hash-date",
     "warmup-iterations": {{ sql_q41_url_hash_date_warmup_iterations or warmup_iterations | default(100) | tojson }},
     "iterations": {{ sql_q41_url_hash_date_iterations or test_iterations | default(100) | tojson }},
     "target-throughput": {{ sql_q41_url_hash_date_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_q41_url_hash_date_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q42-window-client-dimensions",
+    "warmup-iterations": {{ stream_q42_window_client_dimensions_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q42_window_client_dimensions_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q42_window_client_dimensions_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q42_window_client_dimensions_clients or search_clients | default(1) }}
   }

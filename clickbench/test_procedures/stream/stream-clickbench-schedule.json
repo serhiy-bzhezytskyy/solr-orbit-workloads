@@ -11,11 +11,4 @@
     "iterations": {{ test_iterations | default(3) | tojson }},
     "target-throughput": {{ target_throughput | default(0.1) | tojson }},
     "clients": {{ search_clients | default(1) }}
-  },
-  {
-    "operation": "stream-q40-traffic-source-analysis",
-    "warmup-iterations": {{ warmup_iterations | default(0) | tojson }},
-    "iterations": {{ test_iterations | default(3) | tojson }},
-    "target-throughput": {{ target_throughput | default(0.1) | tojson }},
-    "clients": {{ search_clients | default(1) }}
   }

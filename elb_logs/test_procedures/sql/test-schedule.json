@@ -237,7 +237,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-t2-14-rex-extraction-topn",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "stream-t2-15-dedup-latest-per-key",
     "warmup-iterations": 1,

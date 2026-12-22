@@ -272,6 +272,13 @@
     "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (regex_match() has no form in Solr's SQL: a streaming search reads it as a Lucene regular expression). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
   },
   {
+    "name": "stream-t2-14-rex-extraction-topn",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22url_path%3A%2A+AND+url_path%3A%2F.%2A%5B.%5D%5BA-Za-z0-9%5D%2B%2F%22%2C+fl%3D%22url_path%22%2C+sort%3D%22url_path+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+valueAt%28rev%28split%28url_path%2C%22%5B.%5D%22%29%29%2C0%29+as+ext%29%2C+over%3D%22ext%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%2Cext+asc%22%29%2C+sort%3D%22count%28%2A%29+desc%2Cext+asc%22%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (the PPL command 'rex' has no form in Solr's SQL here). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
     "name": "stream-t2-15-dedup-latest-per-key",
     "operation-type": "raw-request",
     "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28unique%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22http_method%3A%2A+AND+http_method%3A%2A+AND+elb_status_code%3A%2A%22%2C+fl%3D%22http_method%2Celb_status_code%2Ctrace_id%2C%40timestamp%22%2C+sort%3D%22http_method+asc%2Celb_status_code+asc%2C%40timestamp+desc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22http_method%2Celb_status_code%22%29%2C+by%3D%22http_method+asc%2Celb_status_code+asc%22%29",

@@ -264,9 +264,22 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-q40-traffic-source-analysis",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-q41-url-hash-date",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q42-window-client-dimensions",
     "warmup-iterations": 1,
     "iterations": 1,
     "target-throughput": 1,

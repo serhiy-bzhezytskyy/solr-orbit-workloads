@@ -6,8 +6,7 @@
     {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
     {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
     {% endwith %}
-    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }},
-    {{ benchmark.collect(parts="sql/sql-extra-schedule.json") }}
+    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }}
   ]
 },
 {
@@ -80,13 +79,12 @@
   "description": "The ClickBench queries as Solr requests, without indexing: run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
   "default": false,
   "schedule": [
-    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }},
-    {{ benchmark.collect(parts="sql/sql-extra-schedule.json") }}
+    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }}
   ]
 },
 {
   "name": "stream-clickbench",
-  "description": "Hand-written Solr streaming expressions (/stream) for the two ClickBench queries the conversion leaves out: q29 and q40. Run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
+  "description": "Hand-written Solr streaming expressions (/stream) for the ClickBench query the conversion leaves out: q29. Run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
   "default": false,
   "schedule": [
     {{ benchmark.collect(parts="stream/stream-clickbench-schedule.json") }}

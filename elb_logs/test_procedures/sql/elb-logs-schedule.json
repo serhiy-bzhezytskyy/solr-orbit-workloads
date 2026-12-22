@@ -238,7 +238,13 @@
     "target-throughput": {{ stream_t2_13_regex_alternation_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ stream_t2_13_regex_alternation_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-t2-14-rex-extraction-topn",
+    "warmup-iterations": {{ stream_t2_14_rex_extraction_topn_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t2_14_rex_extraction_topn_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t2_14_rex_extraction_topn_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t2_14_rex_extraction_topn_clients or search_clients | default(1) }}
+  },
   {
     "operation": "stream-t2-15-dedup-latest-per-key",
     "warmup-iterations": {{ stream_t2_15_dedup_latest_per_key_warmup_iterations or warmup_iterations | default(100) | tojson }},
