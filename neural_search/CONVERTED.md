@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `neural_search`
-- **Converted at**: `2026-12-22T08:15:43Z`
+- **Converted at**: `2026-12-22T15:44:57Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -96,6 +96,12 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `register-ml-model-sparse`
 - `neural-search-semantic-field`
 - `deploy-ml-model`
+- `params/multimodal_search.json (not shipped: its ingest pipeline embeds sparse weights or images, which is left out)`
+- `params/sparse_search.json (not shipped: its ingest pipeline embeds sparse weights or images, which is left out)`
+- `params/semanticfield/neural_search_semantic_field_dense_model.json (not shipped: its index has a semantic field, which Solr does not have)`
+- `params/semanticfield/neural_search_semantic_field_sparse_model.json (not shipped: its index has a semantic field, which Solr does not have)`
+- `params/nested/nested_sparse_search.json (not shipped: its ingest pipeline embeds sparse weights or images, which is left out)`
+- `raw_data_prep_script.zip (not shipped: it prepares the corpus of the multimodal procedure, which is left out)`
 
 ### Why they were left out
 
@@ -197,13 +203,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
 - the steps that delete, create and fill the collection take the workload parameter collection_name (default 'quora-dense-embedding')
 - params/hybrid_search.json: index_body, default_ingest_pipeline, index_knn left out, nothing of the converted workload reads them
-- params/multimodal_search.json: index_body, default_ingest_pipeline, index_target_throughput, region, access_key, secret_key, session_token left out, nothing of the converted workload reads them
 - params/semantic_search.json: index_body, default_ingest_pipeline, index_knn left out, nothing of the converted workload reads them
-- params/sparse_search.json: passage_embedding_type, index_body, default_ingest_pipeline left out, nothing of the converted workload reads them
-- params/semanticfield/neural_search_semantic_field_dense_model.json: index_body, use_semantic_field, model_type, index_knn left out, nothing of the converted workload reads them
-- params/semanticfield/neural_search_semantic_field_sparse_model.json: index_body, use_semantic_field, model_type left out, nothing of the converted workload reads them
 - params/nested/nested_semantic_search.json: index_body, default_ingest_pipeline, index_knn left out, nothing of the converted workload reads them
-- params/nested/nested_sparse_search.json: passage_embedding_type, index_body, default_ingest_pipeline left out, nothing of the converted workload reads them
 
 ## Notes
 

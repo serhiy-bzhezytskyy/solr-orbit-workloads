@@ -14,9 +14,8 @@
   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
   See the License for the specific language governing permissions and
   limitations under the License.
-
-  NYC Taxis workload schema for Apache Solr Orbit.
 -->
+<!-- The schema of the collection, translated from the OpenSearch mapping of the workload by solr-orbit convert-workload. -->
 <schema name="nyc_taxis" version="1.6">
   <!-- Field Types -->
 
@@ -29,7 +28,8 @@
   <!-- Binary -->
   <fieldType name="binary" class="solr.BinaryField" />
 
-  <!-- Point-based numeric types (for range queries, sorting) -->
+  <!-- Point-based numeric types (for range queries, sorting). A document without a value sorts last in both directions, as OpenSearch
+       sorts it by default (missing: _last); without sortMissingLast Solr treats it as 0 and puts it first in an ascending sort -->
   <fieldType name="pint" class="solr.IntPointField" sortMissingLast="true" docValues="true" />
   <fieldType name="plong" class="solr.LongPointField" sortMissingLast="true" docValues="true" />
   <fieldType name="pfloat" class="solr.FloatPointField" sortMissingLast="true" docValues="true" />
@@ -55,6 +55,7 @@
   <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType"
              geo="true" distErrPct="0.025" maxDistErr="0.001" distanceUnits="kilometers" />
 
+
   <!-- Fields -->
   <!-- Required fields for SolrCloud -->
   <field name="id" type="string" indexed="true" stored="true" required="true" />
@@ -62,7 +63,7 @@
   <field name="_root_" type="string" indexed="true" stored="false" docValues="false" />
   <field name="_text_" type="text_general" indexed="true" stored="false" multiValued="true" />
 
-  <!-- Workload fields -->
+  <!-- Workload fields (auto-generated from OpenSearch mappings) -->
   <field name="surcharge" type="pdouble" indexed="true" stored="true" />
   <field name="dropoff_datetime" type="pdate" indexed="true" stored="true" />
   <field name="trip_type" type="string" indexed="true" stored="true" docValues="true" />

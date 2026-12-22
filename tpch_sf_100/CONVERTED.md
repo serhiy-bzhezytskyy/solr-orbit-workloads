@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `tpch_sf_100`
-- **Converted at**: `2026-12-21T17:22:29Z`
+- **Converted at**: `2026-12-22T15:45:03Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -126,8 +126,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed task of 'q21-suppliers-who-kept-orders-waiting' in tpch-schedule.json
 - removed task of 'q22-global-sales-opportunity' in tpch-schedule.json
 - removed procedure 'tpch_sf_100-query-only': every task of ppl/mustang-settings.json was left out
-- removed the collect of ppl/tpch-schedule.json from the procedures that keep other tasks: every task of it was left out
 - removed the collect of ppl/mustang-settings.json from the procedures that keep other tasks: every task of it was left out
+- removed the collect of ppl/tpch-schedule.json from the procedures that keep other tasks: every task of it was left out
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
 - the collections take the workload parameter collection_prefix (default empty), config sets included

@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `nyc_taxis`
-- **Converted at**: `2026-12-22T10:33:51Z`
+- **Converted at**: `2026-12-22T15:45:00Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations

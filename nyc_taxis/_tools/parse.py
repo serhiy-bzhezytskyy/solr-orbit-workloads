@@ -32,6 +32,20 @@ for f in ["trip_distance", "fare_amount", "surcharge", "mta_tax", "extra", "ehai
 for f in ["pickup_datetime", "dropoff_datetime"]:
   types[f] = 'date'
 
+def write_mappings():
+  mappings = {}
+  for (k, v) in types.items():
+    mappings[k] = { "type": v }
+    if v == 'date':
+      mappings[k]['format'] = "yyyy-MM-dd HH:mm:ss"
+    elif v == 'scaled_float':
+      mappings[k]['scaling_factor'] = 100
+  mappings = { "properties": mappings }
+  mappings['_all'] = { "enabled": False }
+  mappings['dynamic'] = 'strict'
+  mappings = { "type": mappings }
+  print(json.dumps(mappings, indent=2))
+
 def to_geo_point(d, f):
   lat_field = f + "_latitude"
   lon_field = f + "_longitude"
@@ -95,5 +109,7 @@ if sys.argv[1] == "json":
   for file_name in sys.argv[2:]:
     with open(file_name) as f:
       to_json(f)
+elif sys.argv[1] == "mappings":
+  write_mappings()
 else:
-  raise Exception("Expected 'json' but got %s" %sys.argv[1])
+  raise Exception("Expected 'json' or 'mappings' but got %s" %sys.argv[1])
