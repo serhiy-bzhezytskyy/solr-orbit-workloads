@@ -6,17 +6,12 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `clickbench`
-- **Converted at**: `2026-12-22T15:44:49Z`
+- **Converted at**: `2026-12-22T17:12:41Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
-- `q19-user-minute-search`
-- `q28-counter-url-length`
 - `q29-referer-analysis`
-- `q30-resolution-width-sums`
-- `q35-url-with-constant`
-- `q36-client-ip-variations`
 - `q40-traffic-source-analysis`
 - `q42-window-client-dimensions`
 - `q43-hourly-pageviews`
@@ -30,19 +25,9 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `put-settings`
 - `put-settings`
 - `put-settings`
-- `q19-user-minute-search`
-- `q28-counter-url-length`
-- `q30-resolution-width-sums`
-- `q35-url-with-constant`
-- `q36-client-ip-variations`
 - `q40-traffic-source-analysis`
 - `q42-window-client-dimensions`
 - `q43-hourly-pageviews`
-- `q19-user-minute-search`
-- `q28-counter-url-length`
-- `q30-resolution-width-sums`
-- `q35-url-with-constant`
-- `q36-client-ip-variations`
 - `q40-traffic-source-analysis`
 - `q42-window-client-dimensions`
 - `q43-hourly-pageviews`
@@ -53,23 +38,13 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `dsl-q28-counter-url-length (not translated: avg aggregation 'l' has a script that is not '_value + N', '_value - N' or '_value * N' on a field's sum)`
 - `dsl-q40-traffic-source-analysis (not translated: multi_terms agg 'TraficSourceID|SearchEngineID|AdvEngineID|Src|Dst' has a setting (an order other than by count or by a sub-aggregation, min_doc_count, missing, a script) that is not translated)`
 - `put-settings`
-- `q19-user-minute-search`
-- `q28-counter-url-length`
-- `q30-resolution-width-sums`
-- `q35-url-with-constant`
-- `q36-client-ip-variations`
 - `q40-traffic-source-analysis`
 - `q42-window-client-dimensions`
 - `q43-hourly-pageviews`
 
 ### Why they were left out
 
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'eval m = extract(minute from EventTime)' has no form here: only name = if(field <op> number, number, number) or name = case(field <op> number [and ...], 'label', ...): `q19-user-minute-search`
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the aggregate 'avg(length(URL)) as l' has no form in Solr's SQL: `q28-counter-url-length`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'referer' has no form in Solr's SQL here: `q29-referer-analysis`
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the aggregate 'sum(ResolutionWidth+1)' takes an expression, not a field: `q30-resolution-width-sums`
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'eval const = 1' has no form here: only name = if(field <op> number, number, number) or name = case(field <op> number [and ...], 'label', ...): `q35-url-with-constant`
-- it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'eval `ClientIP - 1` = ClientIP - 1, `ClientIP - 2` = ClientIP - 2' has no form here: only name = if(field <op> number, number, number) or name = case(field <op> number [and ...], 'label', ...): `q36-client-ip-variations`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: the PPL command 'eval Src=case(SearchEngineID = 0 and AdvEngineID = 0, Referer els' has no form here: only name = if(field <op> number, number, number) or name = case(field <op> number [and ...], 'label', ...): `q40-traffic-source-analysis`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: a grouping by a field of an integer type sorted by several keys has no mode that Solr's SQL runs (facet refuses the sort, map_reduce fails on the key); a streaming expression was tried too and refused: 'head N from M' has no streaming form: `q42-window-client-dimensions`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: a group key span() has no form in Solr's SQL, which has no date truncation; a streaming expression was tried too and refused: 'head N from M' has no streaming form: `q43-hourly-pageviews`
@@ -97,6 +72,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 'q16-user-activity' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q17-user-search-activity' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q18-user-search-limit' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
+- operation 'q19-user-minute-search' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q20-specific-user' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q21-google-urls' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q22-google-search-phrases' is a PPL query written as a streaming expression over /export, which Solr runs without a module
@@ -105,10 +81,14 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 'q25-search-phrases-by-time' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q26-search-phrases-sorted' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q27-search-phrases-multi-sort' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
+- operation 'q28-counter-url-length' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 'q30-resolution-width-sums' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q31-search-engine-client-stats' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q32-watch-client-stats' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q33-watch-client-all' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q34-url-popularity' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
+- operation 'q35-url-with-constant' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 'q36-client-ip-variations' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q37-counter-62-urls' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q38-counter-62-titles' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q39-counter-62-links' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
@@ -134,6 +114,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 'q16-user-activity' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q17-user-search-activity' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q18-user-search-limit' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
+- operation 'q19-user-minute-search' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q20-specific-user' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q21-google-urls' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q22-google-search-phrases' is a PPL query written as a streaming expression over /export, which Solr runs without a module
@@ -142,10 +123,14 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 'q25-search-phrases-by-time' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q26-search-phrases-sorted' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q27-search-phrases-multi-sort' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
+- operation 'q28-counter-url-length' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 'q30-resolution-width-sums' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q31-search-engine-client-stats' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q32-watch-client-stats' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q33-watch-client-all' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q34-url-popularity' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
+- operation 'q35-url-with-constant' is a PPL query written as a streaming expression over /export, which Solr runs without a module
+- operation 'q36-client-ip-variations' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q37-counter-62-urls' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q38-counter-62-titles' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q39-counter-62-links' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
@@ -166,29 +151,14 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - common/snapshot-ops.json: the commit-after-force-merge task written as in the shared parts
 - common/snapshot-ops.json: the wait-until-merges-finish task written as in the shared parts
 - index.json: the index sort it declares was not applied: only a sort named in a procedure's index settings is carried over, and every procedure here runs on an unsorted collection
-- removed task of 'q19-user-minute-search' in test-schedule.json
-- removed task of 'q28-counter-url-length' in test-schedule.json
-- removed task of 'q30-resolution-width-sums' in test-schedule.json
-- removed task of 'q35-url-with-constant' in test-schedule.json
-- removed task of 'q36-client-ip-variations' in test-schedule.json
 - removed task of 'q40-traffic-source-analysis' in test-schedule.json
 - removed task of 'q42-window-client-dimensions' in test-schedule.json
 - removed task of 'q43-hourly-pageviews' in test-schedule.json
 - removed inline task of type 'put-settings' in mustang-clickbench-schedule.json
-- removed task of 'q19-user-minute-search' in mustang-clickbench-schedule.json
-- removed task of 'q28-counter-url-length' in mustang-clickbench-schedule.json
-- removed task of 'q30-resolution-width-sums' in mustang-clickbench-schedule.json
-- removed task of 'q35-url-with-constant' in mustang-clickbench-schedule.json
-- removed task of 'q36-client-ip-variations' in mustang-clickbench-schedule.json
 - removed task of 'q40-traffic-source-analysis' in mustang-clickbench-schedule.json
 - removed task of 'q42-window-client-dimensions' in mustang-clickbench-schedule.json
 - removed task of 'q43-hourly-pageviews' in mustang-clickbench-schedule.json
 - removed inline task of type 'put-settings' in clickbench-schedule.json
-- removed task of 'q19-user-minute-search' in clickbench-schedule.json
-- removed task of 'q28-counter-url-length' in clickbench-schedule.json
-- removed task of 'q30-resolution-width-sums' in clickbench-schedule.json
-- removed task of 'q35-url-with-constant' in clickbench-schedule.json
-- removed task of 'q36-client-ip-variations' in clickbench-schedule.json
 - removed task of 'q40-traffic-source-analysis' in clickbench-schedule.json
 - removed task of 'q42-window-client-dimensions' in clickbench-schedule.json
 - removed task of 'q43-hourly-pageviews' in clickbench-schedule.json

@@ -16,7 +16,7 @@ solr-orbit run \
   --pipeline=benchmark-only \
   --target-host=localhost:8983 \
   --workload=elb_logs \
-  --test-procedure=sql-test \
+  --test-procedure=elb_logs-test \
   --test-mode
 
 # The whole corpus and the queries
@@ -24,7 +24,7 @@ solr-orbit run \
   --pipeline=benchmark-only \
   --target-host=localhost:8983 \
   --workload=elb_logs \
-  --test-procedure=sql
+  --test-procedure=elb_logs
 ```
 
 ## Test procedures
@@ -32,8 +32,8 @@ solr-orbit run \
 | Name | Default | Description |
 |------|---------|-------------|
 | `append-no-conflicts-index-only` | ✓ | Indexes the whole corpus. No queries, so it needs no module. |
-| `sql` | | Indexes the corpus, then runs the 38 requests in `SQL.md`. |
-| `sql-test` | | The same, with one iteration of each request: a short run to check the setup. |
+| `elb_logs` | | Indexes the corpus, then runs the 38 requests described in `SQL.md`. |
+| `elb_logs-test` | | The same, with one iteration of each request: a short run to check the setup. |
 
 The upstream default runs the PPL queries and is left out, with `put-settings`.
 
@@ -43,7 +43,7 @@ The upstream default runs the PPL queries and is left out, with `put-settings`.
 * `collection_name` (default: `elb_logs`), `num_shards` (1), `replication_factor` (2), `configset_path`: the collection
 * `cluster_health` (default: `green`), `request_timeout` (60), `error_level` (`non-fatal`). `optimize_timeout` (600) is the timeout of each `optimize`; a `request_timeout` that a run sets applies to it too
 * `search_clients` (default: 1), `target_throughput` (2), `warmup_iterations` (100), `test_iterations` (100): the queries
-* `date_range_start`, `date_range_end` (default: `2026-09-14T05:05:00Z`, `2026-10-09T21:00:00Z`, the span of the corpus): the window of the query `t1-20`
+* `date_range_start`, `date_range_end` (default: `2026-09-14T00:00:00Z`, `2026-10-10T00:00:00Z`, the days the corpus covers): the window of the query `t1-20`
 
 ## License & Attribution
 

@@ -1,9 +1,10 @@
 # The queries of elb_logs as Solr requests
 
-The original runs 38 queries in PPL, `POST /_plugins/_ppl`. Solr has no PPL. The 38 operations of `operations/sql.json` are the same queries, one `raw-request` each, with the name kept from the original (`t1-*`: the ELB analysis set, `t2-*`: the engine stress set):
+The original runs 38 queries in PPL, `POST /_plugins/_ppl`. Solr has no PPL. Each query is one `raw-request` with the name kept from the original (`t1-*`: the ELB analysis set, `t2-*`: the engine stress set). The conversion writes 36 of them (`operations/default.json`); `t1-18` (a join) and `t2-14` (a `rex` extraction) are written by hand (`operations/sql-extra.json`).
 
-* 9 are Solr SQL, `GET /solr/<collection>/sql?stmt=...`: `t1-07`, `t1-11`, `t1-23`, `t1-28`, `t2-01`, `t2-04`, `t2-07`, `t2-11`, `t2-16`.
-* 29 are streaming expressions, `GET /solr/<collection>/stream?expr=...`, where Solr SQL cannot say it: grouping on a computed key (5-minute and hourly buckets, a file extension, a minute of the hour), case-insensitive `like`, percentiles, sums of expressions, the first row of each group, a join.
+* 11 are Solr SQL, `GET /solr/<collection>/sql?stmt=...`: `t1-07`, `t1-11`, `t1-13`, `t1-14`, `t1-23`, `t1-28`, `t2-01`, `t2-04`, `t2-07`, `t2-11`, `t2-16`.
+* 4 are select requests: `t1-01`, `t1-08`, `t1-33`, `t1-34`.
+* 23 are streaming expressions, `GET /solr/<collection>/stream?expr=...`, where Solr SQL cannot say it: grouping on a computed key (5-minute and hourly buckets, a file extension, a minute of the hour), case-insensitive `like`, percentiles, sums of expressions, the first row of each group, a join.
 
 Both need `SOLR_MODULES=sql` on the node.
 

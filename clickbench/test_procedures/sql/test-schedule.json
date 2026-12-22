@@ -124,7 +124,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-q19-user-minute-search",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-q20-specific-user",
     "warmup-iterations": 1,
@@ -181,8 +187,20 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
-  
+  {
+    "operation": "stream-q28-counter-url-length",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q30-resolution-width-sums",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-q31-search-engine-client-stats",
     "warmup-iterations": 1,
@@ -211,8 +229,20 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
-  
+  {
+    "operation": "stream-q35-url-with-constant",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q36-client-ip-variations",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-q37-counter-62-urls",
     "warmup-iterations": 1,

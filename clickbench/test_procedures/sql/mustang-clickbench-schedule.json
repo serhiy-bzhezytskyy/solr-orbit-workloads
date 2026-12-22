@@ -118,7 +118,13 @@
     "target-throughput": {{ sql_q18_user_search_limit_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_q18_user_search_limit_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-q19-user-minute-search",
+    "warmup-iterations": {{ stream_q19_user_minute_search_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q19_user_minute_search_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q19_user_minute_search_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q19_user_minute_search_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-q20-specific-user",
     "warmup-iterations": {{ sql_q20_specific_user_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -175,8 +181,20 @@
     "target-throughput": {{ sql_q27_search_phrases_multi_sort_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_q27_search_phrases_multi_sort_clients or search_clients | default(1) }}
   },
-  
-  
+  {
+    "operation": "stream-q28-counter-url-length",
+    "warmup-iterations": {{ stream_q28_counter_url_length_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q28_counter_url_length_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q28_counter_url_length_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q28_counter_url_length_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q30-resolution-width-sums",
+    "warmup-iterations": {{ stream_q30_resolution_width_sums_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q30_resolution_width_sums_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q30_resolution_width_sums_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q30_resolution_width_sums_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-q31-search-engine-client-stats",
     "warmup-iterations": {{ sql_q31_search_engine_client_stats_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -205,8 +223,20 @@
     "target-throughput": {{ sql_q34_url_popularity_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_q34_url_popularity_clients or search_clients | default(1) }}
   },
-  
-  
+  {
+    "operation": "stream-q35-url-with-constant",
+    "warmup-iterations": {{ stream_q35_url_with_constant_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q35_url_with_constant_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q35_url_with_constant_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q35_url_with_constant_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q36-client-ip-variations",
+    "warmup-iterations": {{ stream_q36_client_ip_variations_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_q36_client_ip_variations_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_q36_client_ip_variations_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_q36_client_ip_variations_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-q37-counter-62-urls",
     "warmup-iterations": {{ sql_q37_counter_62_urls_warmup_iterations or warmup_iterations | default(100) | tojson }},

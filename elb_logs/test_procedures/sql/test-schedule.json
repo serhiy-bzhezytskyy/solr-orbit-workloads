@@ -26,7 +26,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-t1-06-5xx-rate",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-t1-07-top-urls-5xx",
     "warmup-iterations": 1,
@@ -91,7 +97,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-t1-20-latency-percentiles-over-time",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "stream-t1-21-p95-latency-per-status",
     "warmup-iterations": 1,
@@ -113,7 +125,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-t1-27-timechart-by-status",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-t1-28-distinct-clients",
     "warmup-iterations": 1,
@@ -121,8 +139,20 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
-  
+  {
+    "operation": "stream-t1-29-bytes-per-client",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-t1-32-traffic-per-lb",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "select-t1-33-one-day-rows",
     "warmup-iterations": 1,
@@ -151,8 +181,20 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
-  
+  {
+    "operation": "stream-t2-05-near-unique-two-key",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-t2-06-three-key-expression",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-t2-07-topn-no-order",
     "warmup-iterations": 1,
@@ -160,7 +202,13 @@
     "target-throughput": 1,
     "clients": 1
   },
-  
+  {
+    "operation": "stream-t2-08-ninety-aggregates",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "stream-t2-09-ten-key-groupby",
     "warmup-iterations": 1,
@@ -182,9 +230,21 @@
     "target-throughput": 1,
     "clients": 1
   },
+  {
+    "operation": "stream-t2-13-regex-alternation",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   
-  
-  
+  {
+    "operation": "stream-t2-15-dedup-latest-per-key",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
   {
     "operation": "sql-t2-16-numeric-point-lookup",
     "warmup-iterations": 1,

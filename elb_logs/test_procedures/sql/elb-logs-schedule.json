@@ -27,7 +27,13 @@
     "target-throughput": {{ stream_t1_05_hourly_requests_errors_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ stream_t1_05_hourly_requests_errors_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-t1-06-5xx-rate",
+    "warmup-iterations": {{ stream_t1_06_5xx_rate_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t1_06_5xx_rate_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t1_06_5xx_rate_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t1_06_5xx_rate_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-t1-07-top-urls-5xx",
     "warmup-iterations": {{ sql_t1_07_top_urls_5xx_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -92,7 +98,13 @@
     "target-throughput": {{ stream_t1_19_latency_per_backend_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ stream_t1_19_latency_per_backend_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-t1-20-latency-percentiles-over-time",
+    "warmup-iterations": {{ stream_t1_20_latency_percentiles_over_time_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t1_20_latency_percentiles_over_time_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t1_20_latency_percentiles_over_time_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t1_20_latency_percentiles_over_time_clients or search_clients | default(1) }}
+  },
   {
     "operation": "stream-t1-21-p95-latency-per-status",
     "warmup-iterations": {{ stream_t1_21_p95_latency_per_status_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -114,7 +126,13 @@
     "target-throughput": {{ stream_t1_24_slowest_requests_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ stream_t1_24_slowest_requests_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-t1-27-timechart-by-status",
+    "warmup-iterations": {{ stream_t1_27_timechart_by_status_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t1_27_timechart_by_status_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t1_27_timechart_by_status_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t1_27_timechart_by_status_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-t1-28-distinct-clients",
     "warmup-iterations": {{ sql_t1_28_distinct_clients_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -122,8 +140,20 @@
     "target-throughput": {{ sql_t1_28_distinct_clients_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_t1_28_distinct_clients_clients or search_clients | default(1) }}
   },
-  
-  
+  {
+    "operation": "stream-t1-29-bytes-per-client",
+    "warmup-iterations": {{ stream_t1_29_bytes_per_client_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t1_29_bytes_per_client_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t1_29_bytes_per_client_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t1_29_bytes_per_client_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-t1-32-traffic-per-lb",
+    "warmup-iterations": {{ stream_t1_32_traffic_per_lb_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t1_32_traffic_per_lb_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t1_32_traffic_per_lb_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t1_32_traffic_per_lb_clients or search_clients | default(1) }}
+  },
   {
     "operation": "select-t1-33-one-day-rows",
     "warmup-iterations": {{ select_t1_33_one_day_rows_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -152,8 +182,20 @@
     "target-throughput": {{ sql_t2_04_two_key_topn_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_t2_04_two_key_topn_clients or search_clients | default(1) }}
   },
-  
-  
+  {
+    "operation": "stream-t2-05-near-unique-two-key",
+    "warmup-iterations": {{ stream_t2_05_near_unique_two_key_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t2_05_near_unique_two_key_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t2_05_near_unique_two_key_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t2_05_near_unique_two_key_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-t2-06-three-key-expression",
+    "warmup-iterations": {{ stream_t2_06_three_key_expression_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t2_06_three_key_expression_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t2_06_three_key_expression_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t2_06_three_key_expression_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-t2-07-topn-no-order",
     "warmup-iterations": {{ sql_t2_07_topn_no_order_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -161,7 +203,13 @@
     "target-throughput": {{ sql_t2_07_topn_no_order_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_t2_07_topn_no_order_clients or search_clients | default(1) }}
   },
-  
+  {
+    "operation": "stream-t2-08-ninety-aggregates",
+    "warmup-iterations": {{ stream_t2_08_ninety_aggregates_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t2_08_ninety_aggregates_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t2_08_ninety_aggregates_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t2_08_ninety_aggregates_clients or search_clients | default(1) }}
+  },
   {
     "operation": "stream-t2-09-ten-key-groupby",
     "warmup-iterations": {{ stream_t2_09_ten_key_groupby_warmup_iterations or warmup_iterations | default(100) | tojson }},
@@ -183,9 +231,21 @@
     "target-throughput": {{ sql_t2_11_deep_pagination_target_throughput or target_throughput | default(2) | tojson }},
     "clients": {{ sql_t2_11_deep_pagination_clients or search_clients | default(1) }}
   },
+  {
+    "operation": "stream-t2-13-regex-alternation",
+    "warmup-iterations": {{ stream_t2_13_regex_alternation_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t2_13_regex_alternation_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t2_13_regex_alternation_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t2_13_regex_alternation_clients or search_clients | default(1) }}
+  },
   
-  
-  
+  {
+    "operation": "stream-t2-15-dedup-latest-per-key",
+    "warmup-iterations": {{ stream_t2_15_dedup_latest_per_key_warmup_iterations or warmup_iterations | default(100) | tojson }},
+    "iterations": {{ stream_t2_15_dedup_latest_per_key_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_t2_15_dedup_latest_per_key_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_t2_15_dedup_latest_per_key_clients or search_clients | default(1) }}
+  },
   {
     "operation": "sql-t2-16-numeric-point-lookup",
     "warmup-iterations": {{ sql_t2_16_numeric_point_lookup_warmup_iterations or warmup_iterations | default(100) | tojson }},
