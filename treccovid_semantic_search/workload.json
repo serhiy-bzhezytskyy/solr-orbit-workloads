@@ -5,7 +5,7 @@
     "description": "Trec-Covid is a dataset collection of documents about COVID-19 information.",
   "collections": [
     {
-      "name": "treccovid",
+      "name": "{{ collection_name | default('treccovid') }}",
       "configset-path": "configsets/treccovid"
     }
   ],
