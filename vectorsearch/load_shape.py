@@ -4,7 +4,7 @@
 # this file be licensed under the Apache-2.0 license or a
 # compatible open source license.
 
-"""Load shapes for one continuous task: steps, ramp, burst and sine.
+"""Load shapes for one continuous Solr Orbit task: steps, ramp, burst and sine.
 
 A shape is a dict. Its level is a fraction of the shape's ``max`` (0..1) at each second ``t`` from the
 shape's start, so one shape works in either unit:
@@ -62,7 +62,9 @@ def parse(shape):
     unit = shape.get("unit", "qps")
     if unit not in UNITS:
         raise ShapeError(f"shape unit must be one of {', '.join(UNITS)}, got {unit!r}")
-    if unit == "qps" or shape.get("max") is not None:
+    if unit == "qps":
+        _num(shape, "max", positive=True)
+    elif shape.get("max") is not None:
         _num(shape, "max", positive=True)
     if t == "steps":
         levels = shape.get("levels")
@@ -146,7 +148,7 @@ def phases(shape, bin_s=BIN_S):
         return out
     if kind == "burst":
         edge = 0.0
-        for c in range(math.ceil(shape.get("cycles", 1))):
+        for c in range(int(math.ceil(shape.get("cycles", 1)))):
             for name, s, lv in (("off", shape["offS"], shape["low"]), ("on", shape["onS"], shape["high"])):
                 end = min(edge + s, duration(shape))
                 if end > edge:

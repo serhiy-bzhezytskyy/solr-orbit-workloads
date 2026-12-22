@@ -4,7 +4,7 @@
 # this file be licensed under the Apache-2.0 license or a
 # compatible open source license.
 
-"""``"schedule": "shape"``: one task whose load follows a load shape (load_shape.py), with no restart.
+"""``"schedule": "shape"``: one Solr Orbit task whose load follows a load shape (load_shape.py), with no restart.
 
 The task's ``shape`` parameter picks the mode:
 
@@ -62,7 +62,7 @@ class ShapeScheduler:
         self.last_progress = 0.0
         self.stopped = False
 
-    # ---- scheduler API -------------------------------------------------------------------------------
+    # ---- Solr Orbit scheduler API -------------------------------------------------------------------------------
 
     def before_request(self, now):
         if self.t0 is None:

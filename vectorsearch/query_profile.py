@@ -22,7 +22,7 @@
 * **Drift.** A timed step longer than ``DRIFT_AFTER_S`` rotates the popularity order by a tenth of the topics
   every ``DRIFT_EVERY_S``.
 
-Everything is driven by one seed, so the same parameters send the same queries. numpy only.
+Everything is driven by one seed, so the same parameters send the same queries. numpy only: no Solr Orbit imports.
 """
 
 import numpy as np
