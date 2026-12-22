@@ -73,6 +73,7 @@ Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON 
 | `replication_factor` | `1` | Replicas of each shard |
 | `max_segments` | | Target segment count for the optimize step |
 | `request_timeout` | `60` | Request timeout in seconds |
+| `optimize_timeout` | `600` | Seconds each `optimize` may take; a `request_timeout` that a run sets applies to it too |
 | `date_range_start` | `1997-05-19T00:00:00Z` | Start of the date histograms (weekly buckets and one 2000-day histogram). Solr's `range` facet needs explicit bounds. |
 | `date_range_end` | `2017-01-01T00:00:00Z` | End of the date histograms |
 | `TAVG_histogram_start` | `-100` | Lower bound of the `TAVG` histogram |

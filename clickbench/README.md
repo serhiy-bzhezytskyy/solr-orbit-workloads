@@ -70,7 +70,7 @@ The 46 `dsl` operations upstream are ClickBench queries as the search requests t
 
 * `bulk_indexing_clients` (default: 8), `bulk_size` (5000), `ingest_percentage` (100): indexing
 * `collection_name` (default: `clickbench`), `num_shards` (1), `replication_factor` (2), `configset_path`: the collection
-* `cluster_health` (default: `green`), `request_timeout` (60), `error_level` (`non-fatal`)
+* `cluster_health` (default: `green`), `request_timeout` (60), `error_level` (`non-fatal`). `optimize_timeout` (600) is the timeout of each `optimize`; a `request_timeout` that a run sets applies to it too
 * `search_clients` (default: 1), `target_throughput` (2), `warmup_iterations` (100), `test_iterations` (100), `time_period` (300), `warmup_time_period` (120): the queries
 * `date_range_start`, `date_range_end`: the range of the streaming aggregation of `streaming-agg-clickbench`; the default is a placeholder to be replaced
 

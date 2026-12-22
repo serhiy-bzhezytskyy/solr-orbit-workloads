@@ -15,7 +15,14 @@
           "operation": {
             "operation-type": "bulk-index",
             "bulk-size": {{bulk_size | default(10000)}},
-            "ingest-percentage": 50
+            "ingest-percentage": 50,
+            "coerce-integer-fields": [
+              "passenger_count"
+            ],
+            "geo-point-fields": [
+              "dropoff_location",
+              "pickup_location"
+            ]
           },
           "warmup-time-period": 30,
           "clients": {{bulk_indexing_clients | default(8)}},
@@ -37,7 +44,14 @@
                 "operation": {
                   "operation-type": "bulk-index",
                   "bulk-size": {{bulk_size | default(10000)}},
-                  "ingest-percentage": 50
+                  "ingest-percentage": 50,
+                  "coerce-integer-fields": [
+                    "passenger_count"
+                  ],
+                  "geo-point-fields": [
+                    "dropoff_location",
+                    "pickup_location"
+                  ]
                 },
                 "clients": {{bulk_indexing_clients | default(8)}},
                 "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
@@ -124,7 +138,14 @@
                 "operation": {
                   "operation-type": "bulk-index",
                   "bulk-size": {{bulk_size | default(10000)}},
-                  "looped": true
+                  "looped": true,
+                  "coerce-integer-fields": [
+                    "passenger_count"
+                  ],
+                  "geo-point-fields": [
+                    "dropoff_location",
+                    "pickup_location"
+                  ]
                 },
                 "clients": {{bulk_indexing_clients | default(8)}},
                 "time-period": {{ default_time_period or time_period | default(300) | tojson }}

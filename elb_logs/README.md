@@ -41,7 +41,7 @@ The upstream default runs the PPL queries and is left out, with `put-settings`.
 
 * `bulk_indexing_clients` (default: 8), `bulk_size` (5000), `ingest_percentage` (100): indexing
 * `collection_name` (default: `elb_logs`), `num_shards` (1), `replication_factor` (2), `configset_path`: the collection
-* `cluster_health` (default: `green`), `request_timeout` (60), `error_level` (`non-fatal`)
+* `cluster_health` (default: `green`), `request_timeout` (60), `error_level` (`non-fatal`). `optimize_timeout` (600) is the timeout of each `optimize`; a `request_timeout` that a run sets applies to it too
 * `search_clients` (default: 1), `target_throughput` (2), `warmup_iterations` (100), `test_iterations` (100): the queries
 * `date_range_start`, `date_range_end` (default: `2026-09-14T05:05:00Z`, `2026-10-09T21:00:00Z`, the span of the corpus): the window of the query `t1-20`
 

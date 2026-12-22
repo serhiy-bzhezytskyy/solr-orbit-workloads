@@ -62,7 +62,7 @@ This workload allows the following parameters via `--workload-params`:
 * `num_shards` (default: `1`): Number of shards of the collection.
 * `replication_factor` (default: `1`): Number of replicas of each shard.
 * `max_segments`: Target number of segments after the optimize step.
-* `request_timeout` (default: `60`): Timeout in seconds of the optimize request.
+* `optimize_timeout` (default: `600`): Timeout in seconds of the optimize request. Without it, a `request_timeout` that a run sets applies.
 
 ### How the result was checked
 

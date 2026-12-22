@@ -55,7 +55,7 @@ The original writes the queries in PPL, which Solr does not have, so the convert
 ## Parameters
 
 * `bulk_indexing_clients` (default: 8), `bulk_size` (5000), `ingest_percentage` (100), `warmup_time_period` (120), `error_level` (`non-fatal`): indexing
-* `num_shards` (default: 1), `replication_factor` (2): the collections; `request_timeout` (60 s) is the timeout of each `optimize`, which at scale factor 100 will need more
+* `num_shards` (default: 1), `replication_factor` (2): the collections; `optimize_timeout` (600 s, or `request_timeout` when a run sets it) is the timeout of each `optimize`, which at scale factor 100 may need more
 * `search_clients` (default: 1), `warmup_iterations` (1), `test_iterations` (3), and `<name>_iterations`, `<name>_warmup_iterations`, `<name>_clients` per query, with the name of the query and `-` written as `_` (`q01_pricing_summary_iterations`)
 
 ## License & Attribution

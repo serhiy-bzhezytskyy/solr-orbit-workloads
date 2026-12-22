@@ -135,7 +135,7 @@
           "clients": 1
         },
         {
-          "operation": {"operation-type": "optimize", "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}},
+          "operation": {"operation-type": "optimize", "request-timeout": {{ optimize_timeout | default(request_timeout | default(600)) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}},
           "clients": 1
         },
         
@@ -290,7 +290,7 @@
           "clients": 1
         },
         {
-          "operation": {"operation-type": "optimize", "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}},
+          "operation": {"operation-type": "optimize", "request-timeout": {{ optimize_timeout | default(request_timeout | default(600)) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}},
           "clients": 1
         },
         

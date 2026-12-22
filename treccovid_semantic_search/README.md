@@ -57,6 +57,7 @@ This workload allows the following parameters via `--workload-params`:
 * `ingest_percentage` (default: `100`): A number between 0 and 100 that defines how much of the document corpus should be ingested.
 * `error_level` (default: `"non-fatal"`): Error handling for bulk operations.
 * `request_timeout` (default: `60`): Seconds a client waits for one request.
+* `optimize_timeout` (default: `600`): Seconds each `optimize` may take; without it, a `request_timeout` that a run sets applies.
 * `num_shards` (default: `1`), `replication_factor` (default: `2`): shape of the collection.
 * `max_segments`: Target number of segments after the optimize.
 * `k` (default: `10`): Number of nearest neighbours returned.

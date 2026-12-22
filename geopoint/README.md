@@ -69,6 +69,7 @@ Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON 
 | `replication_factor` | `1` | Replicas of each shard |
 | `max_segments` | | Target segment count for the optimize step |
 | `request_timeout` | `60` | Request timeout in seconds |
+| `optimize_timeout` | `600` | Seconds each `optimize` may take; a `request_timeout` that a run sets applies to it too |
 | `conflicts`, `conflict_probability`, `on_conflict`, `recency` | `random`, `25`, `index`, `0` | Repeated IDs, for `append-fast-with-conflicts` |
 | `target_throughput`, `search_clients`, `iterations`, `warmup_iterations` | per operation | Search settings; `<operation>_target_throughput` and the like override one operation |
 
