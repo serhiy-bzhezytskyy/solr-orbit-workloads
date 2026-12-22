@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `http_logs`
-- **Converted at**: `2026-12-22T13:41:13Z`
+- **Converted at**: `2026-12-22T14:08:18Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -24,10 +24,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `create-http-log-dummy-scripting-search-pipeline`
 - `create-http-log-100-dummy-scripting-search-pipeline`
 - `create-http-log-all-processors-search-pipeline`
-- `reindex`
 - `grpc-index-append`
 - `create-http-log-baseline-pipeline`
-- `reindex`
 - `create-http-log-baseline-search-pipeline`
 - `create-http-log-status-filter-search-pipeline`
 - `create-http-log-rename-field-search-pipeline`
@@ -41,13 +39,13 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - it indexes over OpenSearch's gRPC transport (protobuf); Solr has no gRPC front end for requests and solr-orbit has no runner for this operation type: `grpc-index-append`, `grpc-cbor-index-append`
 - operation type 'put-pipeline' has no Solr counterpart: `create-http-log-baseline-pipeline`, `create-http-log-grok-pipeline`, `create-http-log-geoip-pipeline` and 1 more
 - operation type 'create-search-pipeline' has no Solr counterpart: `create-http-log-baseline-search-pipeline`, `create-http-log-status-filter-search-pipeline`, `create-http-log-rename-field-search-pipeline` and 4 more
-- operation type 'reindex' has no Solr counterpart: `reindex`
 
 ## Conversion Issues
 
-- collection 'reindexed-logs' is not declared: only the reindex fills it and the reindex is left out (REINDEXCOLLECTION takes one source and creates its own target), so it would stay empty
+- collection 'reindexed-logs' is not declared: only the reindex fills it, and the procedure of the reindex creates it itself, so no other procedure makes an empty one
 - ingest pipeline 'http-log-geoip-pipeline': its geoip processor is the class org.solrorbit.geoip.GeoIpUpdateProcessorFactory of the workload (source in _tools/geoip), and sits in the config sets named <collection>_geoip that the procedure takes when the pipeline is chosen: the node needs a module that holds its jar and MaxMind's reader (SOLR_MODULES), and the database file, named by -Dgeoip.database (default /opt/geoip/GeoLite2-City.mmdb)
 - test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 9 (char 459)); copied verbatim
+- reindex: written as a streaming expression that merges the export of logs-181998, logs-191998, logs-201998, logs-211998, logs-221998, logs-231998, logs-241998 into 'reindexed-logs', which the procedure creates from the config set of 'logs-181998'; REINDEXCOLLECTION takes one source and creates and locks its own
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - cluster-health (cluster-health): target 'logs-*' matches 7 collections and a Solr update request acts on the first one only, so it was pointed at 'logs-181998'; not covered: logs-191998, logs-201998, logs-211998, logs-221998, logs-231998, logs-241998
 - create-collection: OpenSearch index settings dropped, Solr does not read them
@@ -73,6 +71,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - optimize.json: the force-merge part is an optimize alone: Solr's optimize returns when the merge is done, so the refresh and the wait for merges that follow it upstream are left out
 - default.json: the optimize operation written as in the shared parts
 - default.json: the optimize operation written as in the shared parts
+- default.json: the destination of the reindex is deleted and created before it, from the config set of its first source
 - config set logs-181998_sorted: the merge policy sorts the index by @timestamp desc, as default.json asks
 - config set logs-191998_sorted: the merge policy sorts the index by @timestamp desc, as default.json asks
 - config set logs-201998_sorted: the merge policy sorts the index by @timestamp desc, as default.json asks
@@ -84,7 +83,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed task of 'grpc-index-append' in grpc_index_append.json
 - removed procedure 'grpc-append-no-conflicts-index-only': it indexes over OpenSearch's gRPC transport (the proto-bulk operation); Solr has no gRPC indexing endpoint
 - removed task of 'create-http-log-baseline-pipeline' in default.json
-- removed procedure 'append-no-conflicts-index-reindex-only': its one measured task is the reindex of all seven indexes into one; Solr's REINDEXCOLLECTION takes one source and creates its own target, so with the task left out the procedure would only index, under a name that promises a reindex
 - removed procedure 'search-pipeline': its tasks pass a search pipeline and the operations that create the pipelines have no Solr counterpart; Solr ignores the unknown parameter, so it would measure the plain search under a pipeline's name
 - removed common_operations/grpc_index_append.json: only a procedure that was left out collected it
 - removed common_operations/grpc_workload_setup.json: only a procedure that was left out collected it

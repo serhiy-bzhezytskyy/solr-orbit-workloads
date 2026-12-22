@@ -644,7 +644,26 @@
         {{ benchmark.collect(parts="../common_operations/optimize.json") }}
       ]
     },
-    
+    {
+      "name": "append-no-conflicts-index-reindex-only",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. After indexing, same data are reindexed.",
+      "schedule": [
+        {% with default_index_settings={}, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {"name": "delete-collection-reindexed-logs", "operation": {"operation-type": "delete-collection", "collection": "{{ collection_prefix | default('') }}reindexed-logs", "delete-configset": true, "ignore-missing": true}},
+        {"name": "create-collection-reindexed-logs", "operation": {"operation-type": "create-collection", "collection": "{{ collection_prefix | default('') }}reindexed-logs", "configset": "{{ collection_prefix | default('') }}reindexed-logs", "configset-path": "configsets/logs-181998", "num-shards": {{ num_shards | default(1) }}, "replication-factor": {{ replication_factor | default(1) }}}},
+        {
+          "name": "reindex",
+          "operation": {
+            "operation-type": "streaming-expression",
+            "collection": "{{ collection_prefix | default('') }}reindexed-logs",
+            "expression": "commit({{ collection_prefix | default('') }}reindexed-logs, batchSize=500, update({{ collection_prefix | default('') }}reindexed-logs, batchSize=500, select(merge(search({{ collection_prefix | default('') }}logs-181998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), search({{ collection_prefix | default('') }}logs-191998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), search({{ collection_prefix | default('') }}logs-201998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), search({{ collection_prefix | default('') }}logs-211998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), search({{ collection_prefix | default('') }}logs-221998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), search({{ collection_prefix | default('') }}logs-231998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), search({{ collection_prefix | default('') }}logs-241998, q=\"*:*\", fl=\"id,message,clientip,request,status,size,geoip_country_name,geoip_city_name,geoip_location,@timestamp\", sort=\"id asc\", qt=\"/export\", includeStoredFields=\"true\"), on=\"id asc\"), id, message, clientip, request, status, size, geoip_country_name, geoip_city_name, geoip_location, @timestamp)))",
+            "request-timeout": 7200
+          }
+        }
+      ]
+    },
     
     {
       "name": "intra-segment",

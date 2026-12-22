@@ -49,11 +49,18 @@ The converter writes a marker where OpenSearch needed no value and Solr does; th
 * `intra-adjacency-matrix-facet`: Solr also lists the empty intersections, with a count of 0.
 * `multi_terms` facet: Solr refines every level, so its counts are exact; OpenSearch's default is approximate on seven shards.
 
+### Reindex
+
+The procedure `append-no-conflicts-index-reindex-only` indexes the corpus and then copies the seven collections into one new collection, `reindexed-logs`. Solr's `REINDEXCOLLECTION` takes one source and creates and locks its own target, so the copy is a streaming expression sent to the destination: `merge` of the `/export` of each source (sorted on `id`) inside `update` and `commit`. The procedure deletes and creates the destination first, from the config set of the first source, and no other procedure declares it.
+
+* Every stored field that no `copyField` fills is copied; `request_raw` is not read, the destination's `copyField` fills it again. A field without doc values (`request`, `geoip_location`) is read from its stored value (`includeStoredFields`).
+* A field name that starts with `@` has to be the last in the field list: `/export` refuses it at the start of a list.
+* The request waits for the whole copy (`request-timeout` 7200, as upstream's `request_timeout`).
+
 ### Left out
 
 * `grpc-index-append`, `grpc-cbor-index-append` and the procedure `grpc-append-no-conflicts-index-only`: Solr has no gRPC request transport.
 * The seven `create-http-log-*-search-pipeline` operations and the procedure `search-pipeline`: they measure OpenSearch's search-pipeline framework, which Solr does not have.
-* `reindex` and the procedure `append-no-conflicts-index-reindex-only`: `REINDEXCOLLECTION` takes one source and creates its own target, and the operation copies seven indexes into one. The collection `reindexed-logs`, which only the reindex filled, is not declared either.
 * `intra-terms-top-hits-facet` asks for three documents of each of five status buckets with no query, so every document scores the same; it is a `terms` facet on `id` ordered by the index (`method` `stream`) under the bucket. On the 65.8 million documents both engines return the same five buckets with the same counts (55,316,315, 10,170,927, 165,750, 126,648, 4,186) and three documents of each bucket's status, which are not the same documents.
 * `intra-match-top-hits-facet` is not under a bucket, so it is a search with `limit` 3: the same 57,637,748 hits and the same top score (1.61969) as OpenSearch; the documents that share that score come in each engine's own order.
 * The generated-corpus option of upstream (`expand-data-corpus.py`) is not part of this workload.
