@@ -552,8 +552,8 @@
       "name": "append-index-only-with-ingest-pipeline",
       "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. Runs the documents through an ingest node pipeline to parse the http logs. May require --opensearch-plugins='ingest-geoip' ",
       "schedule": [
-        {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
-        {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
+        {% if ingest_pipeline is defined and (ingest_pipeline == "geoip") %}{% with configset_suffix="_geoip" %}{{ benchmark.collect(parts="../common_operations/delete_collection.json") }}{% endwith %}{% else %}{{ benchmark.collect(parts="../common_operations/delete_collection.json") }}{% endif %},
+        {% if ingest_pipeline is defined and (ingest_pipeline == "geoip") %}{% with configset_suffix="_geoip" %}{{ benchmark.collect(parts="../common_operations/create_collection.json") }}{% endwith %}{% else %}{{ benchmark.collect(parts="../common_operations/create_collection.json") }}{% endif %},
         {% with default_index_settings={}, collection_name="logs-*" %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {% endwith %}

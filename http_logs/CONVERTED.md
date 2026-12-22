@@ -6,14 +6,13 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `http_logs`
-- **Converted at**: `2026-12-22T13:20:35Z`
+- **Converted at**: `2026-12-22T13:41:13Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
 - `grpc-index-append`
 - `grpc-cbor-index-append`
-- `index-append-with-ingest-geoip-pipeline`
 - `create-http-log-baseline-pipeline`
 - `create-http-log-grok-pipeline`
 - `create-http-log-geoip-pipeline`
@@ -40,7 +39,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ### Why they were left out
 
 - it indexes over OpenSearch's gRPC transport (protobuf); Solr has no gRPC front end for requests and solr-orbit has no runner for this operation type: `grpc-index-append`, `grpc-cbor-index-append`
-- it indexes through the ingest pipeline 'http-log-geoip-pipeline': its geoip processor looks an address up in a database; Solr has no stock update processor that does, and a processor of our own needs a jar on the node: `index-append-with-ingest-geoip-pipeline`
 - operation type 'put-pipeline' has no Solr counterpart: `create-http-log-baseline-pipeline`, `create-http-log-grok-pipeline`, `create-http-log-geoip-pipeline` and 1 more
 - operation type 'create-search-pipeline' has no Solr counterpart: `create-http-log-baseline-search-pipeline`, `create-http-log-status-filter-search-pipeline`, `create-http-log-rename-field-search-pipeline` and 4 more
 - operation type 'reindex' has no Solr counterpart: `reindex`
@@ -48,6 +46,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Conversion Issues
 
 - collection 'reindexed-logs' is not declared: only the reindex fills it and the reindex is left out (REINDEXCOLLECTION takes one source and creates its own target), so it would stay empty
+- ingest pipeline 'http-log-geoip-pipeline': its geoip processor is the class org.solrorbit.geoip.GeoIpUpdateProcessorFactory of the workload (source in _tools/geoip), and sits in the config sets named <collection>_geoip that the procedure takes when the pipeline is chosen: the node needs a module that holds its jar and MaxMind's reader (SOLR_MODULES), and the database file, named by -Dgeoip.database (default /opt/geoip/GeoLite2-City.mmdb)
 - test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 9 (char 459)); copied verbatim
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - cluster-health (cluster-health): target 'logs-*' matches 7 collections and a Solr update request acts on the first one only, so it was pointed at 'logs-181998'; not covered: logs-191998, logs-201998, logs-211998, logs-221998, logs-231998, logs-241998

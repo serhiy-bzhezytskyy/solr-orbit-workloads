@@ -52,6 +52,24 @@
     ]
   },
   {
+    "name": "index-append-with-ingest-geoip-pipeline",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "corpora": "http_logs",
+    "update-handler": "update/http-log-geoip-pipeline",
+    "coerce-integer-fields": [
+      "size",
+      "status"
+    ],
+    "epoch-date-fields": {
+      "@timestamp": "epoch_second"
+    },
+    "geo-point-fields": [
+      "location"
+    ]
+  },
+  {
     "name": "index-append-with-timestamp-pipeline",
     "operation-type": "bulk-index",
     "bulk-size": {{bulk_size | default(5000)}},
