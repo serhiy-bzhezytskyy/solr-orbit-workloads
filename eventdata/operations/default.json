@@ -1,6 +1,15 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "agent",
+      "httpversion",
+      "message",
+      "referrer",
+      "request",
+      "tags",
+      "verb"
+    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "update-handler": "update/json/docs",

@@ -1,6 +1,15 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "accession",
+      "body",
+      "date",
+      "issue",
+      "journal",
+      "name",
+      "volume"
+    ],
     "bulk-size": {{bulk_size | default(500)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "coerce-integer-fields": [
@@ -10,6 +19,15 @@
   {
     "name": "index-update",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "accession",
+      "body",
+      "date",
+      "issue",
+      "journal",
+      "name",
+      "volume"
+    ],
     "bulk-size": {{bulk_size | default(500)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "conflicts": "{{conflicts | default('random')}}",

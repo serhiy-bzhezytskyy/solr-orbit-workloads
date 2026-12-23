@@ -1,6 +1,15 @@
 {
     "name": "index",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "cab_color",
+      "payment_type",
+      "rate_code_id",
+      "store_and_fwd_flag",
+      "trip_type",
+      "vendor_id",
+      "vendor_name"
+    ],
     "bulk-size": {{bulk_size | default(10000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "coerce-integer-fields": [
@@ -14,6 +23,15 @@
   {
     "name": "update",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "cab_color",
+      "payment_type",
+      "rate_code_id",
+      "store_and_fwd_flag",
+      "trip_type",
+      "vendor_id",
+      "vendor_name"
+    ],
     "bulk-size": {{bulk_size | default(10000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "conflicts": "{{conflicts | default('random')}}",

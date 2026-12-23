@@ -21,6 +21,15 @@
       "name": "initial-index-append",
       "operation": {
         "operation-type": "bulk-index",
+        "empty-string-fields": [
+          "accession",
+          "body",
+          "date",
+          "issue",
+          "journal",
+          "name",
+          "volume"
+        ],
         "bulk-size": {{bulk_size | default(500)}},
         "ingest-percentage": 50,
         "coerce-integer-fields": [
@@ -47,6 +56,15 @@
             "name": "concurrent-index-append",
             "operation": {
               "operation-type": "bulk-index",
+              "empty-string-fields": [
+                "accession",
+                "body",
+                "date",
+                "issue",
+                "journal",
+                "name",
+                "volume"
+              ],
               "bulk-size": {{bulk_size | default(500)}},
               "ingest-percentage": 50,
               "coerce-integer-fields": [

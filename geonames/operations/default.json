@@ -1,6 +1,21 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "admin1_code",
+      "admin2_code",
+      "admin3_code",
+      "admin4_code",
+      "alternatenames",
+      "asciiname",
+      "cc2",
+      "country_code",
+      "dem",
+      "feature_class",
+      "feature_code",
+      "name",
+      "timezone"
+    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "coerce-integer-fields": [
@@ -15,6 +30,21 @@
   {
     "name": "index-update",
     "operation-type": "bulk-index",
+    "empty-string-fields": [
+      "admin1_code",
+      "admin2_code",
+      "admin3_code",
+      "admin4_code",
+      "alternatenames",
+      "asciiname",
+      "cc2",
+      "country_code",
+      "dem",
+      "feature_class",
+      "feature_code",
+      "name",
+      "timezone"
+    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "conflicts": "{{conflicts | default('random')}}",
