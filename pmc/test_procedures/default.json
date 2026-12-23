@@ -6,6 +6,21 @@
         
         {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
         {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
+{%- set search_timeout = default_search_timeout | default(-1) | string %}
+{%- set timeout_factor = 1 if search_timeout.endswith('ms') else 1000 if search_timeout.endswith('s') else 60000 if search_timeout.endswith('m') else 3600000 if search_timeout.endswith('h') else 1 %}
+{%- set timeout_number = search_timeout.rstrip('msh') | float(none) %}
+{%- if search_timeout not in ('-1', '0') %}
+{%- set time_allowed = search_timeout if timeout_number is none else (timeout_number * timeout_factor) | int %}
+{
+  "name": "set-default-search-timeout",
+  "operation": {
+    "operation-type": "raw-request",
+    "method": "POST",
+    "path": "/solr/{{ collection_name | default('pmc') }}/config/params",
+    "body": {"set": {"_SELECT": {"timeAllowed": "{{ time_allowed }}"}, "_QUERY": {"timeAllowed": "{{ time_allowed }}"}}}
+  }
+},
+{%- endif %}
         {% with default_index_settings={}, collection_name=(collection_name | default('pmc')) %}
         {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
         {% endwith %}

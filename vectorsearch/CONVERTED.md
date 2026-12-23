@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `vectorsearch`
-- **Converted at**: `2026-12-22T15:45:05Z`
+- **Converted at**: `2026-12-23T07:32:47Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -32,6 +32,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `warmup-indices`
 - `delete-model`
 - `update-cluster-settings-for-knn-prefetch`
+- `grpc-vector-bulk`
+- `grpc-cbor-vector-bulk`
 - `delete-model`
 - `put-cluster-settings`
 - `register-snapshot-repository`
@@ -78,6 +80,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `warmup-indices`
 - `update-cluster-settings-for-knn-prefetch`
 - `update-cluster-settings-for-knn-prefetch`
+- `grpc-vector-bulk`
+- `grpc-cbor-vector-bulk`
 - `put-cluster-settings`
 - `register-snapshot-repository`
 - `wait-for-snapshot`
@@ -137,7 +141,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - it builds or searches a faiss index, and faiss is a native library of the k-NN plugin that Solr does not have: `delete-index-faiss-fp32`, `create-index-faiss-fp32`, `custom-vector-bulk-faiss-fp32` and 13 more
 - operation type 'warmup-knn-indices' has no Solr counterpart: `warmup-indices-lucene-fp32`, `warmup-indices-lucene-sq`, `warmup-indices`
 - operation type 'delete-knn-model' has no Solr counterpart: `delete-model`
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `update-cluster-settings-for-knn-prefetch`, `put-cluster-settings`
+- it sets a cluster setting; only search.default_search_timeout, alone, has a Solr form, a timeAllowed parameter set of the collection: `update-cluster-settings-for-knn-prefetch`, `put-cluster-settings`
+- it indexes over OpenSearch's gRPC transport (protobuf); Solr has no gRPC indexing endpoint: `grpc-vector-bulk`, `grpc-cbor-vector-bulk`
 - Solr writes a backup to the location the backup operation names, through the node's default repository: nothing is registered: `register-snapshot-repository`
 - the backup operation returns when the backup is complete: `wait-for-snapshot`
 - the restore operation returns when the collection can be searched: `wait-for-restore-recovery`

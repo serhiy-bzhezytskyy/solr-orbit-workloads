@@ -6,19 +6,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `pmc`
-- **Converted at**: `2026-12-22T15:45:01Z`
+- **Converted at**: `2026-12-23T07:32:43Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
-
-## Skipped Operations
-
-- `put-settings`
-- `put-settings`
-- `put-settings`
-- `put-settings`
-
-### Why they were left out
-
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
 
 ## Conversion Issues
 
@@ -42,6 +31,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - config set pmc_sorted: the merge policy sorts the index by timestamp desc, as default.json asks
 - config set pmc_fast: a soft commit every 30000 ms and a hard commit when the log passes 4g, as default.json asks
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
+- test_procedures/default.json: search.default_search_timeout of procedure 'append-no-conflicts' is set as timeAllowed of the collection (/select and /query) after it is created, when default_search_timeout gives a timeout
+- test_procedures/indexing-querying.json: search.default_search_timeout of procedure 'indexing-querying' is set as timeAllowed of the collection (/select and /query) after it is created, when default_search_timeout gives a timeout
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
 - the steps that delete, create and fill the collection take the workload parameter collection_name (default 'pmc')
 

@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `nyc_taxis`
-- **Converted at**: `2026-12-22T15:45:00Z`
+- **Converted at**: `2026-12-23T07:32:42Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -20,19 +20,16 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `create-snapshot`
 - `wait-for-snapshot-creation`
 - `restore-snapshot`
-- `put-settings`
 - `create-snapshot-repository`
 - `delete-snapshot`
 - `create-snapshot`
 - `wait-for-snapshot-creation`
 - `restore-snapshot`
 - `autohisto_agg (auto_date_histogram)`
-- `put-settings`
 
 ### Why they were left out
 
 - snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart: `create-snapshot-repository`, `delete-snapshot`, `create-snapshot` and 2 more
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
 
 ## Conversion Issues
 
@@ -77,6 +74,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed task of 'autohisto_facet' in longevity.json
 - removed task of 'autohisto_facet' in longevity.json
 - removed task of 'autohisto_facet' in default.json
+- test_procedures/longevity.json: search.default_search_timeout of procedure 'search-longevity-test' is set as timeAllowed of the collection (/select and /query) after it is created, when default_search_timeout gives a timeout
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
 - the steps that delete, create and fill the collection take the workload parameter collection_name (default 'nyc_taxis')
 
