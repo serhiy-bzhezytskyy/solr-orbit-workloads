@@ -1002,6 +1002,20 @@ class RestoreCollection(_CollectionBackupRunner):
         return "restore-collection"
 
 
+class FullBodyUnsupportedParamSource:
+    """Stops an operation that builds its own query when 'query_body' holds a 'query'.
+
+    The filter-percentage sweep sets a different filter in each operation, so a full 'query_body' would be replaced without
+    notice. The schedule selects this source only when 'query_body' contains a 'query'.
+    """
+
+    def __init__(self, workload, params, **kwargs):
+        raise exceptions.InvalidSyntax(
+            f"Operation '{params.get('name', kwargs.get('operation_name'))}' builds its own query and cannot send a full "
+            "'query_body' (one containing 'query'). Use the query parameters of the operation, or run the search-only or "
+            "no-train-test procedures.")
+
+
 def register(registry):
     registry.register_runner("backup-collection", BackupCollection(), async_runner=True)
     registry.register_runner("restore-collection", RestoreCollection(), async_runner=True)
@@ -1012,4 +1026,5 @@ def register(registry):
     registry.register_param_source("corpus-sample-vector-search-param-source", CorpusSampleVectorSearchParamSource)
     registry.register_param_source("random-vector-bulk-param-source", RandomBulkParamSource)
     registry.register_param_source("random-vector-search-param-source", RandomSearchParamSource)
+    registry.register_param_source("vector-search-full-body-unsupported", FullBodyUnsupportedParamSource)
     registry.register_scheduler("shape", ShapeScheduler)
