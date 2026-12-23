@@ -45,6 +45,10 @@ The upstream default runs the PPL queries and is left out, with `put-settings`.
 * `search_clients` (default: 1), `target_throughput` (2), `warmup_iterations` (100), `test_iterations` (100): the queries
 * `date_range_start`, `date_range_end` (default: `2026-09-14T00:00:00Z`, `2026-10-10T00:00:00Z`, the days the corpus covers): the window of the query `t1-20`
 
+## Percentiles
+
+`t1-18`, `t1-19`, `t1-20` and `t1-21` ask for latency percentiles. Their values differ from OpenSearch's: both engines estimate them with a t-digest, Solr with an `AVLTreeDigest` and OpenSearch with a `MergingDigest`, and Solr's estimate depends on the order in which the values reach it, so it can also change between two runs of the same request. On a small group or a long tail the difference is large: for one group of `t1-18` with 9,330 requests the exact 99th percentile is 0.133, OpenSearch 3.10.0 gives 0.133 and Solr 10.1.0 gives 0.52 (5,000,000 documents). The groups and their counts are the same, but the rows that a sort by a percentile puts first can differ.
+
 ## License & Attribution
 
 The corpus is generated data of the original workload, hosted by it, and carries no license statement there. The JSON configurations, the Solr configuration set, the operations and the test procedures of this directory are converted from the OpenSearch Benchmark workload `elb_logs` (https://github.com/opensearch-project/opensearch-benchmark-workloads), under Apache License 2.0, which applies here too.
