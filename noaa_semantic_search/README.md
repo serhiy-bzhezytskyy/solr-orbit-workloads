@@ -1,12 +1,8 @@
 ## NOAA Semantic Search workload (hybrid queries over weather data)
 
-The workload indexes a daily weather measurement dataset from [NOAA](ftp://ftp.ncdc.noaa.gov/pub/data/ghcn/daily/by_year/) and compares a hybrid query with the plain `bool` query over the same three conditions.
+The workload measures hybrid queries, alone and with aggregations and sorting, over 33,659,481 daily weather measurements from [NOAA](ftp://ftp.ncdc.noaa.gov/pub/data/ghcn/daily/by_year/) (995 MB compressed, 9.7 GB of JSON). The `--test-mode` files of 1,000 documents are hosted.
 
 **Despite its name there is no embedding, no model and no vector in it.** Every query is a plain `term`, `range` or date range over weather fields; a hybrid query runs them as separate queries and merges the lists with Solr's combiner.
-
-### Dataset
-
-33,659,481 documents (995,480,468 bytes compressed). The `--test-mode` files of 1,000 documents are hosted.
 
 ### Example document
 
@@ -28,48 +24,78 @@ The workload indexes a daily weather measurement dataset from [NOAA](ftp://ftp.n
 }
 ```
 
-`TRANGE` is a range field: a document holds its two bounds, and a query on it asks for the stored range to intersect the query's.
+Fields of `station` are indexed as `station_<name>`.
 
-### Procedures
+### Schema
 
-* `hybrid-query-aggs-light` (the default): deletes and creates the collection, indexes the corpus, then runs the single-query hybrid and aggregation operations over a small set of documents.
-* `hybrid-query-aggs-full`: the same, followed by the multi-query operations and the single-query ones over a medium and a large set.
-* `create-and-index`: creates the collection and indexes the corpus, no queries.
+| Fields | Type in the config set | Used by |
+|---|---|---|
+| `date` | date | date condition, sort, `date_histogram`, significant terms |
+| `TRANGE_gte`, `TRANGE_lte` (and `MDTRANGE_*`) | double, the two bounds of a range field | range conditions (`TRANGE` only) |
+| `TMIN`, `TMAX`, `TAVG`, `PRCP`, `THIC` | float | aggregations, ranges, sort |
+| `station_country_code` | string | country condition |
+| `station_id` | string | terms facet |
+| `station_location` | spatial prefix tree (point) | geohash grid (`heatmap`) |
+| other measurements and `station_*` | float or string | no operation |
+| `_text_` | analysed text, a copy of every field | no operation |
+
+A query on `TRANGE` asks for the stored range to intersect the query's range.
+
+### Operations
+
+The three conditions are a country code (`JA`), a `TRANGE` range and a date range. The `-one-subquery` operations have one `TRANGE` condition; `-medium-subset` and `-large-subset` use a range that matches more documents.
+
+| Operations | What Solr does |
+|---|---|
+| `hybrid-query-only-term-range-date`, `hybrid-query-3-subqueries-no-sort` | merges the three conditions with RRF |
+| `hybrid-query-only-range`, `hybrid-query-only-range-medium-subset`, `hybrid-query-only-range-large-subset` | a hybrid query with one range condition |
+| `aggs-query-min-avg-sum-hybrid` and its `-one-subquery`, `-one-subquery-medium-subset`, `-one-subquery-large-subset` forms | hybrid query with `max`, `avg` and `sum` |
+| `aggs-query-term-min-hybrid` and the same forms | terms facet on `station_id` with `min(TMIN)` |
+| `aggs-query-date-histo-geohash-grid-hybrid` and the same forms | monthly date buckets with a `heatmap` in each |
+| `aggs-query-range-numeric-significant-terms-hybrid` and the same forms | `TMAX` ranges, each with the dates sorted by `relatedness()` |
+| `bool-3-subqueries-no-sort`, `bool-3-subqueries-sort-by-two-fields` | the plain `bool` query, without and with a sort on `PRCP` and `date` |
+| `hybrid-query-3-subqueries-sort-by-two-fields` | the hybrid query with that sort |
+| `bool-3-subqueries-sort-by-two-fields-search-after`, `hybrid-query-3-subqueries-sort-by-two-fields-search-after` | the page after the sort values `[5, 2]` |
+
+Notes on the Solr side:
+
+* Solr's combiner has only reciprocal rank fusion. The workload merges the lists with it, `rank_constant` 60 (`combiner.rrf.k`), and every list contributes `shards.rows` documents from each shard. The OpenSearch workload merges them with its normalization processor (`min_max`, averaged), so the fused order is not the same.
+* The conditions score all matching documents alike (`term` on a string, `range`), so many documents tie. Which 100 come first depends on the internal document order of each engine. Compare these operations by their cost, not by the documents they return.
+* On Solr 10.1.0 the `numFound` of a combined query is the count of its largest query, not the number of distinct documents the queries match (SOLR-18550, fixed in 9.12 and 10.2).
+* Solr computes the aggregations over every document that any of the queries matches. OpenSearch computes them over a subset that depends on the `size` of the request, so the buckets and values differ, and the time measured is not for the same amount of work.
+* The significant terms are ordered by `relatedness()` against the whole collection, a different measure from OpenSearch's, so the term lists differ. A facet sorted by it can also return terms whose score is 0 or less, at the end of the list.
+* The geohash grid is a `heatmap` (a matrix of counts, not a list of cells). A point on the edge of a cell lands in the lower cell, where OpenSearch puts it in the upper one.
+* The `date_histogram` starts at `date_range_start` and ends at `date_range_end`.
+* `bool-3-subqueries-sort-by-two-fields-search-after` uses a `cursorMark` built from the sort values; documents that tie on both sort fields are ordered by `id`.
+* Solr 10.1.0 refuses a `cursorMark` next to the combiner, so `hybrid-query-3-subqueries-sort-by-two-fields-search-after` filters on the sort fields instead (`PRCP:[* TO 5.0} OR (PRCP:5.0 AND date:{"1970-01-01T00:00:00.002Z" TO *])`). It selects the documents after the given values, cannot continue from a page it returned, and leaves out documents that lack a sort field.
+* The collection has one shard by default; `num_shards` changes it. Facet counts over several shards are approximate; `overrequest` and `refine` make each shard return more terms and recheck them.
+
+### Test procedures
+
+* `hybrid-query-aggs-light` (default): deletes and creates the collection, indexes the corpus, then runs the single-query hybrid and aggregation operations over a small set of documents.
+* `hybrid-query-aggs-full`: the same load, then the three-condition operations and the single-query ones over a small, a medium and a large set.
+* `create-and-index`: the load only.
 * `hybrid-query-aggs-no-index`: the queries of `hybrid-query-aggs-full` against a collection that is already loaded.
-* `hybrid-search-sorting`: the three-condition `bool` and hybrid queries, each with and without a sort on two fields, against a loaded collection.
-* `search-profiling`: two hybrid queries, for looking at what a request does.
-* `hybrid-search-create-index-and-complex-queries`: indexes the corpus, then runs hybrid queries of one and of three conditions, two with aggregations and one with a sort.
+* `hybrid-search-sorting`: the three-condition `bool` and hybrid queries with no sort, with a sort on two fields and with `search_after`, against a loaded collection.
+* `search-profiling`: `hybrid-query-only-range-medium-subset` and `hybrid-query-only-term-range-date`, against a loaded collection.
+* `hybrid-search-create-index-and-complex-queries`: the load, then hybrid queries of one and of three conditions, four with aggregations and two with a sort.
+
+Left out, compared with the OpenSearch workload:
+
+* the `search_after` operation sorted by `_score` next to the `bool` query: OpenSearch answers it with an empty page and Solr would not;
+* the `search_after` operation sorted by `_score` ascending next to a hybrid query: OpenSearch refuses it;
+* the creation of the search pipeline and the concurrent segment search setting, which Solr does not have;
+* the parameter files, which only switch concurrent segment search.
 
 ### Parameters
 
 * `num_shards` (default: `1`), `replication_factor` (default: `1`): shape of the collection.
-* `max_segments`: segments to optimize to; the optimize runs without a segment limit when it is not set.
+* `max_segments`: segments to optimize to; no limit when it is not set.
 * `bulk_size` (default: `5000`), `bulk_indexing_clients` (default: `8`), `ingest_percentage` (default: `100`), `error_level` (default: `non-fatal`).
 * `search_clients` (default: `1`), `warmup_iterations` (default: `25`), `test_iterations` (default: `100`), `target_throughput` (default: `2`).
-* Each hybrid and aggregation operation also reads `<operation>_warmup_iterations`, `<operation>_test_iteration` and `<operation>_target_throughput`, with the operation's name written with underscores (`aggs_query_term_min_hybrid_target_throughput`).
+* `date_range_start` (default: `1997-05-01T00:00:00Z`), `date_range_end` (default: `2017-01-01T00:00:00Z`): the bounds of the date buckets.
+* In `hybrid-search-create-index-and-complex-queries`, `target_throughput` defaults to `0` (no limit), and each operation also reads `<operation>_warmup_iterations`, `<operation>_test_iteration` and `<operation>_target_throughput`, with the operation's name written with underscores (`aggs_query_term_min_hybrid_target_throughput`).
 
-### Hybrid queries
+### License
 
-Solr's combiner has one built-in algorithm, reciprocal rank fusion. The workload merges the lists with it, `rank_constant` 60 (`combiner.rrf.k`), and every list contributes `shards.rows` documents from each shard. The OpenSearch workload of this name merges them with its normalization processor, which scales each list to 0..1 (`min_max`) and averages the scores. The fused order is therefore not the one the `min_max` pipeline gives. Against OpenSearch 3.10.0 running its own reciprocal rank fusion, the six hybrid operations without aggregations returned the same set of documents on the first 100,000 documents. On a random 3 % sample of the corpus (1,010,826 documents) only the sorted one did: the queries of the others are constant-score (`term` on a string, `range`), so all the documents of a list tie, and which 100 of them come first depends on each engine's internal document order. Compare those operations by their cost and not by the documents they return.
-
-On Solr 10.1.0 the `numFound` of a combined query is the count of its largest query, not the number of distinct documents the queries match (SOLR-18550, fixed in 9.12 and 10.2). On 1,000 documents, queries that match 197 and 535 of them, 643 together, answer `numFound` 535; OpenSearch answers 643.
-
-A hybrid query with one query is accepted. The combiner takes up to five (`maxCombinerQueries`).
-
-### Aggregations next to a hybrid query
-
-The `min`, `max`, `avg` and `sum` aggregations, a `terms` aggregation that holds them, a `range` on `TMAX` with `significant_terms` on `date` inside, and a monthly `date_histogram` with a `geohash_grid` of precision 2 inside run as JSON facets. Solr computes them over every document that any of the queries matches. OpenSearch 3.10.0 computes them over a subset whose size depends on the `size` of the request (7,876 of 46,633 documents at `size` 100 on the first 100,000 documents), so the buckets and values of the two engines are not equal, and a time measured here is not a time for the same amount of work. Against OpenSearch's plain query over the same union of conditions, a random 3 % sample of the corpus (1,010,826 documents) gives equal document counts in every `TMAX` range and equal totals over the (month, geohash cell) counts, and 94 to 96 % of the cells equal (98.5 to 98.7 % on the first 100,000 documents); all the other cells are points that sit on the edge of a cell, which lands in the lower cell in Solr's `heatmap` and in the upper one in OpenSearch. The `significant_terms` are ordered by `relatedness()` against the whole collection, not by OpenSearch's JLH score, so the ten dates of a bucket overlap only partly (5 to 10 of 10). The `date_histogram` starts at `date_range_start` and ends at `date_range_end`, which default to the data's range.
-
-### Sorting with `search_after`
-
-`bool-3-subqueries-sort-by-two-fields-search-after` (sort on `PRCP` descending and `date` ascending after `[5, 2]`) runs as a `cursorMark` built from those values, and returned the same 100 documents as OpenSearch with the same sort values at every position, on a random 3 % sample of the corpus (1,010,826 documents); documents that tie on both sort fields come in a different order (Solr breaks the tie by `id`).
-
-`hybrid-query-3-subqueries-sort-by-two-fields-search-after` runs with a different mechanism than the OpenSearch operation. Solr 10.1.0 refuses a `cursorMark` next to the combiner (*Unsupported functionality for Combined Queries*), so the request carries a filter that keeps the documents after `[5, 2]` in the sort order, `PRCP:[* TO 5.0} OR (PRCP:5.0 AND date:{"1970-01-01T00:00:00.002Z" TO *])`, together with the sort `PRCP desc, date asc`. It selects the same documents as `search_after`, but it is a filter on every request, not a position in a cursor, so it cannot continue from the last row of a page that it returned. On the whole corpus (33,659,481 documents) it returned the same sequence of `PRCP` and `date` values as OpenSearch's hybrid `search_after`, and 98 of the 100 documents: the two that differ are among documents that tie on both sort fields (many stations report `PRCP` 5.0 on 2014-01-01), which each engine orders by its own document order.
-
-### Left out
-
-* the `search_after` operation sorted by `_score` next to the `bool` query: OpenSearch 3.10.0 answers it with an empty page (the scores of that query stay below 5) and Solr's scores reach 5.39, so the two engines would not answer the same;
-* the `search_after` operation sorted by `_score` ascending next to a hybrid query: OpenSearch 3.10.0 itself refuses it (*Sorting a hybrid query by _score in ascending order is not supported*);
-* the creation of the search pipeline and the concurrent segment search setting, which Solr does not have.
-
-The parameter files of the OpenSearch workload are not shipped: all four exist to switch concurrent segment search.
+[US Government Work data license](https://www.usa.gov/government-works)

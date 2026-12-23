@@ -1,8 +1,20 @@
 # noaa workload
 
-Daily weather measurements from NOAA's Global Historical Climatology Network (GHCN-Daily) for 2014-2016: 33,659,481 documents, one per station and day, with the station's name, country, elevation and location. It is a time-series workload with date ranges, numeric histograms, many terms and statistics aggregations, `top_hits`/`top_metrics` per station, and geo queries and grids.
+Range filters, sorting, facets, aggregations and geo grids over daily weather measurements from NOAA's Global Historical Climatology Network (GHCN-Daily) for 2014-2016: 33,659,481 documents (9.7 GB of JSON uncompressed), one per station and day, with the station's name, country, elevation and location.
 
 It is the Solr port of the `noaa` workload of OpenSearch Benchmark. The queries are the upstream ones, translated by the converter into Solr JSON requests (`query` + `facet`).
+
+## Quick start
+
+```bash
+# Quick sanity check against a local Solr (reduced corpus, fewer iterations)
+solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 \
+  --workload-path=./noaa --test-mode
+
+# Full default benchmark (append-no-conflicts)
+solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 \
+  --workload-path=./noaa
+```
 
 ## Generating the corpus from raw data
 
@@ -38,26 +50,57 @@ The source files are on the [NOAA GHCN-Daily server](https://www.ncei.noaa.gov/p
 }
 ```
 
-## Quick start
+## Schema
 
-```bash
-# Quick sanity check against a local Solr (reduced corpus, fewer iterations)
-solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 \
-  --workload-path=./noaa --test-mode
+The fields of the `station` object are written as `station_<name>`, and the two bounds of a temperature range as two fields.
 
-# Full default benchmark (append-no-conflicts)
-solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 \
-  --workload-path=./noaa
-```
+| Fields | Type in the configset | Used by |
+|---|---|---|
+| `date` | date | date histograms, latest document per station |
+| `TMAX`, `TMIN`, `TAVG` and other measurements | float (a few measurements, such as `SNOW` and `SNWD`, and the flags `WT01` to `WT18` are strings) | statistics, sorting (`AWND`), numeric facets |
+| `TRANGE_gte`, `TRANGE_lte`, `MDTRANGE_gte`, `MDTRANGE_lte` | double | range filters (`TRANGE_*`) |
+| `station_id`, `station_country`, `station_country_code` | string with doc values | facets and filters |
+| other `station_*` text fields | string with doc values | |
+| `station_elevation` | float | filter of the per-station operations |
+| `station_location` | spatial prefix tree (point) | heatmap of the geohash grid |
+| `station_location_ll` | `LatLonPointSpatialField`, copied from `station_location` | bounding box filter, geotile grid |
+
+## Operations
+
+| Procedure | Operations | What Solr does |
+|---|---|---|
+| `append-no-conflicts` | `range_field_big_range`, `range_field_small_range`, `range_field_conjunction_*` (four), `range_field_disjunction_*` (two) | filters by the temperature range, alone or combined with a country code |
+| `append-no-conflicts` | `asc_sort_awnd`, `desc_sort_awnd` | sorts all documents by wind speed |
+| `top_metrics` | `max_temp`, `last_max_temp_top_hits`, `last_max_temp_top_metrics` | the highest temperature, or the latest document, of the stations above 1000 m |
+| `top_metrics` | `max_temp_per_station_10`, `max_temp_per_station_10_depth_first`, `max_temp_per_station_5000` | the highest temperature per station |
+| `top_metrics` | `last_max_temp_per_station_top_hits_*`, `last_max_temp_per_station_top_metrics_*`, `last_min_and_max_temp_per_station_top_metrics_*`, `last_five_max_temp_per_station_top_metrics_*`, `last_country_code_per_station_top_metrics_5000` | the latest values per station, as nested terms facets |
+| `top_metrics` | `last_max_temp_per_station_top_metrics_10_sort_by` | the ten stations whose latest document has the highest `TMAX`, as a streaming expression |
+| `aggs` | `keyword-terms`, `keyword-terms-low-cardinality`, `keyword-terms-min`, `keyword-terms-low-cardinality-min`, `keyword-terms-numeric-terms`, `numeric-terms-numeric-terms` | terms facets, some with a metric or a nested facet |
+| `aggs` | `date-histo-entire-range`, `date-histo-numeric-terms`, `date-histo-histo`, `date-histo-string-terms-via-*`, `date-histo-string-significant-terms-via-*` | date histograms, with nested terms, numeric histograms or `relatedness()` |
+| `aggs` | `date-histo-geohash-grid`, `date-histo-geotile-grid` | date histogram with a geo grid per bucket, over a box |
+| `aggs` | `range-aggregation`, `range-numeric-significant-terms`, `range-date-histo`, `range-date-histo-with-metrics` | `TMAX` ranges, alone or with a nested facet |
+
+## Notes on the Solr side
+
+* The collection has one shard by default. `num_shards` changes it. Terms facet counts over several shards are approximate; `overrequest` and `refine` make each shard return more terms.
+* The `significant_terms` operations are a terms facet sorted by `relatedness()`. It is a different measure from the upstream one, so the term lists differ: Solr also returns terms that upstream does not find significant, and terms with a score of 0 or less can appear at the end.
+* `geohash_grid` is a `heatmap` facet, so cells follow Solr's grid and can differ at the edges. `geotile_grid` is one query facet per tile.
+* An average over a bucket whose documents have no value is `0.0` in Solr and `null` upstream. `min` and `max` are left out.
+* `top_hits` and `top_metrics` inside a bucket are a nested terms facet. When several documents tie on the sort value, which one is returned depends on index order.
+* `last_max_temp_top_hits` and `last_max_temp_top_metrics` send the same request (sorted by `date desc`, `limit 1`), because Solr has no `top_metrics` aggregation.
+* `last_max_temp_per_station_top_metrics_10_sort_by` exports every matching document, so it is slow. A refused expression answers HTTP 200 with an `EXCEPTION` tuple, which the runner does not count as an error.
+* Empty strings are kept in string fields only; a numeric or date field gets no value.
+* On the full corpus `date-histo-string-significant-terms-via-global-ords`, `date-histo-string-significant-terms-via-default-strategy` and `date-histo-geohash-grid` take several minutes, longer than the 60 s default socket timeout of the runner. Raise it, for example with `--client-options=timeout:900`, or they report errors.
+* The three `auto_date_histogram` operations of the upstream workload are left out: OpenSearch chooses the interval from the matched data, Solr's range facet takes it from the request.
 
 ## Test procedures
 
 | Name | Default | Description |
 |------|---------|-------------|
-| `append-no-conflicts` | ✓ | Indexes the full corpus (unique IDs), then runs the range, conjunction/disjunction and sort queries. |
-| `append-no-conflicts-index-only` | | Indexes the full corpus without queries. |
-| `aggs` | | Indexes the corpus, then runs the aggregation operations: terms (keyword, numeric, low cardinality), date histograms with nested terms, geohash and geotile grids. |
-| `top_metrics` | | Indexes the corpus, then runs the `max_temp` and `last_max_temp` operations, the per-station `top_hits`/`top_metrics` operations and the date histogram and geo operations. |
+| `append-no-conflicts` | ✓ | Indexes the corpus, then runs the range and sort operations. |
+| `append-no-conflicts-index-only` | | Indexes the corpus without queries. |
+| `aggs` | | Indexes the corpus, then runs the aggregation operations. |
+| `top_metrics` | | Indexes the corpus, then runs the `max_temp`, latest-document and per-station operations. |
 
 ## Parameters
 
@@ -69,6 +112,7 @@ Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON 
 | `bulk_indexing_clients` | `8` | Clients that send bulk requests |
 | `ingest_percentage` | `100` | Percentage (0-100) of the corpus to ingest |
 | `error_level` | `non-fatal` | Which response errors a bulk operation ignores |
+| `collection_name` | `weather-data-2016` | Name of the collection |
 | `num_shards` | `1` | Shards of the collection |
 | `replication_factor` | `1` | Replicas of each shard |
 | `max_segments` | | Target segment count for the optimize step |
@@ -81,32 +125,6 @@ Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON 
 | `target_throughput`, `search_clients`, `iterations`, `warmup_iterations` | per operation | Search settings; `<operation>_target_throughput` and the like override one operation |
 
 A Solr `range` facet starts where it is told, while OpenSearch aligns `1w` buckets to Monday and `2000d` buckets to the epoch. `1997-05-19` is a Monday and a multiple of 2000 days from the epoch, so one shared start gives the same buckets in both engines; the defaults cover all measurements in the corpus (the first is later than 1997, the last earlier than 2017-01-01).
-
-## Differences from the OpenSearch workload
-
-Verified by running every translated request against OpenSearch 3.10.0 and Solr 10.1.0 on the same 998,872 documents (`--test-mode` corpus) and comparing the answers:
-
-* `significant_terms` operations are a `terms` facet sorted by `relatedness`. Where both engines return a term its document count is the same, but OpenSearch returns only the terms it finds significant and Solr returns every term of the bucket (on a 990-document sample 110 buckets against 172, and no bucket at all in OpenSearch for five of six `TMAX` ranges), and the two score and order terms differently.
-* `geohash_grid` is a `heatmap` facet on the spatial field, so cells follow Solr's grid rather than geohash cells at the edges. Precision 3 or less is supported; `geotile_grid` up to precision 4 is one `query` facet per tile.
-* An average over a bucket whose documents have no value is `0.0` in Solr and `null` in OpenSearch (`min` and `max` are left out by Solr, `sum` is `0.0` in both).
-* `top_hits` and `top_metrics` inside a bucket are a nested `terms` facet on the document id (or on the sort field) with `limit` set to the requested size. When several documents tie on the sort value, which one is returned depends on index order.
-* `last_max_temp_top_hits` and `last_max_temp_top_metrics` are the same request in Solr: a search sorted by `date desc` with `limit 1`, because Solr has no `top_metrics` aggregation (OpenSearch 3.10.0 has none either and refuses the original with HTTP 400). Their body is identical, so the second one measures the same thing as the first. 154 documents share the latest date, so the document returned is one of them and differs between the engines.
-* On the full corpus of 33,659,481 documents `date-histo-string-significant-terms-via-global-ords`, `date-histo-string-significant-terms-via-default-strategy` and `date-histo-geohash-grid` take several minutes (median latency 331 s, 334 s and 366 s in one run), longer than the 60 s default socket timeout of the runner, so they report 100 % errors unless it is raised, for example with `--client-options=timeout:900`.
-* Three `auto_date_histogram` operations are not part of this workload: OpenSearch chooses the interval from the matched data, Solr's range facet takes it from the request.
-* `last_max_temp_per_station_top_metrics_10_sort_by` (the ten stations whose last document has the highest `TMAX`) has no JSON facet, since a facet cannot sort its buckets by a value taken from another document. The converter writes it as a streaming expression sent as a `raw-request` under the same name: `unique` keeps the last document of every station above 1000 m of a stream sorted `station_id asc, date desc`, and `top` keeps the ten with the highest `TMAX`. It exports the 5.4 million matching documents, so one request takes 11 to 13 seconds, and a refused expression answers HTTP 200 with an `EXCEPTION` tuple, which the runner does not count as an error. On the whole corpus its ten stations equal an independent computation over every matching document (6,695 stations, no tie on a last date). OpenSearch 3.10.0 has no `top_metrics`, so there is no OpenSearch answer to compare with.
-
-## Sample output
-
-Full corpus, `append-no-conflicts`, single node, Solr 10.1.0 in Docker, 8 indexing clients (excerpt):
-
-```
-| Metric                       | Task                        |      Value | Unit    |
-|------------------------------|-----------------------------|------------|---------|
-| Median Throughput            | index                       |    20743.7 | docs/s  |
-| error rate                   | index                       |          0 | %       |
-| 50th percentile service time | range_field_big_range       |       5.73 | ms      |
-| 50th percentile service time | asc_sort_awnd               |       5.98 | ms      |
-```
 
 ## License
 

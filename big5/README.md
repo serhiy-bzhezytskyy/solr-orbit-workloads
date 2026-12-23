@@ -1,18 +1,9 @@
 # big5 workload
 
-This workload indexes a synthetic corpus of 116,000,000 log documents (about 100 GB as JSON) and runs
-queries from five areas against the resulting Solr collection: text querying, sorting, date
-histograms, range queries and terms aggregations. It is the Solr form of the _Big5_ workload, derived
-from the Elasticsearch vs. OpenSearch comparison benchmark.
-
-## The "Big 5" areas
-
-1. **Text querying.** Free-text and phrase queries, `query_string` queries, a `term` query on a path.
-2. **Sorting.** Sorts on a date, a number and a string, with and without a query, and paging by cursor.
-3. **Date histogram.** Hourly and minute range facets over the 12 days of the corpus, a daily composite.
-4. **Range queries.** Numeric and date ranges, ranges combined with terms, range facets with statistics.
-5. **Terms aggregation.** Terms facets of low and high cardinality, `multi_terms`, composite terms, `cardinality`,
-   significant terms and field collapsing.
+Text search, sorting, date histograms, range queries and terms facets on log data: a synthetic corpus of 116,000,000
+log documents, about 100 GB as JSON, in one Solr collection. It is the Solr form of the _Big5_ workload, derived from
+the Elasticsearch vs. OpenSearch comparison benchmark, converted with `solr-orbit convert-workload` (see
+[CONVERTED.md](CONVERTED.md)). Nine operations have other query values than the original, see [VALUES.md](VALUES.md).
 
 ## Prerequisites
 
@@ -70,35 +61,80 @@ What the corpus holds, for choosing the values of a query: `@timestamp` runs fro
 2023-01-13T01:59:58Z, `metrics.size` from 1000 to 9999, `metrics.tmin` from 1 to 1999, and each
 `aws.cloudwatch.log_stream` has 4,000, 8,000, 12,000 or 16,000 documents.
 
+## Schema
+
+One configset, `configsets/big5`.
+
+| Fields | Type | Used by |
+|---|---|---|
+| `@timestamp` | date with doc values | range queries, sorting, date histograms |
+| `message` | analysed text (standard tokenizer, stop words, lower case; synonyms at query time) | text queries, counts, the query of field collapsing |
+| `process_name`, `cloud_region`, `aws_cloudwatch_log_stream`, `log_file_path`, `host_*`, `agent_name`, `event_id` | string with doc values | term queries, terms facets, sorting, grouping, cardinality |
+| `metrics_size`, `metrics_tmin` | long with doc values | numeric ranges, sorting, statistics |
+| `_text_` | analysed text, a copy of every field, not stored | words of a query that name no field |
+| `event_ingested` (date), `tags` and the other `agent_*`, `aws_cloudwatch_*`, `data_stream_*`, `ecs_version`, `event_dataset`, `input_type`, `meta_file` (string) | | stored and indexed |
+
+## Operations
+
+The searches of the default procedure, grouped by the work they do.
+
+| Operations | What Solr does |
+|---|---|
+| `match-all`, `term`, `query-string-on-message`, `query-string-on-message-filtered`, `query-string-on-message-filtered-sorted-num` | returns documents: all, those of one log path, those that match a few words (also within a time window, also sorted by time) |
+| `high-frequency-and-count`, `high-frequency-or-count`, `prefix-count`, `wildcard-count`, `regexp-count` | counts the matches of two terms, a prefix, a wildcard and a regular expression on `message`, returns no documents |
+| `range`, `range-numeric`, `keyword-in-range`, `range_field_conjunction_big_range_big_term_query`, `range_field_disjunction_big_range_small_term_query`, `range_field_conjunction_small_range_small_term_query`, `range_field_conjunction_small_range_big_term_query`, `range_with_asc_sort`, `range_with_desc_sort` | date and number ranges, alone, with terms and with a sort |
+| `desc_sort_timestamp`, `asc_sort_timestamp`, `desc_sort_timestamp_can_match_shortcut`, `desc_sort_timestamp_no_can_match_shortcut`, `asc_sort_timestamp_can_match_shortcut`, `asc_sort_timestamp_no_can_match_shortcut` | sorts by time |
+| `sort_numeric_desc`, `sort_numeric_asc`, `sort_numeric_desc_with_match`, `sort_numeric_asc_with_match`, `sort_keyword_can_match_shortcut`, `sort_keyword_no_can_match_shortcut` | sorts by a number or a string |
+| `desc_sort_with_cursor_timestamp`, `asc_sort_with_cursor_timestamp`, `cursor_pagination` | returns the page after a given time with `cursorMark`; reads 25 pages of 1,000 documents |
+| `date_range_hourly_facet`, `date_range_hourly_with_filter_facet`, `date_range_minute_facet`, `composite-date_range-daily` | range facets on `@timestamp` by hour, minute and day |
+| `range-facet-1`, `range-facet-2`, `range-with-metrics` | range facets on `metrics_size`, the last one with statistics per range |
+| `keyword-terms`, `keyword-terms-low-cardinality`, `multi_terms-keyword`, `composite-terms`, `composite_terms-keyword` | terms facets, the last three nested over two or three fields |
+| `cardinality-facet-low`, `cardinality-facet-high`, `cardinality-facet-high-2` | counts distinct values with `hll()` |
+| `field-collapsing-high-cardinality`, `field-collapsing-low-cardinality` | groups the matches of a query by one field (Solr result grouping) |
+
+The `sql` procedure runs the PPL queries of the original as Solr requests, see [SQL.md](SQL.md): `select-*` (select
+handler), `sql-*` (SQL handler) and `stream-*` (streaming expressions). The `intra-segment` procedure runs `intra-*`
+searches: statistics, filter and nested facets, span and interval queries, significant terms. See
+[INTRA-SEGMENT.md](INTRA-SEGMENT.md).
+
+Left out:
+
+- `range-auto-date-histo`, `range-auto-date-histo-with-metrics` and their two PPL forms: Solr's range facet takes its
+  interval in the request and cannot choose it from the data.
+- The gRPC operations: Solr has no gRPC front end for requests.
+
+## Notes on the Solr side
+
+- The collection has one shard by default, as the upstream index. Set `num_shards` for more. Facet counts over several
+  shards are approximate; `overrequest` and `refine` are what make each shard return more terms.
+- In the `query-string-on-message*` operations only the first word is searched in `message`. The other words search
+  `_text_`, which holds every field. The upstream index searches them in `message`.
+- Solr does not read `pre_filter_shard_size`. The `*_can_match_shortcut` and `*_no_can_match_shortcut` operations of a
+  pair therefore do the same work.
+- `relatedness()`, used by `intra-significant-terms-facet`, is a different measure from the one significant terms use
+  upstream, so the term lists differ. Terms with a score of 0 or less can appear at the end.
+- `sql-terms-significant-1` and `sql-terms-significant-2` count pairs of values. They compute no significance score.
+- Cardinality is `hll()`. On the string fields used here it is exact on a one-shard collection and a HyperLogLog
+  estimate across shards.
+- Percentiles are approximate. `intra-percentile-ranks-facet` returns the number of documents at or below each value,
+  not a percentage.
+- The variance and standard deviation of `intra-extended-stats-facet` are the sample ones.
+  `intra-matrix-stats-facet` returns sums, from which the reader computes the statistics.
+- `intra-terms-top-hits-facet` returns the three lowest ids of each bucket, not the documents upstream returns.
+- `intra-min-score-facet` applies its threshold to Solr's score, so it keeps other documents than upstream.
+- `intra-search-after-facet` continues among equal sort values by `id`.
+- `/sql` and `/stream` can answer HTTP 200 with an `EXCEPTION` row for a refused statement, so the error rate of a run
+  does not show it. Read the rows.
+
 ## Test procedures
 
-| Name | Default | Description |
-|------|---------|-------------|
-| `big5` | ✓ | Creates the collection, indexes the corpus, force-merges, then runs 51 search tasks. |
-| `test` | | The same setup, then two tasks, `match-all` and `term`: a short run to check the setup. |
-| `sql` | | The setup, then 44 requests written as Solr SQL (`/sql`) and streaming expressions (`/stream`). Needs `SOLR_MODULES=sql`. See [SQL.md](SQL.md). |
-| `intra-segment` | | The setup, then 28 tasks that exercise a single segment: statistics, filters, span and interval queries, significant terms. See [INTRA-SEGMENT.md](INTRA-SEGMENT.md). |
-
-## Search operations
-
-The operations are defined in `operations/default.json`, `operations/intra-segment.json` and `operations/sql.json`.
-
-| Area | Operations | Notes |
-|------|------------|-------|
-| Text | `term`, `query-string-on-message`, `query-string-on-message-filtered`, `query-string-on-message-filtered-sorted-num`, `high-frequency-and-count`, `high-frequency-or-count`, `prefix-count`, `wildcard-count`, `regexp-count` | The default field of a `query_string` is set, so that an unfielded word searches `message`; the last five count the documents (`size` 0, exact total) of two terms, a prefix, a wildcard and a regular expression over the terms of `message` |
-| Sorting | `desc_sort_timestamp`, `asc_sort_timestamp`, `sort_numeric_*`, `sort_keyword_*`, `*_with_cursor_timestamp`, `cursor_pagination` | A `search_after` is a `cursorMark` that holds the instant in milliseconds; the sort has the `id` as its tie-break |
-| Date histogram | `date_range_hourly_facet`, `date_range_hourly_with_filter_facet`, `date_range_minute_facet`, `composite-date_range-daily` | The hourly window is `date_range_start` to `date_range_end`, 2023-01-01T00:00:00Z to 2023-01-13T02:00:00Z, the whole corpus (290 buckets) |
-| Range | `range`, `range-numeric`, `range_field_*`, `range-facet-1`, `range-facet-2`, `range-with-metrics` | The values of five of them are changed, see [VALUES.md](VALUES.md) |
-| Terms | `keyword-terms`, `keyword-terms-low-cardinality`, `multi_terms-keyword`, `composite-terms`, `composite_terms-keyword`, `cardinality-facet-*`, `field-collapsing-*` | `cardinality` is `hll()`; collapsing is Solr's grouping |
-| Significant terms | `terms-significant-1`, `terms-significant-2` | Defined; no test procedure schedules them |
-
-`intra-percentiles-facet` is `percentile(metrics_size, ...)` and `intra-percentile-ranks-facet` counts the documents at or below each value instead of returning a percent; the percent is the count divided by `countvals`. The ranks 100, 500 and 1000 of the original are below the smallest `metrics.size` (1,001), so they return 0 on both engines. Both engines approximate with a t-digest, with different classes: on the 1,330-document sample the 99th percentile is 5,359 exactly, 5,370 in Solr and 5,557 in OpenSearch, and ranks inside the data's range differ from the exact value by up to 0.3 points in OpenSearch.
-
-Not in this workload: the two `auto_date_histogram` operations (Solr's range facet takes its interval in the
-request, so they would measure a different thing), and the gRPC procedure (Solr has no gRPC front end for requests).
-The PPL queries are the operations of `sql`.
-
-`intra-terms-top-hits-facet` asks for three documents of each of five `terms` buckets with no query, so every document scores the same and OpenSearch's choice is its segment order. It is a `terms` facet on `id` ordered by the index (`method` `stream`) under the bucket: on the 1,330-document sample both engines return the same five buckets with the same counts and three documents of each, which are not the same documents.
+| Name | Description |
+|------|-------------|
+| `big5` (default) | Creates the collection, indexes the corpus, force-merges, then runs the 51 searches. |
+| `test` | The same setup, then `match-all` and `term`: a short run to check the setup. |
+| `sql` | The setup, then 44 requests in Solr SQL, streaming expressions and select requests. Needs `SOLR_MODULES=sql`. |
+| `sql-test` | The setup, then `select-default` only. |
+| `intra-segment` | The setup, then 29 `intra-*` searches. |
 
 ## Parameters
 
@@ -110,7 +146,7 @@ Pass parameters with `--workload-params`, inline or as a JSON file. A value that
 | `collection_name` | `big5` | The collection to create and query |
 | `corpus_size` | `100` | The corpus in GiB: `60` (69,223,950 documents), `100` (116,000,000), `880` or `1000`. Only `100` has been run |
 | `use_zstd` | unset | Read the `zstd` corpus instead of the `bz2` one |
-| `document_url`, `document_file`, `document_count`, `document_compressed_size_in_bytes` | | An alternate corpus |
+| `document_url`, `document_file`, `document_count`, `document_compressed_size_in_bytes`, `document_uncompressed_size_in_bytes` | | An alternate corpus |
 | `num_shards` | `1` | Shards of the collection |
 | `replication_factor` | `2` | Replicas of each shard, the leader included |
 | `bulk_size` | `500` | Documents per request while indexing |
@@ -124,33 +160,9 @@ Pass parameters with `--workload-params`, inline or as a JSON file. A value that
 | `test_iterations` | `100` | Measured iterations of each search task |
 | `target_throughput` | `2` | Requests per second of each search task; `0` or `""` does not throttle |
 | `date_range_start`, `date_range_end` | 2023-01-01T00:00:00Z, 2023-01-13T02:00:00Z | The window of the hourly facets |
-
-## Sample output
-
-A run in test mode (1,000 documents, one iteration per task, one node, one shard) of the `big5` test procedure on Solr 10.1.0; `index-append`
-sends the documents through `/update/json/docs`. The times of 1,000 documents say nothing about the full corpus: the run is the check that every task runs.
-
-```
-solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 --workload-path=big5 --test-mode --workload-params="replication_factor:1"
-[INFO] ✅ SUCCESS (took 44 seconds)
-```
-
-| Task | error rate | throughput (documents/s for `index-append`, requests/s for the others) |
-|------|-----------|-----------|
-| index-append | 0 % | 5193 |
-| match-all | 0 % | 78 |
-| desc_sort_timestamp | 0 % | 113 |
-| term | 0 % | 97 |
-| date_range_hourly_facet | 0 % | 41 |
-| keyword-terms | 0 % | 68 |
-| range-numeric | 0 % | 63 |
-| cardinality-facet-high | 0 % | 165 |
-| composite-terms | 0 % | 144 |
-| field-collapsing-low-cardinality | 0 % | 67 |
-| query-string-on-message | 0 % | 73 |
-| range-facet-1 | 0 % | 143 |
-
-All 52 tasks of the run, the six of the setup and the 46 searches, have an error rate of 0 %. `test` (8 tasks), `intra-segment` (34) and `sql` (50) run the same way.
+| `metrics_size_histogram_start`, `metrics_size_histogram_end` | `1000`, `10000` | Bounds of `intra-histogram-facet` |
+| `optimize_timeout` | `request_timeout`, else `600` | Seconds allowed for the force-merge |
+| `configset_path`, `configset_name` | `configsets/big5`, unset | Another configset |
 
 ## Considerations when using larger corpora
 
@@ -158,9 +170,6 @@ All 52 tasks of the run, the six of the setup and the 46 searches, have an error
 - Use a load generator with 8 cores and 32 GB of memory, and disk for the corpus.
 - Give the collection shards and replicas that spread the data evenly over several nodes.
 - Set the client timeout to a value that the slowest operations fit in.
-- Time: the 44 search tasks that were run on the full corpus on one node and one shard, with one warm-up and three
-  iterations each and no throttling, took 9 minutes. With the defaults (200 warm-up and 100 measured iterations at 2 requests per second)
-  a task takes five minutes or more, so a full run takes hours. Indexing through `index-append` has not been timed at this size.
 
 ## License
 

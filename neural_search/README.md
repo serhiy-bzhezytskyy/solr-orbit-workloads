@@ -1,17 +1,11 @@
 ## Neural Search workload (dense semantic search and hybrid search)
 
-The workload indexes the Quora Question Pairs corpus with a vector for each question's `text`, then runs one semantic query: the text of the query is embedded and the nearest question vectors are returned.
-
-It also runs a hybrid query: a match on the text and the same nearest-vector query, whose two result lists Solr merges with reciprocal rank fusion (`combiner=true`, `combiner.algorithm=rrf`).
-
-OpenSearch's workload of this name also benchmarks sparse and multimodal search, and a hybrid search whose lists are normalised and averaged (its default). Those are not part of this workload: Solr has no counterpart for them yet, and the procedures that would only index under their names are left out.
-
-### Dataset
+The workload measures semantic and hybrid search over the Quora Question Pairs corpus: 522,931 questions (10.7 MB compressed, 63 MB of JSON), each indexed with a vector of its `text`. A semantic query embeds the text of a query and returns the nearest question vectors. A hybrid query runs a match on the text and the same nearest-vector query, and Solr merges the two result lists with reciprocal rank fusion (`combiner=true`, `combiner.algorithm=rrf`).
 
 - Quora website: https://www.quora.com/q/quoradata/First-Quora-Dataset-Release-Question-Pairs
 - Dataset: https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/quora.zip
 
-522,931 documents. The workload also declares the ABO corpus of the multimodal procedures; no procedure here uses it.
+The workload also declares the ABO corpus of the multimodal procedures; no procedure here uses it.
 
 ### Example document and query
 
@@ -28,61 +22,76 @@ OpenSearch's workload of this name also benchmarks sparse and multimodal search,
 {!knn_text_to_vector model=text-to-vector f=passage_embedding topK=100}What are some of the best science projects?
 ```
 
-`_id` is kept as a field of its own next to Solr's `id`, which the JSON docs handler gives each document.
+### Schema
+
+| Fields | Type in the config set | Used by |
+|---|---|---|
+| `passage_embedding` | `DenseVectorField`, 768 dimensions, Euclidean, HNSW; filled at index time from `text` by the update chain `text-to-vector` | semantic and hybrid queries |
+| `text` | analysed text | hybrid queries, term facet |
+| `title` | analysed text | returned |
+| `_id` | string, kept next to Solr's `id` | returned |
+| `metadata_*` | string (dynamic) | returned |
+| `_text_` | analysed text, a copy of every field | no operation |
+
+### Operations
+
+| Operations | What Solr does |
+|---|---|
+| `index-append` | indexes the corpus; Solr embeds each document |
+| `match-all` | returns all documents |
+| `semantic-search` | nearest-vector query of the embedded query text |
+| `hybrid-search-with-search-pipeline`, `hybrid-search-with-temporary-pipeline` | merges a match on the text and a nearest-vector query with RRF |
+| `hybrid-search-complex-with-search-pipeline` | merges a phrase, a fuzzy match and a nearest-vector query with RRF |
+| `hybrid-search-complex-aggs-with-search-pipeline` | a `sampled-search`: term facet over the 1,000 best documents of the same three lists, and two counts |
+| `hybrid-search-bool` | one query string with two optional clauses (match and nearest vectors), scores added, no combiner |
+
+Notes on the Solr side:
+
+* Each query of a hybrid search returns `query_size` documents from every shard. `rank_constant` (default 60) is `combiner.rrf.k`.
+* OpenSearch merges the lists of a hybrid query by default with its `normalization-processor` (`min_max`, averaged). Solr 10.1's combiner has only reciprocal rank fusion, so the fused order and scores are not those of the `min_max` pipeline.
+* `hybrid-search-with-search-pipeline` and `hybrid-search-with-temporary-pipeline` are the same request in Solr, since the combination is a parameter of it. In OpenSearch they differ in where the search pipeline is kept.
+* With `variable_queries` above 0, `hybrid-search-complex-with-search-pipeline` also adds phrase queries for the first two pairs of words, up to five lists. With the fixed query it merges three.
+* `hybrid-search-complex-aggs-with-search-pipeline` takes two requests: the 1,000 best documents of the merged request, then the facet over them. The two counts (`stock`, `trading`) are not sampled; their domain is the union of the three lists.
+* The collection has one shard by default; `num_shards` changes it. Facet counts over several shards are approximate unless the facet asks each shard for more terms than it returns (`overrequest`) and refines them.
 
 ### The embedding service
 
 The documents and the queries are embedded by a model that this workload does **not** start. In Solr, the model is a reference to an external embedding service that speaks the OpenAI embeddings API (`/v1/embeddings`); the workload uploads that reference to the collection's `text-to-vector` model store and reloads the collection so that every replica sees it. Run a service before you run the workload, and give its address with `embedding_base_url`.
 
-* The model must produce **768-dimensional** vectors: the field is a `DenseVectorField` of 768 dimensions with Euclidean similarity, as in the OpenSearch workload.
+* The model must produce **768-dimensional** vectors, as in the OpenSearch workload.
 * The OpenSearch workload uses `all-mpnet-base-v2` run inside the cluster, which **truncates the input at 128 tokens**. A service that truncates at a different length embeds long questions differently and the results are not comparable.
 * Solr must run with the `language-models` module (`SOLR_MODULES=language-models`, or `--solr-modules=language-models`). The hybrid procedures need Solr 10.1 or later: the combiner they use is not in 10.0.
 * `--test-mode` cannot run this workload: the 1,000-document files it asks for are not hosted. Use `ingest_percentage` (for example 0.5) to index a part of the corpus.
 * A document whose embedding fails is still indexed, without a vector, and the update succeeds. To check a run, count the documents that have one: `passage_embedding:[* TO *]` must equal the number of documents.
 * Embedding is the slow part of indexing: the request of a bulk takes as long as the service needs for all of its documents, so lower `bulk_size` when the service is slow: a request that takes longer than the client's 60 seconds is counted as an error, although Solr finishes it.
 
-### Procedures
+### Test procedures
 
-#### `semantic-search`
+* `semantic-search` (default): deletes and creates the collection, uploads the embedding model, reloads the collection, indexes the corpus, commits, optimizes, then runs `match-all` and `semantic-search`.
+* `semantic-search-create-resources-and-index-document`: the same, up to the optimize.
+* `semantic-search-query-only`: `semantic-search` against a collection that is already loaded.
+* `hybrid-search`: loads the collection in the same way, then runs `match-all`, `hybrid-search-with-search-pipeline`, `hybrid-search-complex-with-search-pipeline` and `hybrid-search-with-temporary-pipeline`.
+* `hybrid-search-create-resources-and-index-document`: the load only.
+* `hybrid-search-query-only`: the five hybrid operations against a loaded collection.
 
-Deletes the collection, creates it from the config set, uploads the embedding model, reloads the collection, indexes the corpus (Solr embeds each document with the update chain `text-to-vector`), commits, optimizes, then runs `match-all` and `semantic-search`.
-
-#### `semantic-search-create-resources-and-index-document`
-
-The same, up to the commit.
-
-#### `semantic-search-query-only`
-
-Runs `semantic-search` against a collection that is already loaded.
+The sparse, multimodal and semantic-field procedures of the OpenSearch workload are left out: Solr has no counterpart for them.
 
 ### Parameters
 
-The workload needs the parameters of `params/semantic_search.json` (the collection name, the corpus, `k`, `query_size`, `variable_queries`); pass the file with `--workload-params`.
+Pass `params/semantic_search.json` or `params/hybrid_search.json` with `--workload-params` (they set the collection name, the corpus, `k`, `query_size` and `variable_queries`).
 
 * `embedding_base_url` (default: `http://localhost:8000/v1`): address of the OpenAI-compatible embedding service, as seen from the Solr nodes.
 * `embedding_model_name` (default: `all-mpnet-base-v2`): the model name sent to the service.
 * `embedding_api_key` (default: `none`): the key sent to the service.
-* `k` (default in the file: `100`): neighbours returned by each query (`topK`).
-* `query_size` (default in the file: `100`): rows returned.
-* `variable_queries` (default in the file: `10000`): above 0, each request asks a random query of the corpus's query file (downloaded once next to `workload.py`); 0 asks the one the operation holds.
-* `bulk_size` (default: `100`), `bulk_indexing_clients` (default: `8`), `ingest_percentage` (default: `100`), `error_level` (default: `"non-fatal"`).
-* `num_shards` (default: `1`), `replication_factor` (default: `2`): shape of the collection.
-* `warmup_iterations` / `iterations` (default: `100` each), `search_clients` (default: `1`), `target_throughput`.
+* `k` (in the files: `100`): neighbours returned by each nearest-vector query (`topK`).
+* `query_size` (default: `10`, in the files: `100`): rows returned.
+* `variable_queries` (default: `0`, in the files: `10000`): above 0, each request asks a random query of the corpus's query file (downloaded once next to `workload.py`); 0 asks the one the operation holds.
+* `rank_constant` (default: `60`).
+* `bulk_size` (default: `100`), `bulk_indexing_clients` (default: `8`), `ingest_percentage` (default: `100`), `warmup_time_period` (default: `120`, in the files: `5`), `error_level` (default: `non-fatal`).
+* `num_shards` (default: `1`), `replication_factor` (default: `1`): shape of the collection.
+* `max_segments`, `optimize_timeout` (default: `request_timeout`, else `600`): the optimize.
+* `warmup_iterations`, `iterations` (default: `100` each, `500` for `match-all`), `search_clients` (default: `1`), `target_throughput`.
 
-### Hybrid search
+### License
 
-The `hybrid-search` procedure runs `hybrid-search-with-search-pipeline` and `hybrid-search-with-temporary-pipeline`. In OpenSearch they differ in where the search pipeline is kept, in Solr they are the same request, since the combination is a parameter of it.
-
-* Each of the two queries returns `query_size` documents from every shard, and `rank_constant` (60 by default) is `combiner.rrf.k`.
-* The config set answers `/query` with `CombinedQuerySearchHandler`, which answers a request without `combiner` as the plain handler does.
-* Both engines compute the same score from their own lists: the score of a document is the sum of `1 / (rank_constant + rank)` over the lists that hold it. The lists differ in two ways: documents whose BM25 scores are equal come in a different order, which moves their ranks, and the nearest-vector search is approximate in both engines. At a window of 100, the first ten scores of a hybrid query were the same in 14 of 60 queries, and the two engines returned the same documents for 99.2 % of the 100 in each answer.
-* `hybrid-search-complex-with-search-pipeline` merges five lists: the text as a phrase (slop 2), its longer words as a fuzzy match (fuzziness `AUTO`, written per term as `word~N`), the nearest vectors, and the first two pairs of words as phrases (slop 1). The boosts are written as in OpenSearch; they do not change a rank, so they do not change the merged score. The phrase of the whole text matched no document in any of 60 queries in either engine, so that list is empty; the fuzzy list had the same scores in 57 of 60 queries, the pair lists in 60 of 60, and the merged answers shared 97 % of their documents.
-* `hybrid-search-bool` (in `hybrid-search-query-only`) is a plain `bool` of two `should` clauses, a match on the text and the nearest vectors, with no combiner: `{!bool should=$q0 should=$q1}`, so the scores of the two clauses are added, as in OpenSearch. On 5,000 quora documents (one shard per engine, `k` 10) both engines found 3,100 documents, and the scores of the first 30 are equal to five decimals; the documents inside each group of equal scores come in a different order, so the tenth place can hold another document of the same score.
-* `hybrid-search-complex-aggs-with-search-pipeline` (in `hybrid-search-query-only`) is a `sampled-search`: the `sampler` of the original keeps the 1,000 best documents of a shard by the score of the hybrid query and counts the ten most frequent terms of `text` over them, and Solr has no single request for that, so the operation first asks for the 1,000 best documents of the combined request (the same three lists, merged by `rrf`) and then runs the `terms` facet over exactly those. The two counts of documents with `stock` and with `trading` are not sampled in the original, and they are not here: their domain is the union of the three lists. On 5,000 quora documents the fused top 1,000 of the two engines share 999 documents and the ten terms differ by at most 3 (`what` 815 against 817, `the` 768 against 771, `are` 599 against 601, `of` 413 against 414); the two counts, 5 and 2, are equal, and so is the number of documents the three lists match together, 3,263. The sample is 1,000 documents of the whole collection, which has one shard.
-
-### What is not here: score normalisation
-
-OpenSearch merges the lists of a hybrid query by default with its `normalization-processor`: each list is scaled to 0..1 (`min_max`) and the scaled scores are averaged. Solr 10.1's combiner has one built-in algorithm, reciprocal rank fusion, and no normalising one, so this workload runs RRF only (OpenSearch's `score-ranker-processor`) and the conversion of the workload with its default parameters leaves the hybrid procedures out.
-
-A normalising combiner can be added to Solr as a plugin: a class that extends `org.apache.solr.handler.component.combine.QueryAndResponseCombiner` (`combine` takes the documents of each list and returns the merged list; `getExplanations` explains a score), is put in a jar on the server's class path, and is declared in `solrconfig.xml` under the `combiners` of the `combined_query` component, then chosen with `combiner.algorithm`. Such a class that scales each list by `(score - min) / (max - min)`, gives a document at the lowest score 0.001, and averages over the lists returned scores that matched OpenSearch's in 40 of 40 queries (largest difference 2e-06). The class is not part of this workload because a workload ships a config set and a config set cannot carry a jar.
-
+- For quora and abo dataset, we use the same license for the data as the original data: [CC-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/), also see the LICENSE.txt file within this workload for the license information
