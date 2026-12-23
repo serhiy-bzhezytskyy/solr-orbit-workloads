@@ -32,7 +32,6 @@ solr-orbit run \
 | `dsl-clickbench` | ✓ | Indexes the whole corpus and runs the 42 queries, each in its own task. |
 | `dsl-clickbench-test` | | The same, as a short run to check the setup. |
 | `streaming-agg-clickbench` | | Indexes the corpus and runs the aggregation queries the upstream workload names streaming-eligible. |
-| `sql-clickbench` | | The PPL queries as Solr requests (SQL handler, streaming expressions, select handler), without indexing. |
 
 The upstream workload has more: two procedures that run the 43 queries as PPL, the piped query language of OpenSearch's SQL plugin, which Solr does not have, and a `clickbench-test` of the same. The PPL procedures themselves are left out; their queries are here as Solr SQL in `sql-clickbench` (below), and so are `put-settings`, the snapshot operations and `wait-for-recovery` left out. `dsl-clickbench` is the default here because the upstream default is the PPL one.
 

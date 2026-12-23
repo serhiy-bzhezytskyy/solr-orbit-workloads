@@ -73,12 +73,4 @@
     {% endwith %}
     {{ benchmark.collect(parts="dsl/streaming-agg-clickbench-schedule.json") }}
   ]
-},
-{
-  "name": "sql-clickbench",
-  "description": "The ClickBench queries as Solr requests, without indexing: run it on a collection that is already loaded (every procedure of this workload that indexes takes the whole corpus).",
-  "default": false,
-  "schedule": [
-    {{ benchmark.collect(parts="sql/clickbench-schedule.json") }}
-  ]
 }
