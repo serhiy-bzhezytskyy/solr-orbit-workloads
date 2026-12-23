@@ -82,26 +82,6 @@
     }
   },
   {
-    "name": "articles_monthly_facet_cached",
-    "operation-type": "search",
-    "cache": true,
-    "response-compression-enabled": false,
-    "body": {
-      "query": "*:*",
-      "limit": 0,
-      "facet": {
-        "articles_over_time": {
-          "type": "range",
-          "field": "timestamp",
-          "gap": "+1MONTH",
-          "mincount": 1,
-          "start": "{{ date_range_start | default('2006-02-01T00:00:00Z') }}",
-          "end": "{{ date_range_end | default('2016-05-01T00:00:00Z') }}"
-        }
-      }
-    }
-  },
-  {
     "name": "cursor_pagination",
     "operation-type": "paginated-search",
     "pages": 25,

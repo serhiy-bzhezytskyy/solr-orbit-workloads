@@ -6,8 +6,17 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `pmc`
-- **Converted at**: `2026-12-23T07:32:43Z`
+- **Converted at**: `2026-12-23T09:59:43Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
+
+## Skipped Operations
+
+- `articles_monthly_facet_cached`
+- `articles_monthly_facet_cached`
+
+### Why they were left out
+
+- `cache: true` asks OpenSearch to keep the result of the aggregation; Solr does not cache facet results, so the request would be the same as the uncached one and do the same work: `articles_monthly_facet_cached`
 
 ## Conversion Issues
 
@@ -30,6 +39,8 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - indexing-querying.json: the wait-until-merges-finish task written as in the shared parts
 - config set pmc_sorted: the merge policy sorts the index by timestamp desc, as default.json asks
 - config set pmc_fast: a soft commit every 30000 ms and a hard commit when the log passes 4g, as default.json asks
+- removed task of 'articles_monthly_facet_cached' in indexing-querying.json
+- removed task of 'articles_monthly_facet_cached' in default.json
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - test_procedures/default.json: search.default_search_timeout of procedure 'append-no-conflicts' is set as timeAllowed of the collection (/select and /query) after it is created, when default_search_timeout gives a timeout
 - test_procedures/indexing-querying.json: search.default_search_timeout of procedure 'indexing-querying' is set as timeAllowed of the collection (/select and /query) after it is created, when default_search_timeout gives a timeout

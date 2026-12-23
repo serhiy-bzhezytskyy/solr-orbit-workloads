@@ -100,25 +100,6 @@
     }
   },
   {
-    "name": "country_facet_cached",
-    "operation-type": "search",
-    "cache": true,
-    "body": {
-      "query": "*:*",
-      "limit": 0,
-      "facet": {
-        "country_population": {
-          "type": "terms",
-          "field": "country_code_raw",
-          "overrequest": 15,
-          "facet": {
-            "sum_population": "sum(population)"
-          }
-        }
-      }
-    }
-  },
-  {
     "name": "cursor_pagination",
     "operation-type": "paginated-search",
     "pages": 25,

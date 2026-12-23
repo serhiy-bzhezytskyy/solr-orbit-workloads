@@ -48,13 +48,7 @@
           "target-throughput": {{ country_facet_uncached_target_throughput or target_throughput | default(3) | tojson }},
           "clients": {{ country_facet_uncached_search_clients or search_clients | default(1) }}
         },
-        {
-          "operation": "country_facet_cached",
-          "warmup-iterations": {{ country_facet_cached_warmup_iterations or warmup_iterations | default(1000) | tojson }},
-          "iterations": {{ country_facet_cached_iterations or iterations | default(1000) | tojson }},
-          "target-throughput": {{ country_facet_cached_target_throughput or target_throughput | default(100) | tojson }},
-          "clients": {{ country_facet_cached_search_clients or search_clients | default(1) }}
-        },
+        
         {
           "operation": "cursor_pagination",
           "warmup-iterations": {{ cursor_pagination_warmup_iterations or warmup_iterations | default(200) | tojson }},

@@ -6,16 +6,19 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `geonames`
-- **Converted at**: `2026-12-22T15:44:51Z`
+- **Converted at**: `2026-12-23T09:59:33Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
+- `country_facet_cached`
 - `polling-ingest`
+- `country_facet_cached`
 - `polling-ingest`
 
 ### Why they were left out
 
+- `cache: true` asks OpenSearch to keep the result of the aggregation; Solr does not cache facet results, so the request would be the same as the uncached one and do the same work: `country_facet_cached`
 - operation type 'produce-stream-message' has no Solr counterpart: `polling-ingest`
 
 ## Conversion Issues
@@ -33,6 +36,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - optimize.json: the force-merge part is an optimize alone: Solr's optimize returns when the merge is done, so the refresh and the wait for merges that follow it upstream are left out
 - config set geonames_sorted: the merge policy sorts the index by country_code_raw asc,admin1_code_raw asc, as default.json asks
 - config set geonames_fast: a soft commit every 30000 ms and a hard commit when the log passes 4g, as default.json asks
+- removed task of 'country_facet_cached' in default.json
 - removed procedure 'polling-ingest-index-only': it measures OpenSearch pulling documents from a Kafka topic into an index (ingestion_source); Solr has no such ingestion, its Kafka consumer is the CrossDC manager, a separate process that replays mirrored Solr requests
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
