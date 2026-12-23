@@ -273,6 +273,7 @@
             "significant_ips": {
               "type": "terms",
               "field": "clientip",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",
@@ -300,6 +301,7 @@
           "type": "terms",
           "field": "status",
           "limit": 5,
+          "mincount": 3,
           "overrequest": 29,
           "refine": true,
           "sort": "relatedness desc",
@@ -325,6 +327,7 @@
           "type": "terms",
           "field": "status",
           "limit": 5,
+          "mincount": 3,
           "overrequest": 29,
           "refine": true,
           "sort": "relatedness desc",

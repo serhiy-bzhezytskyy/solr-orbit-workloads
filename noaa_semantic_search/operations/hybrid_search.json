@@ -207,6 +207,7 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",
@@ -412,6 +413,7 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",
@@ -605,6 +607,7 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",
@@ -798,6 +801,7 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",

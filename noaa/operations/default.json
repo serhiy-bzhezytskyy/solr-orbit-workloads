@@ -813,6 +813,7 @@
             "country": {
               "type": "terms",
               "field": "station_country",
+              "mincount": 3,
               "method": "dvhash",
               "overrequest": 40,
               "refine": true,
@@ -848,6 +849,7 @@
             "country": {
               "type": "terms",
               "field": "station_country",
+              "mincount": 3,
               "method": "dv",
               "overrequest": 40,
               "refine": true,
@@ -883,6 +885,7 @@
             "country": {
               "type": "terms",
               "field": "station_country",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",
@@ -1113,6 +1116,7 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",

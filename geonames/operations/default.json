@@ -267,6 +267,7 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "mincount": 3,
           "overrequest": 40,
           "refine": true,
           "sort": "relatedness desc",
@@ -291,13 +292,13 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "mincount": 3,
           "overrequest": 40,
           "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
-          },
-          "mincount": 3
+          }
         }
       },
       "params": {
@@ -320,6 +321,7 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "mincount": 3,
           "overrequest": 40,
           "refine": true,
           "sort": "relatedness desc",
@@ -344,13 +346,13 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "mincount": 3,
           "overrequest": 40,
           "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
-          },
-          "mincount": 3
+          }
         }
       },
       "params": {

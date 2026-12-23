@@ -314,6 +314,7 @@
             "significant_ips": {
               "type": "terms",
               "field": "process_name",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",
@@ -349,6 +350,7 @@
             "significant_ips": {
               "type": "terms",
               "field": "aws_cloudwatch_log_stream",
+              "mincount": 3,
               "overrequest": 40,
               "refine": true,
               "sort": "relatedness desc",

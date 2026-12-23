@@ -252,6 +252,7 @@
           "type": "terms",
           "field": "host_name",
           "limit": 10,
+          "mincount": 3,
           "overrequest": 40,
           "refine": true,
           "sort": "relatedness desc",
