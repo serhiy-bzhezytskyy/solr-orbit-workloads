@@ -833,8 +833,8 @@
               "field": "TAVG",
               "gap": 10,
               "mincount": 1,
-              "start": "{{ TAVG_histogram_start | default('-100') }}",
-              "end": "{{ TAVG_histogram_end | default('2730') }}"
+              "start": "{{ TAVG_histogram_start | default('-130') }}",
+              "end": "{{ TAVG_histogram_end | default('3050') }}"
             }
           }
         }

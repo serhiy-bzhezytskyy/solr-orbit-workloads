@@ -76,8 +76,8 @@ Pass them with `--workload-params`, inline (`key:value,key:value`) or as a JSON 
 | `optimize_timeout` | `600` | Seconds each `optimize` may take; a `request_timeout` that a run sets applies to it too |
 | `date_range_start` | `1997-05-19T00:00:00Z` | Start of the date histograms (weekly buckets and one 2000-day histogram). Solr's `range` facet needs explicit bounds. |
 | `date_range_end` | `2017-01-01T00:00:00Z` | End of the date histograms |
-| `TAVG_histogram_start` | `-100` | Lower bound of the `TAVG` histogram |
-| `TAVG_histogram_end` | `2730` | Upper bound of the `TAVG` histogram |
+| `TAVG_histogram_start` | `-130` | Lower bound of the `TAVG` histogram |
+| `TAVG_histogram_end` | `3050` | Upper bound of the `TAVG` histogram |
 | `target_throughput`, `search_clients`, `iterations`, `warmup_iterations` | per operation | Search settings; `<operation>_target_throughput` and the like override one operation |
 
 A Solr `range` facet starts where it is told, while OpenSearch aligns `1w` buckets to Monday and `2000d` buckets to the epoch. `1997-05-19` is a Monday and a multiple of 2000 days from the epoch, so one shared start gives the same buckets in both engines; the defaults cover all measurements in the corpus (the first is later than 1997, the last earlier than 2017-01-01).
