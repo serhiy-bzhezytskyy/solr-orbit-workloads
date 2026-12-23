@@ -36,6 +36,11 @@
       "name": "initial-index-append",
       "operation": {
         "operation-type": "bulk-index",
+        "bulk-size": {{bulk_size | default(500)}},
+        "ingest-percentage": 50,
+        "coerce-integer-fields": [
+          "pmid"
+        ],
         "empty-string-fields": [
           "accession",
           "body",
@@ -44,11 +49,6 @@
           "journal",
           "name",
           "volume"
-        ],
-        "bulk-size": {{bulk_size | default(500)}},
-        "ingest-percentage": 50,
-        "coerce-integer-fields": [
-          "pmid"
         ]
       },
       "warmup-time-period": 30,
@@ -71,6 +71,11 @@
             "name": "concurrent-index-append",
             "operation": {
               "operation-type": "bulk-index",
+              "bulk-size": {{bulk_size | default(500)}},
+              "ingest-percentage": 50,
+              "coerce-integer-fields": [
+                "pmid"
+              ],
               "empty-string-fields": [
                 "accession",
                 "body",
@@ -79,11 +84,6 @@
                 "journal",
                 "name",
                 "volume"
-              ],
-              "bulk-size": {{bulk_size | default(500)}},
-              "ingest-percentage": 50,
-              "coerce-integer-fields": [
-                "pmid"
               ]
             },
             "clients": {{bulk_indexing_clients | default(8)}},

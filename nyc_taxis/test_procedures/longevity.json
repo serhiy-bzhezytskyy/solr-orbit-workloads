@@ -36,6 +36,11 @@
           "name": "initial-index-append",
           "operation": {
             "operation-type": "bulk-index",
+            "bulk-size": {{bulk_size | default(10000)}},
+            "ingest-percentage": 50,
+            "coerce-integer-fields": [
+              "passenger_count"
+            ],
             "empty-string-fields": [
               "cab_color",
               "payment_type",
@@ -44,11 +49,6 @@
               "trip_type",
               "vendor_id",
               "vendor_name"
-            ],
-            "bulk-size": {{bulk_size | default(10000)}},
-            "ingest-percentage": 50,
-            "coerce-integer-fields": [
-              "passenger_count"
             ],
             "geo-point-fields": [
               "dropoff_location",
@@ -75,6 +75,11 @@
                 "name": "concurrent-index-append",
                 "operation": {
                   "operation-type": "bulk-index",
+                  "bulk-size": {{bulk_size | default(10000)}},
+                  "ingest-percentage": 50,
+                  "coerce-integer-fields": [
+                    "passenger_count"
+                  ],
                   "empty-string-fields": [
                     "cab_color",
                     "payment_type",
@@ -83,11 +88,6 @@
                     "trip_type",
                     "vendor_id",
                     "vendor_name"
-                  ],
-                  "bulk-size": {{bulk_size | default(10000)}},
-                  "ingest-percentage": 50,
-                  "coerce-integer-fields": [
-                    "passenger_count"
                   ],
                   "geo-point-fields": [
                     "dropoff_location",
@@ -185,6 +185,11 @@
                 "name": "index-append",
                 "operation": {
                   "operation-type": "bulk-index",
+                  "bulk-size": {{bulk_size | default(10000)}},
+                  "looped": true,
+                  "coerce-integer-fields": [
+                    "passenger_count"
+                  ],
                   "empty-string-fields": [
                     "cab_color",
                     "payment_type",
@@ -193,11 +198,6 @@
                     "trip_type",
                     "vendor_id",
                     "vendor_name"
-                  ],
-                  "bulk-size": {{bulk_size | default(10000)}},
-                  "looped": true,
-                  "coerce-integer-fields": [
-                    "passenger_count"
                   ],
                   "geo-point-fields": [
                     "dropoff_location",

@@ -1,6 +1,21 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "zoneless-date-fields": [
+      "@timestamp",
+      "request_creation_time"
+    ],
+    "coerce-integer-fields": [
+      "client_port",
+      "elb_status_code",
+      "matched_rule_priority",
+      "received_bytes",
+      "sent_bytes",
+      "target_port",
+      "target_status_code"
+    ],
     "empty-string-fields": [
       "actions_executed",
       "chosen_cert_arn",
@@ -29,21 +44,6 @@
       "url_path",
       "url_query",
       "user_agent"
-    ],
-    "bulk-size": {{bulk_size | default(5000)}},
-    "ingest-percentage": {{ingest_percentage | default(100)}},
-    "zoneless-date-fields": [
-      "@timestamp",
-      "request_creation_time"
-    ],
-    "coerce-integer-fields": [
-      "client_port",
-      "elb_status_code",
-      "matched_rule_priority",
-      "received_bytes",
-      "sent_bytes",
-      "target_port",
-      "target_status_code"
     ]
   },
   {

@@ -1,6 +1,11 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(500)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "coerce-integer-fields": [
+      "pmid"
+    ],
     "empty-string-fields": [
       "accession",
       "body",
@@ -9,25 +14,11 @@
       "journal",
       "name",
       "volume"
-    ],
-    "bulk-size": {{bulk_size | default(500)}},
-    "ingest-percentage": {{ingest_percentage | default(100)}},
-    "coerce-integer-fields": [
-      "pmid"
     ]
   },
   {
     "name": "index-update",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "accession",
-      "body",
-      "date",
-      "issue",
-      "journal",
-      "name",
-      "volume"
-    ],
     "bulk-size": {{bulk_size | default(500)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "conflicts": "{{conflicts | default('random')}}",
@@ -36,6 +27,15 @@
     "recency": {{recency | default(0)}},
     "coerce-integer-fields": [
       "pmid"
+    ],
+    "empty-string-fields": [
+      "accession",
+      "body",
+      "date",
+      "issue",
+      "journal",
+      "name",
+      "volume"
     ]
   },
   {

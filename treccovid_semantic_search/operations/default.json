@@ -1,13 +1,13 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "update-handler": "update/json/docs",
     "empty-string-fields": [
       "id",
       "text"
-    ],
-    "bulk-size": {{bulk_size | default(100)}},
-    "ingest-percentage": {{ingest_percentage | default(100)}},
-    "update-handler": "update/json/docs"
+    ]
   },
   {
     "name": "wait-until-merges-finish",

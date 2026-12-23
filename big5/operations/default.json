@@ -1,10 +1,6 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "tags"
-    ],
     "bulk-size": {{bulk_size | default(500)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "update-handler": "update/json/docs",
@@ -15,6 +11,10 @@
     "coerce-integer-fields": [
       "size",
       "tmin"
+    ],
+    "empty-string-fields": [
+      "message",
+      "tags"
     ]
   },
   {

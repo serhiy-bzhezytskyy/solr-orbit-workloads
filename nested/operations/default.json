@@ -1,12 +1,6 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "qid",
-      "tag",
-      "title",
-      "user"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "zoneless-date-fields": [
@@ -15,6 +9,12 @@
     ],
     "coerce-integer-fields": [
       "answer_count"
+    ],
+    "empty-string-fields": [
+      "qid",
+      "tag",
+      "title",
+      "user"
     ]
   },
   {

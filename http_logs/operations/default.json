@@ -1,16 +1,16 @@
 {
     "name": "index-append",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "request"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "http_logs",
     "coerce-integer-fields": [
       "size",
       "status"
+    ],
+    "empty-string-fields": [
+      "message",
+      "request"
     ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
@@ -22,10 +22,6 @@
   {
     "name": "index-append-with-ingest-baseline-pipeline",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "request"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "http_logs",
@@ -33,6 +29,10 @@
     "coerce-integer-fields": [
       "size",
       "status"
+    ],
+    "empty-string-fields": [
+      "message",
+      "request"
     ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
@@ -44,10 +44,6 @@
   {
     "name": "index-append-with-ingest-grok-pipeline",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "request"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "http_logs_unparsed",
@@ -55,6 +51,10 @@
     "coerce-integer-fields": [
       "size",
       "status"
+    ],
+    "empty-string-fields": [
+      "message",
+      "request"
     ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
@@ -66,10 +66,6 @@
   {
     "name": "index-append-with-ingest-geoip-pipeline",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "request"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "http_logs",
@@ -77,6 +73,10 @@
     "coerce-integer-fields": [
       "size",
       "status"
+    ],
+    "empty-string-fields": [
+      "message",
+      "request"
     ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
@@ -88,10 +88,6 @@
   {
     "name": "index-append-with-timestamp-pipeline",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "request"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "http_logs_unparsed",
@@ -99,6 +95,10 @@
     "coerce-integer-fields": [
       "size",
       "status"
+    ],
+    "empty-string-fields": [
+      "message",
+      "request"
     ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
@@ -110,10 +110,6 @@
   {
     "name": "update",
     "operation-type": "bulk-index",
-    "empty-string-fields": [
-      "message",
-      "request"
-    ],
     "bulk-size": {{bulk_size | default(5000)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "conflicts": "{{conflicts | default('random')}}",
@@ -124,6 +120,10 @@
     "coerce-integer-fields": [
       "size",
       "status"
+    ],
+    "empty-string-fields": [
+      "message",
+      "request"
     ],
     "epoch-date-fields": {
       "@timestamp": "epoch_second"
