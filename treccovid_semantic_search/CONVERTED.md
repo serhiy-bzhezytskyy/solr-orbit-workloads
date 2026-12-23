@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `treccovid_semantic_search`
-- **Converted at**: `2026-12-22T15:45:04Z`
+- **Converted at**: `2026-12-23T07:32:45Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -29,7 +29,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation type 'put-pipeline' has no Solr counterpart: `create-ingest-pipeline`
 - an embedding model of OpenSearch runs inside the cluster, and registering it returns the id the pipeline and the query name; a Solr model is a reference to an external embedding service (a class and a baseUrl) uploaded to the collection's text-to-vector model store, which exists once the collection does, and a benchmark cannot know the address of that service: `register-ml-model`
 - the model of a Solr collection lives in the collection's own text-to-vector store, which deleting the collection removes: `delete-ml-model`
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
+- it sets a cluster setting; only search.default_search_timeout, alone, has a Solr form, a timeAllowed parameter set of the collection: `put-settings`
 - a Solr text-to-vector model is a reference to an external embedding service, so there is no model to load into the cluster: `deploy-ml-model`
 
 ## Conversion Issues
