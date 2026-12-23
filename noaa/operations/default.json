@@ -162,6 +162,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "max_temp": "max(TMAX)"
           }
@@ -180,6 +181,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -210,6 +212,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -236,6 +239,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -263,6 +267,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -289,6 +294,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "max_temp": "max(TMAX)"
           }
@@ -307,6 +313,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -337,6 +344,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -369,6 +377,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "max_temp": "max(TMAX)"
           }
@@ -387,6 +396,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -417,6 +427,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -446,6 +457,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -472,6 +484,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -499,6 +512,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -525,6 +539,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 5000,
+          "overrequest": 2510,
           "facet": {
             "last_temp": {
               "type": "terms",
@@ -550,7 +565,8 @@
         "station": {
           "type": "terms",
           "field": "station_id",
-          "limit": 500
+          "limit": 500,
+          "overrequest": 260
         }
       }
     }
@@ -565,7 +581,8 @@
         "country": {
           "type": "terms",
           "field": "station_country",
-          "limit": 200
+          "limit": 200,
+          "overrequest": 110
         }
       }
     }
@@ -581,6 +598,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 500,
+          "overrequest": 260,
           "facet": {
             "tmin": "min(TMIN)"
           }
@@ -599,6 +617,7 @@
           "type": "terms",
           "field": "station_country",
           "limit": 200,
+          "overrequest": 110,
           "facet": {
             "tmin": "min(TMIN)"
           }
@@ -617,11 +636,13 @@
           "type": "terms",
           "field": "station_id",
           "limit": 500,
+          "overrequest": 260,
           "facet": {
             "date": {
               "type": "terms",
               "field": "date",
               "limit": 1,
+              "overrequest": 10,
               "facet": {
                 "max": "max(TMAX)"
               }
@@ -642,10 +663,12 @@
           "type": "terms",
           "field": "TMAX",
           "limit": 100,
+          "overrequest": 60,
           "facet": {
             "tavg": {
               "type": "terms",
-              "field": "TAVG"
+              "field": "TAVG",
+              "overrequest": 15
             }
           }
         }
@@ -687,7 +710,8 @@
           "facet": {
             "tavg": {
               "type": "terms",
-              "field": "TAVG"
+              "field": "TAVG",
+              "overrequest": 15
             }
           }
         }
@@ -712,6 +736,7 @@
             "country": {
               "type": "terms",
               "field": "station_country",
+              "overrequest": 15,
               "method": "dvhash"
             }
           }
@@ -737,6 +762,7 @@
             "country": {
               "type": "terms",
               "field": "station_country",
+              "overrequest": 15,
               "method": "dv"
             }
           }
@@ -761,7 +787,8 @@
           "facet": {
             "country": {
               "type": "terms",
-              "field": "station_country"
+              "field": "station_country",
+              "overrequest": 15
             }
           }
         }
@@ -787,6 +814,8 @@
               "type": "terms",
               "field": "station_country",
               "method": "dvhash",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -820,6 +849,8 @@
               "type": "terms",
               "field": "station_country",
               "method": "dv",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -852,6 +883,8 @@
             "country": {
               "type": "terms",
               "field": "station_country",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -1080,6 +1113,8 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"

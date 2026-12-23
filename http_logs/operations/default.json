@@ -312,7 +312,8 @@
                   "field": "size",
                   "sort": "count desc",
                   "refine": true,
-                  "limit": 10
+                  "limit": 10,
+                  "overrequest": 15
                 }
               }
             }

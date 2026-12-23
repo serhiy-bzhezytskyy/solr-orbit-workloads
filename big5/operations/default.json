@@ -309,10 +309,13 @@
           "type": "terms",
           "field": "aws_cloudwatch_log_stream",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "significant_ips": {
               "type": "terms",
               "field": "process_name",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -341,10 +344,13 @@
           "type": "terms",
           "field": "process_name",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "significant_ips": {
               "type": "terms",
               "field": "aws_cloudwatch_log_stream",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -533,7 +539,8 @@
               "field": "cloud_region",
               "sort": "count desc",
               "refine": true,
-              "limit": 10
+              "limit": 10,
+              "overrequest": 15
             }
           }
         }
@@ -628,7 +635,8 @@
         "station": {
           "type": "terms",
           "field": "aws_cloudwatch_log_stream",
-          "limit": 500
+          "limit": 500,
+          "overrequest": 260
         }
       }
     },
@@ -644,7 +652,8 @@
         "country": {
           "type": "terms",
           "field": "aws_cloudwatch_log_stream",
-          "limit": 50
+          "limit": 50,
+          "overrequest": 35
         }
       }
     },

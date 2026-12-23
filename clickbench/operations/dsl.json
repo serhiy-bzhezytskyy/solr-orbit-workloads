@@ -104,7 +104,8 @@
         "AdvEngineID": {
           "type": "terms",
           "field": "AdvEngineID",
-          "limit": 10000
+          "limit": 10000,
+          "overrequest": 5010
         }
       },
       "params": {
@@ -123,6 +124,7 @@
           "type": "terms",
           "field": "RegionID",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "u": "hll(UserID)"
           },
@@ -147,6 +149,7 @@
           "type": "terms",
           "field": "RegionID",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "sum(AdvEngineID)": "sum(AdvEngineID)",
             "avg(ResolutionWidth)": "avg(ResolutionWidth)",
@@ -174,6 +177,7 @@
           "type": "terms",
           "field": "MobilePhoneModel",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "u": "hll(UserID)"
           },
@@ -210,6 +214,7 @@
               },
               "refine": true,
               "limit": 10,
+              "overrequest": 15,
               "facet": {
                 "u": "hll(UserID)"
               }
@@ -232,7 +237,8 @@
         "SearchPhrase": {
           "type": "terms",
           "field": "SearchPhrase",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -251,6 +257,7 @@
           "type": "terms",
           "field": "SearchPhrase",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "u": "hll(UserID)"
           },
@@ -284,7 +291,8 @@
               "field": "SearchPhrase",
               "sort": "count desc",
               "refine": true,
-              "limit": 10
+              "limit": 10,
+              "overrequest": 15
             }
           }
         }
@@ -304,7 +312,8 @@
         "UserID": {
           "type": "terms",
           "field": "UserID",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -331,7 +340,8 @@
               "field": "SearchPhrase",
               "sort": "count desc",
               "refine": true,
-              "limit": 10
+              "limit": 10,
+              "overrequest": 15
             }
           }
         }
@@ -403,7 +413,8 @@
         "SearchPhrase": {
           "type": "terms",
           "field": "SearchPhrase",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -423,6 +434,7 @@
           "type": "terms",
           "field": "SearchPhrase",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "dc(UserID)": "hll(UserID)",
             "c": "countvals(id)"
@@ -615,6 +627,7 @@
               },
               "refine": true,
               "limit": 10,
+              "overrequest": 15,
               "facet": {
                 "sum(IsRefresh)": "sum(IsRefresh)",
                 "avg(ResolutionWidth)": "avg(ResolutionWidth)",
@@ -652,6 +665,7 @@
               },
               "refine": true,
               "limit": 10,
+              "overrequest": 15,
               "facet": {
                 "sum(IsRefresh)": "sum(IsRefresh)",
                 "avg(ResolutionWidth)": "avg(ResolutionWidth)",
@@ -688,6 +702,7 @@
               },
               "refine": true,
               "limit": 10,
+              "overrequest": 15,
               "facet": {
                 "sum(IsRefresh)": "sum(IsRefresh)",
                 "avg(ResolutionWidth)": "avg(ResolutionWidth)",
@@ -712,7 +727,8 @@
         "URL": {
           "type": "terms",
           "field": "URL",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -730,7 +746,8 @@
         "URL": {
           "type": "terms",
           "field": "URL",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -748,7 +765,8 @@
         "ClientIP": {
           "type": "terms",
           "field": "ClientIP",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -767,7 +785,8 @@
         "URL": {
           "type": "terms",
           "field": "URL",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -786,7 +805,8 @@
         "Title": {
           "type": "terms",
           "field": "Title",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         }
       },
       "params": {
@@ -805,7 +825,8 @@
         "URL": {
           "type": "terms",
           "field": "URL",
-          "limit": 1010
+          "limit": 1010,
+          "overrequest": 515
         }
       },
       "params": {
@@ -833,7 +854,8 @@
               "field": "EventDate",
               "sort": "count desc",
               "refine": true,
-              "limit": 110
+              "limit": 110,
+              "overrequest": 65
             }
           }
         }
@@ -863,7 +885,8 @@
               "field": "WindowClientHeight",
               "sort": "count desc",
               "refine": true,
-              "limit": 10000
+              "limit": 10000,
+              "overrequest": 5010
             }
           }
         }
@@ -942,11 +965,13 @@
           "type": "terms",
           "field": "SearchPhrase",
           "limit": 10,
+          "overrequest": 15,
           "facet": {
             "URL": {
               "type": "terms",
               "field": "URL",
-              "limit": 10
+              "limit": 10,
+              "overrequest": 15
             }
           }
         }

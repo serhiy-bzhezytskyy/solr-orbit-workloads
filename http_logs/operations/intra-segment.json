@@ -234,6 +234,7 @@
           "type": "terms",
           "field": "status",
           "limit": 5,
+          "overrequest": 12,
           "facet": {
             "top_docs": {
               "type": "terms",
@@ -267,10 +268,13 @@
           "type": "terms",
           "field": "status",
           "limit": 5,
+          "overrequest": 12,
           "facet": {
             "significant_ips": {
               "type": "terms",
               "field": "clientip",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -296,6 +300,8 @@
           "type": "terms",
           "field": "status",
           "limit": 5,
+          "overrequest": 29,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
@@ -319,6 +325,8 @@
           "type": "terms",
           "field": "status",
           "limit": 5,
+          "overrequest": 29,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
@@ -350,7 +358,8 @@
               "field": "clientip",
               "sort": "count desc",
               "refine": true,
-              "limit": 10
+              "limit": 10,
+              "overrequest": 15
             }
           }
         }

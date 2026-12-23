@@ -211,6 +211,7 @@
           "type": "terms",
           "field": "cloud_region",
           "limit": 5,
+          "overrequest": 12,
           "facet": {
             "top_docs": {
               "type": "terms",
@@ -251,6 +252,8 @@
           "type": "terms",
           "field": "host_name",
           "limit": 10,
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)",
@@ -276,6 +279,7 @@
           "type": "terms",
           "field": "cloud_region",
           "limit": 5,
+          "overrequest": 12,
           "facet": {
             "size_stats_min": "min(metrics_size)",
             "size_stats_max": "max(metrics_size)",
@@ -309,7 +313,8 @@
               "field": "cloud_region",
               "sort": "count desc",
               "refine": true,
-              "limit": 10
+              "limit": 10,
+              "overrequest": 15
             }
           }
         }
@@ -482,6 +487,7 @@
           "type": "terms",
           "field": "cloud_region",
           "limit": 5,
+          "overrequest": 12,
           "facet": {
             "avg_size": "avg(metrics_size)"
           },

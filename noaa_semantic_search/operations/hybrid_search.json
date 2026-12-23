@@ -79,6 +79,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 500,
+          "overrequest": 260,
           "facet": {
             "tmin": "min(TMIN)"
           }
@@ -206,6 +207,8 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -305,6 +308,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 500,
+          "overrequest": 260,
           "facet": {
             "tmin": "min(TMIN)"
           }
@@ -408,6 +412,8 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -495,6 +501,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 500,
+          "overrequest": 260,
           "facet": {
             "tmin": "min(TMIN)"
           }
@@ -598,6 +605,8 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"
@@ -685,6 +694,7 @@
           "type": "terms",
           "field": "station_id",
           "limit": 500,
+          "overrequest": 260,
           "facet": {
             "tmin": "min(TMIN)"
           }
@@ -788,6 +798,8 @@
             "date": {
               "type": "terms",
               "field": "date",
+              "overrequest": 40,
+              "refine": true,
               "sort": "relatedness desc",
               "facet": {
                 "relatedness": "relatedness($fore,$back)"

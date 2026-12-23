@@ -86,7 +86,8 @@
         "term_count": {
           "type": "terms",
           "field": "text",
-          "limit": 10
+          "limit": 10,
+          "overrequest": 15
         },
         "text_filters_stock_related": {
           "type": "query",

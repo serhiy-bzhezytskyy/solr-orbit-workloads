@@ -91,6 +91,7 @@
         "country_population": {
           "type": "terms",
           "field": "country_code_raw",
+          "overrequest": 15,
           "facet": {
             "sum_population": "sum(population)"
           }
@@ -109,6 +110,7 @@
         "country_population": {
           "type": "terms",
           "field": "country_code_raw",
+          "overrequest": 15,
           "facet": {
             "sum_population": "sum(population)"
           }
@@ -265,6 +267,8 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
@@ -287,10 +291,13 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
-          }
+          },
+          "mincount": 3
         }
       },
       "params": {
@@ -300,7 +307,7 @@
     },
     "sample": {
       "query": "alternatenames:street",
-      "size": 100
+      "size": 500
     }
   },
   {
@@ -313,6 +320,8 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
@@ -335,10 +344,13 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
-          }
+          },
+          "mincount": 3
         }
       },
       "params": {
@@ -348,7 +360,7 @@
     },
     "sample": {
       "query": "timezone:America",
-      "size": 100
+      "size": 500
     }
   },
   {
@@ -361,7 +373,8 @@
         "geonameids": {
           "type": "terms",
           "field": "geonameid",
-          "limit": 50000
+          "limit": 50000,
+          "overrequest": 25010
         }
       }
     }
