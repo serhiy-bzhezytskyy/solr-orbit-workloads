@@ -60,7 +60,12 @@
     </lst>
   </requestHandler>
   <searchComponent class="solr.CombinedQueryComponent" name="combined_query"/>
-  <requestHandler name="/query" class="solr.CombinedQuerySearchHandler">
+  <requestHandler name="/combined" class="solr.CombinedQuerySearchHandler">
+    <lst name="defaults">
+      <str name="wt">json</str>
+    </lst>
+  </requestHandler>
+  <requestHandler name="/query" class="solr.SearchHandler">
     <lst name="defaults">
       <str name="echoParams">explicit</str>
       <str name="wt">json</str>

@@ -87,7 +87,7 @@ Pass `params/semantic_search.json`, `params/hybrid_search.json` or `params/neste
 * `variable_queries` (default: `0`, in the files: `10000`): above 0, each request asks a random query of the corpus's query file (downloaded once next to `workload.py`); 0 asks the one the operation holds.
 * `rank_constant` (default: `60`).
 * `bulk_size` (default: `100`), `bulk_indexing_clients` (default: `8`), `ingest_percentage` (default: `100`), `warmup_time_period` (default: `120`, in the files: `5`), `error_level` (default: `non-fatal`).
-* `num_shards` (default: `1`), `replication_factor` (default: `1`): shape of the collection. Keep one shard: with more, the `/query` handler of these config sets answers HTTP 500 in Solr 10.1.0.
+* `num_shards` (default: `1`), `replication_factor` (default: `1`): shape of the collection. A request of the combiner goes to the `/combined` handler of the config set, every other one to `/query`.
 * `nested` (default: `false`, `true` in `params/nested/nested_semantic_search.json`): index each text as one chunk in a child document that holds the vector, and search the chunks with a block join, for `semantic-search`. Each document takes two update requests, because Solr embeds a document that is added or updated itself, not the children of a block. One chunk per text holds for texts under 384 tokens, which every text of this corpus is.
 * `max_segments`, `optimize_timeout` (default: `request_timeout`, else `600`): the optimize.
 * `warmup_iterations`, `iterations` (default: `100` each, `500` for `match-all`), `search_clients` (default: `1`), `target_throughput`.
