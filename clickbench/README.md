@@ -94,7 +94,7 @@ Left out:
 | `dsl-clickbench-test` | The same with one iteration of each query: a short run to check the setup. |
 | `clickbench` | Indexes the corpus and runs 41 `sql-q*`, `stream-q*` and `select-q*` queries. Needs `SOLR_MODULES=sql`. |
 | `clickbench-test` | The same with one iteration of each query. |
-| `datafusion-sql` | Indexes, flushes and runs 40 of those queries (without `sql-q14-search-phrase-users`). Needs `SOLR_MODULES=sql`. |
+| `datafusion-sql` | Indexes and runs 40 of those queries (without `sql-q14-search-phrase-users`). Needs `SOLR_MODULES=sql`. |
 | `streaming-agg-clickbench` | Indexes the corpus and runs the aggregation queries the upstream workload names streaming-eligible: `q13`, `q16`, `q22`, `q34` to `q39` and `dsl-streaming-nested-string-terms`. |
 
 The upstream default runs PPL. `dsl-clickbench` is the default here.

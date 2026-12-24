@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `tpch_sf_100`
-- **Converted at**: `2026-12-22T19:11:36Z`
+- **Converted at**: `2026-12-24T08:51:44Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -20,7 +20,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ### Why they were left out
 
 - it flushes every index (/_flush), a path Solr does not have, since a commit is per collection; the converter writes a commit of each collection after the bulk operation: `flush-all`
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
+- it sets a cluster setting; only search.default_search_timeout, alone, has a Solr form, a timeAllowed parameter set of the collection: `put-settings`
 
 ## Conversion Issues
 

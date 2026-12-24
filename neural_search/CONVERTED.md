@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `neural_search`
-- **Converted at**: `2026-12-22T15:44:57Z`
+- **Converted at**: `2026-12-24T08:50:32Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -106,7 +106,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ### Why they were left out
 
 - operation type 'delete-pipeline' has no Solr counterpart: `delete-ingest-pipeline`, `delete-search-pipeline`
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-cluster-settings`, `put-concurrent-segment-search-setting`
+- it sets a cluster setting; only search.default_search_timeout, alone, has a Solr form, a timeAllowed parameter set of the collection: `put-cluster-settings`, `put-concurrent-segment-search-setting`
 - operation type 'put-pipeline' has no Solr counterpart: `create-text-embedding-processor-ingest-pipeline`, `create-ingest-pipeline-multimodal`, `create-ingest-pipeline-sparse`
 - an embedding model of OpenSearch runs inside the cluster, and registering it returns the id the pipeline and the query name; a Solr model is a reference to an external embedding service (a class and a baseUrl) uploaded to the collection's text-to-vector model store, which exists once the collection does, and a benchmark cannot know the address of that service: `register-ml-model-sentence-transformer`, `register-ml-model-sparse`
 - the model of a Solr collection lives in the collection's own text-to-vector store, which deleting the collection removes: `delete-ml-model-sentence-transformer`, `delete-bedrock-remote-ml-model`, `delete-ml-model-sparse`
@@ -120,7 +120,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 ## Conversion Issues
 
-- configsets/quora-dense-embedding: the schema also names _id, metadata, title, which the documents carry and the index body does not map (OpenSearch maps them from the first document)
+- configsets/quora-dense-embedding: the schema also names _id, metadata, title, which the documents carry and the index body, as converted, does not map
 - configsets/quora-dense-embedding: documents are embedded by the model 'text-to-vector' of the collection's text-to-vector store (an update chain, from the ingest pipeline the index uses by default): start Solr with --solr-modules=language-models and upload that model to /schema/text-to-vector-model-store before indexing
 - operations/default.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - operations/hybrid_search.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output

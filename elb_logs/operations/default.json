@@ -47,12 +47,6 @@
     ]
   },
   {
-    "name": "flush-index",
-    "operation-type": "raw-request",
-    "path": "/{{ collection_name | default('elb_logs') }}/_flush",
-    "method": "POST"
-  },
-  {
     "name": "refresh-index",
     "operation-type": "commit",
     "collection": "{{ collection_name | default('elb_logs') }}"

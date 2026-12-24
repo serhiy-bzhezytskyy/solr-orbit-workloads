@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `vectorsearch`
-- **Converted at**: `2026-12-23T07:32:47Z`
+- **Converted at**: `2026-12-24T08:50:30Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -152,6 +152,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - collection 'train_index' is not declared: only the training of a k-NN model fills it, and the training is left out
 - collection 'faiss_fp32_index' is not declared: only the faiss phases of the combined-engine procedure use it, and Solr does not have the faiss engine
 - collection 'faiss_sq_index' is not declared: only the faiss phases of the combined-engine procedure use it, and Solr does not have the faiss engine
+- configsets/target_index: the schema also names partition_id, which the documents carry and the index body, as converted, does not map
 - operations/combined-engine.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - test_procedures/aoss/search-only-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - test_procedures/aoss/timed-search-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output

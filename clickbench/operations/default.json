@@ -120,12 +120,6 @@
     }
   },
   {
-    "name": "flush-index",
-    "operation-type": "raw-request",
-    "path": "/{{ collection_name | default('clickbench') }}/_flush",
-    "method": "POST"
-  },
-  {
     "name": "sql-q01-count-all",
     "operation-type": "raw-request",
     "path": "/solr/{{collection_name | default('clickbench')}}/sql?stmt=SELECT+COUNT%28%2A%29+FROM+{{collection_name | default('clickbench')}}",

@@ -6,16 +6,18 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `elb_logs`
-- **Converted at**: `2026-12-23T07:32:31Z`
+- **Converted at**: `2026-12-24T08:51:43Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
+- `flush-index`
 - `put-settings`
 - `put-settings`
 
 ### Why they were left out
 
+- it flushes one index to disk after indexing; Solr's commit after indexing already writes the index and makes it searchable in one step: `flush-index`
 - it sets a cluster setting; only search.default_search_timeout, alone, has a Solr form, a timeAllowed parameter set of the collection: `put-settings`
 
 ## Conversion Issues

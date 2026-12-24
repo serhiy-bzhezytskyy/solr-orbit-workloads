@@ -6,11 +6,12 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `clickbench`
-- **Converted at**: `2026-12-22T20:27:16Z`
+- **Converted at**: `2026-12-24T08:51:42Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
+- `flush-index`
 - `q43-hourly-pageviews`
 - `dsl-q19-user-minute-search (not translated: multi_terms agg 'UserID|m|SearchPhrase' has a setting (an order other than by count or by a sub-aggregation, min_doc_count, missing, a script) that is not translated)`
 - `dsl-q28-counter-url-length (not translated: avg aggregation 'l' has a script that is not '_value + N', '_value - N' or '_value * N' on a field's sum)`
@@ -30,15 +31,17 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `dsl-q19-user-minute-search (not translated: multi_terms agg 'UserID|m|SearchPhrase' has a setting (an order other than by count or by a sub-aggregation, min_doc_count, missing, a script) that is not translated)`
 - `dsl-q28-counter-url-length (not translated: avg aggregation 'l' has a script that is not '_value + N', '_value - N' or '_value * N' on a field's sum)`
 - `dsl-q40-traffic-source-analysis (not translated: multi_terms agg 'TraficSourceID|SearchEngineID|AdvEngineID|Src|Dst' has a setting (an order other than by count or by a sub-aggregation, min_doc_count, missing, a script) that is not translated)`
+- `flush-index`
 - `put-settings`
 - `q43-hourly-pageviews`
 
 ### Why they were left out
 
+- it flushes one index to disk after indexing; Solr's commit after indexing already writes the index and makes it searchable in one step: `flush-index`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: a group key span() has no form in Solr's SQL, which has no date truncation; a streaming expression was tried too and refused: 'head N from M' has a streaming form only after a count, sum, min, max or avg by group keys: `q43-hourly-pageviews`
 - operation type 'wait-for-recovery' has no Solr counterpart: `wait-for-recovery`
 - snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart: `restore-snapshot`, `create-snapshot-repository`
-- it sets a cluster setting, in the workloads search.default_search_timeout (-1, none, unless the user gives one); Solr has no cluster-wide default, only a timeAllowed default per collection through the request handler's defaults, which can be set only once the collection exists: `put-settings`
+- it sets a cluster setting; only search.default_search_timeout, alone, has a Solr form, a timeAllowed parameter set of the collection: `put-settings`
 
 ## Conversion Issues
 
@@ -144,6 +147,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - common/snapshot-ops.json: the commit-after-force-merge task written as in the shared parts
 - common/snapshot-ops.json: the wait-until-merges-finish task written as in the shared parts
 - index.json: the index sort it declares was not applied: only a sort named in a procedure's index settings is carried over, and every procedure here runs on an unsorted collection
+- removed task of 'flush-index' in default.json
 - removed task of 'q43-hourly-pageviews' in test-schedule.json
 - removed inline task of type 'put-settings' in mustang-clickbench-schedule.json
 - removed task of 'q43-hourly-pageviews' in mustang-clickbench-schedule.json

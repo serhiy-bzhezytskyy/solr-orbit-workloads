@@ -66,6 +66,7 @@
 
   <!-- Workload fields (auto-generated from OpenSearch mappings) -->
   <field name="target_field" type="knn_vector_128_euclidean" indexed="true" stored="true" />
+  <field name="partition_id" type="pint" indexed="true" stored="true" />
 
   <!-- Unique Key -->
   <uniqueKey>id</uniqueKey>
