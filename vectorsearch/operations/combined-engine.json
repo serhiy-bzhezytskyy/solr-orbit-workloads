@@ -37,6 +37,9 @@
     "max-segments": {{ target_index_max_num_segments | default(1) }}
   },
   {
+    {% if query_body is defined and query_body.query is defined %}
+    "param-source": "raw-body-vector-search-param-source",
+    {% endif %}
     "name": "prod-queries-lucene-fp32",
     "operation-type": "vector-search",
     {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
@@ -56,6 +59,12 @@
     "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
   },
   {
+    {% if radial_per_query is defined %}
+    "radial_search_type": "max_distance",
+    "k": {{ radial_query_k | default(query_k | default(100)) }},
+    {% elif lucene_radial_max_distance is defined %}
+    "max_distance": {{ lucene_radial_max_distance }},
+    {% endif %}
     "name": "radial-queries-lucene-max-distance",
     "operation-type": "vector-search",
     {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
@@ -74,6 +83,12 @@
     "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
   },
   {
+    {% if radial_per_query is defined %}
+    "radial_search_type": "min_score",
+    "k": {{ radial_query_k | default(query_k | default(100)) }},
+    {% elif radial_min_score is defined %}
+    "min_score": {{ radial_min_score }},
+    {% endif %}
     "name": "radial-queries-lucene-min-score",
     "operation-type": "vector-search",
     {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
@@ -130,6 +145,9 @@
     "max-segments": {{ target_index_max_num_segments | default(1) }}
   },
   {
+    {% if query_body is defined and query_body.query is defined %}
+    "param-source": "raw-body-vector-search-param-source",
+    {% endif %}
     "name": "prod-queries-lucene-sq",
     "operation-type": "vector-search",
     {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}

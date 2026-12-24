@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `neural_search`
-- **Converted at**: `2026-12-24T08:50:32Z`
+- **Converted at**: `2026-12-24T09:25:19Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -122,9 +122,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 - configsets/quora-dense-embedding: the schema also names _id, metadata, title, which the documents carry and the index body, as converted, does not map
 - configsets/quora-dense-embedding: documents are embedded by the model 'text-to-vector' of the collection's text-to-vector store (an update chain, from the ingest pipeline the index uses by default): start Solr with --solr-modules=language-models and upload that model to /schema/text-to-vector-model-store before indexing
-- operations/default.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - operations/hybrid_search.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- operations/neural_search_semantic_field.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - operations/semantic_search.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - operations/sparse_search.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - test_procedures/common/create_index_and_ingest_document.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output

@@ -1,4 +1,7 @@
 {
+    {%- if index_target_throughput is defined and index_target_throughput  %}
+  "target-throughput": {{ index_target_throughput | tojson }},
+  {%- endif %}
     "name": "index-append",
     "operation-type": "bulk-index",
     "bulk-size": {{bulk_size | default(100)}},

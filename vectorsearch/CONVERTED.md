@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `vectorsearch`
-- **Converted at**: `2026-12-24T08:50:30Z`
+- **Converted at**: `2026-12-24T09:25:28Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -153,19 +153,9 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - collection 'faiss_fp32_index' is not declared: only the faiss phases of the combined-engine procedure use it, and Solr does not have the faiss engine
 - collection 'faiss_sq_index' is not declared: only the faiss phases of the combined-engine procedure use it, and Solr does not have the faiss engine
 - configsets/target_index: the schema also names partition_id, which the documents carry and the index body, as converted, does not map
-- operations/combined-engine.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/aoss/search-only-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/aoss/timed-search-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/common/corpus-search-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - test_procedures/common/filter-percentage-sweep-schedule.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 6 column 1 (char 95)); copied verbatim
-- test_procedures/common/random-index-only-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/common/random-search-only-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/common/search-only-premerge-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/common/search-only-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
-- test_procedures/common/shaped-search-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - test_procedures/common/train-model-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - procedure 'cluster-settings' is left out: every task of it was left out
-- test_procedures/grpc/search-only-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - procedure 'cluster-settings' is left out: every task of it was left out
 - raw_search_body.py: imports osbenchmark, which Solr Orbit cannot load, so the file is not copied; the operations that name its param sources or runners need a Solr Orbit version of it
 - corpus_sample_search.py: imports osbenchmark, which Solr Orbit cannot load, so the file is not copied; the operations that name its param sources or runners need a Solr Orbit version of it

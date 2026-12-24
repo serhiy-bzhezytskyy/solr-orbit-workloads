@@ -30,7 +30,9 @@
       "detailed-results": true
     },
     "clients": {{ indexing_clients | default(10) | int }},
-    "iterations": {{ index_iterations | default(1) | int }}
+    "iterations": {{ index_iterations | default(1) | int }}{%- if index_target_throughput is defined %}
+    ,"target-throughput": {{ index_target_throughput | int }}
+    {%- endif %}
   },
   {
     "name": "refresh-target-index",
