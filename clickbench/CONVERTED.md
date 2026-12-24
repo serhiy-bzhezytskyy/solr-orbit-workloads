@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `clickbench`
-- **Converted at**: `2026-12-24T08:53:44Z`
+- **Converted at**: `2026-12-24T08:55:32Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -139,7 +139,6 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - procedure 'clickbench' runs statements of Solr's SQL handler: it is not the default and needs the module sql
 - procedure 'clickbench-test' runs statements of Solr's SQL handler: it is not the default and needs the module sql
-- procedure 'datafusion-ppl' runs statements of Solr's SQL handler: it is not the default and needs the module sql
 - check_cluster_health.json: check-cluster-health reads the cluster state and does not wait for a status: a Solr collection creation has returned when it is read
 - optimize.json: the force-merge part is an optimize alone: Solr's optimize returns when the merge is done, so the refresh and the wait for merges that follow it upstream are left out
 - common/snapshot-ops.json: the check-cluster-health task written as in the shared parts
@@ -147,7 +146,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - common/snapshot-ops.json: the commit-after-force-merge task written as in the shared parts
 - common/snapshot-ops.json: the wait-until-merges-finish task written as in the shared parts
 - index.json: the index sort it declares was not applied: only a sort named in a procedure's index settings is carried over, and every procedure here runs on an unsorted collection
-- removed task of 'flush-index' in default.json
+- removed procedure 'datafusion-ppl': upstream runs the queries of the `clickbench` procedure a second time for DataFusion, an engine of OpenSearch
 - removed task of 'q43-hourly-pageviews' in test-schedule.json
 - removed inline task of type 'put-settings' in mustang-clickbench-schedule.json
 - removed task of 'q43-hourly-pageviews' in mustang-clickbench-schedule.json
@@ -159,6 +158,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed task of 'dsl-q19-user-minute-search' in dsl-clickbench-test-schedule.json
 - removed task of 'dsl-q28-counter-url-length' in dsl-clickbench-test-schedule.json
 - removed task of 'dsl-q40-traffic-source-analysis' in dsl-clickbench-test-schedule.json
+- removed test_procedures/ppl/mustang-clickbench-schedule.json: only a procedure that was left out collected it
 - procedure 'dsl-clickbench' is the default: the upstream default was left out and a workload needs one
 - workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
 - a composite aggregation with a date_histogram source is written as the date_histogram facet and its size is not carried: the composite returns the first size non-empty buckets by key, the facet every bucket of the range, so a range with more than size buckets returns more here

@@ -42,21 +42,7 @@
     {{ benchmark.collect(parts="dsl/dsl-clickbench-test-schedule.json") }}
   ]
 },
-{
-  "name": "sql",
-  "description": "Indexes the ClickBench dataset and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler) to benchmark analytical use case performance. Needs Solr started with the module sql (SOLR_MODULES=sql).",
-  "default": false,
-  "schedule": [
-    {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
-    {{ benchmark.collect(parts="../common_operations/delete_collection.json") }},
-    {{ benchmark.collect(parts="../common_operations/create_collection.json") }},
-    {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
-    {{ benchmark.collect(parts="../common_operations/index_append.json") }},
-    {% endwith %}
-    
-    {{ benchmark.collect(parts="sql/mustang-clickbench-schedule.json") }}
-  ]
-},
+
 {
   "name": "streaming-agg-clickbench",
   "description": "Prepares the ClickBench dataset and runs streaming-eligible DSL aggregation queries.",

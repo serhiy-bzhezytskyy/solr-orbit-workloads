@@ -67,6 +67,8 @@ Left out:
   does not schedule it.
 * The PPL form of `q43`: Solr SQL has no date truncation. `q43` exists as `dsl-q43-hourly-pageviews`.
 * `put-settings`, the snapshot operations and `wait-for-recovery`.
+* The upstream `datafusion-ppl` procedure, which runs the queries of `clickbench` a second time for DataFusion, an engine
+  of OpenSearch.
 
 ## Notes on the Solr side
 
@@ -94,7 +96,6 @@ Left out:
 | `dsl-clickbench-test` | The same with one iteration of each query: a short run to check the setup. |
 | `clickbench` | Indexes the corpus and runs 41 `sql-q*`, `stream-q*` and `select-q*` queries. Needs `SOLR_MODULES=sql`. |
 | `clickbench-test` | The same with one iteration of each query. |
-| `sql` | Indexes and runs 40 of those queries (without `sql-q14-search-phrase-users`). Needs `SOLR_MODULES=sql`. |
 | `streaming-agg-clickbench` | Indexes the corpus and runs the aggregation queries the upstream workload names streaming-eligible: `q13`, `q16`, `q22`, `q34` to `q39` and `dsl-streaming-nested-string-terms`. |
 
 The upstream default runs PPL. `dsl-clickbench` is the default here.
