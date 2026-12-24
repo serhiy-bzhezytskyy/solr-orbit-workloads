@@ -54,7 +54,11 @@ class QueryParamSource:
 
     def params(self):
         body = dict(self._params["body"])
-        if self._texts:
+        if self._texts and "knnq" in body.get("params", {}):
+            # the nested form holds the vector query in a parameter of its own: {!knn_text_to_vector ...}text
+            local_params = body["params"]["knnq"].partition("}")[0]
+            body["params"] = dict(body["params"], knnq=local_params + "}" + random.choice(self._texts))
+        elif self._texts:
             # the query is _query_:"{!knn_text_to_vector ...}text": keep the local parameters, replace the text
             local_params = body["query"].partition("}")[0]
             text = random.choice(self._texts).replace("\\", "\\\\").replace('"', '\\"')

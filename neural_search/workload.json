@@ -6,7 +6,7 @@
   "collections": [
     {
       "name": "{{ collection_name }}",
-      "configset-path": "configsets/quora-dense-embedding"
+      {% if nested is defined and nested %}"configset-path": "configsets/quora-nested-dense-embedding"{% else %}"configset-path": "configsets/quora-dense-embedding"{% endif %}
     }
   ],
   "corpora": [

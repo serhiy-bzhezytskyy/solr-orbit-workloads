@@ -7,7 +7,7 @@
     "bulk-size": {{bulk_size | default(100)}},
     "ingest-percentage": {{ingest_percentage | default(100)}},
     "corpora": "{{ corpora_name }}",
-    "update-handler": "update/json/docs",
+    {% if nested is defined and nested %}"child-chunk": {"source": "text", "field": "passage_chunks", "input": "passage_chunk"},{% else %}"update-handler": "update/json/docs",{% endif %}
     "empty-string-fields": [
       "id",
       "text"
@@ -25,7 +25,7 @@
     "name": "match-all",
     "operation-type": "search",
     "body": {
-      "query": "*:*"
+      "query": "*:*"{% if nested is defined and nested %}, "filter": "*:* -_nest_path_:*"{% endif %}
     },
     "collection": "{{ collection_name }}"
   }

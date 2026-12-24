@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `neural_search`
-- **Converted at**: `2026-12-24T09:25:19Z`
+- **Converted at**: `2026-12-24T10:13:54Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -198,6 +198,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed procedure 'neural-search-with-semantic-field-deploy-model-and-search-only': every task of common/register_and_deploy_sparse_model.json was left out
 - procedure 'semantic-search' is the default: the upstream default was left out and a workload needs one
 - common_operations/index_append.json: the upload of the embedding model to the collection's model store is added before the first indexing task; set embedding_base_url to the address of an OpenAI-compatible embedding service (default http://localhost:8000/v1)
+- configsets/quora-nested-dense-embedding, operations: the run parameter `nested` indexes each text as one chunk in a child document (update chain on passage_chunk) and asks a block join over the chunk vectors. Each document takes two update requests, since the vectorising processor does not read the children of a block; one chunk holds only for texts under 384 tokens
 - the workload parameter index_name is renamed collection_name in the JSON and Markdown files
 - the steps that delete, create and fill the collection take the workload parameter collection_name (default 'quora-dense-embedding')
 - params/hybrid_search.json: index_body, default_ingest_pipeline, index_knn left out, nothing of the converted workload reads them
