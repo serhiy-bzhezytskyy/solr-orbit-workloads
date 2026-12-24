@@ -43,8 +43,8 @@
   ]
 },
 {
-  "name": "datafusion-sql",
-  "description": "Indexes the ClickBench dataset and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler) to benchmark analytical use case performance. Specific to the datafusion branch. Needs Solr started with the module sql (SOLR_MODULES=sql).",
+  "name": "sql",
+  "description": "Indexes the ClickBench dataset and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler) to benchmark analytical use case performance. Needs Solr started with the module sql (SOLR_MODULES=sql).",
   "default": false,
   "schedule": [
     {% with default_index_settings={}, collection_name=(collection_name | default('clickbench')) %}
