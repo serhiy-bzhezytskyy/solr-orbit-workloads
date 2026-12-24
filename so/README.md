@@ -41,7 +41,6 @@ solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 \
 | `user` | string with doc values | the ID of the user |
 | `type` | string with doc values | `question` or `answer` |
 | `creationDate` | date | when the post was created, in UTC, without a zone (`2008-08-01T13:14:33.797`) |
-| `_text_` | analysed text, a copy of every field | |
 
 ### Operations
 

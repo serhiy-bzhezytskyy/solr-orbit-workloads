@@ -61,7 +61,6 @@
   <field name="id" type="string" indexed="true" stored="true" required="true" />
   <field name="_version_" type="plong" indexed="true" stored="false" docValues="true" />
   <field name="_root_" type="string" indexed="true" stored="false" docValues="false" />
-  <field name="_text_" type="text_general" indexed="true" stored="false" multiValued="true" />
 
   <!-- Workload fields (auto-generated from OpenSearch mappings) -->
   <field name="@timestamp" type="pdate" indexed="true" stored="true" />
@@ -92,6 +91,4 @@
   <copyField source="request" dest="request_keyword" />
   <copyField source="referrer" dest="referrer_keyword" />
 
-  <!-- Copy field for default search -->
-  <copyField source="*" dest="_text_" />
 </schema>

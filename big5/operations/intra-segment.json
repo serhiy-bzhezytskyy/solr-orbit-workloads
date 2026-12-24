@@ -78,7 +78,7 @@
     "body": {
       "query": "(message: monkey jackal bear)",
       "params": {
-        "df": "_text_"
+        "df": "message"
       }
     },
     "collection": "{{collection_name | default('big5')}}"

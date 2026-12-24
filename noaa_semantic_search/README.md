@@ -37,7 +37,6 @@ Fields of `station` are indexed as `station_<name>`.
 | `station_id` | string | terms facet |
 | `station_location` | spatial prefix tree (point) | geohash grid (`heatmap`) |
 | other measurements and `station_*` | float or string | no operation |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 A query on `TRANGE` asks for the stored range to intersect the query's range.
 

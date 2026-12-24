@@ -45,7 +45,6 @@ The members of `geoip` and `useragent` become fields of their own, with `_` in p
 | `agent`, `httpversion`, `verb`, `tags`, `useragent_os` | string with doc values | no operation |
 | `message`, `request`, `referrer` | analysed text | no operation |
 | `request_keyword`, `referrer_keyword` | string copies of `request` and `referrer` | no operation |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 ### Operations
 

@@ -40,13 +40,7 @@
     "target-throughput": {{ target_throughput | default(2) | tojson }},
     "clients": {{ search_clients | default(1) }}
   },
-  {
-    "operation": "desc_sort_timestamp_no_can_match_shortcut",
-    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
-    "iterations": {{ test_iterations | default(100) | tojson }},
-    "target-throughput": {{ target_throughput | default(2) | tojson }},
-    "clients": {{ search_clients | default(1) }}
-  },
+  
   {
     "operation": "asc_sort_timestamp_can_match_shortcut",
     "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
@@ -54,13 +48,7 @@
     "target-throughput": {{ target_throughput | default(2) | tojson }},
     "clients": {{ search_clients | default(1) }}
   },
-  {
-    "operation": "asc_sort_timestamp_no_can_match_shortcut",
-    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
-    "iterations": {{ test_iterations | default(100) | tojson }},
-    "target-throughput": {{ target_throughput | default(2) | tojson }},
-    "clients": {{ search_clients | default(1) }}
-  },
+  
   {
     "name": "term",
     "operation": "term",
@@ -223,13 +211,7 @@
     "target-throughput": {{ target_throughput | default(2) | tojson }},
     "clients": {{ search_clients | default(1) }}
   },
-  {
-    "operation": "sort_keyword_no_can_match_shortcut",
-    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
-    "iterations": {{ test_iterations | default(100) | tojson }},
-    "target-throughput": {{ target_throughput | default(2) | tojson }},
-    "clients": {{ search_clients | default(1) }}
-  },
+  
   {
     "operation": "sort_numeric_desc",
     "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},

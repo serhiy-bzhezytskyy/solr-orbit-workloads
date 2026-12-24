@@ -6,11 +6,14 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `big5`
-- **Converted at**: `2026-12-22T17:46:05Z`
+- **Converted at**: `2026-12-24T08:48:29Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
 
+- `desc_sort_timestamp_no_can_match_shortcut`
+- `asc_sort_timestamp_no_can_match_shortcut`
+- `sort_keyword_no_can_match_shortcut`
 - `range-auto-date-histo (auto_date_histogram)`
 - `range-auto-date-histo-with-metrics (auto_date_histogram)`
 - `grpc-index-append`
@@ -18,6 +21,9 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - `grpc-term`
 - `ppl-range-auto-date-histo-with-metrics`
 - `ppl-range-auto-date-histo`
+- `desc_sort_timestamp_no_can_match_shortcut`
+- `asc_sort_timestamp_no_can_match_shortcut`
+- `sort_keyword_no_can_match_shortcut`
 - `range-auto-date-histo (auto_date_histogram)`
 - `range-auto-date-histo-with-metrics (auto_date_histogram)`
 - `grpc-index-append`
@@ -28,6 +34,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 ### Why they were left out
 
+- `pre_filter_shard_size` turns OpenSearch's shard pre-filter off; Solr has no such phase and ignores the parameter, so the request would be the same as its `can_match_shortcut` twin: `desc_sort_timestamp_no_can_match_shortcut`, `asc_sort_timestamp_no_can_match_shortcut`, `sort_keyword_no_can_match_shortcut`
 - it indexes over OpenSearch's gRPC transport (protobuf); Solr has no gRPC front end for requests and solr-orbit has no runner for this operation type: `grpc-index-append`
 - it searches over OpenSearch's gRPC transport (protobuf); Solr has no gRPC front end for requests and solr-orbit has no runner for this operation type: `grpc-match-all`, `grpc-term`
 - it is a search in PPL, the piped query language of OpenSearch's SQL plugin (/_plugins/_ppl), which Solr does not have; the nearest Solr form is its SQL handler (/sql, another language, a module to enable) and needs a translation per query; its statement in Solr's SQL was tried and refused: bin with bins=N on a time field is OpenSearch's auto_date_histogram (the SQL plugin pushes it down as one): the interval is chosen from the matched data while it aggregates, and Solr has no such aggregation; not ported, as the DSL operations that use it are not: `ppl-range-auto-date-histo-with-metrics`, `ppl-range-auto-date-histo`
@@ -141,6 +148,9 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - removed task of 'grpc-term' in grpc-schedule.json
 - removed task of 'ppl-range-auto-date-histo-with-metrics' in ppl-schedule-histogram-only.json
 - removed task of 'ppl-range-auto-date-histo' in ppl-schedule-histogram-only.json
+- removed task of 'desc_sort_timestamp_no_can_match_shortcut' in big5-schedule.json
+- removed task of 'asc_sort_timestamp_no_can_match_shortcut' in big5-schedule.json
+- removed task of 'sort_keyword_no_can_match_shortcut' in big5-schedule.json
 - removed task of 'range-auto-date-histo' in big5-schedule.json
 - removed task of 'range-auto-date-histo-with-metrics' in big5-schedule.json
 - removed procedure 'grpc-big5': every task of grpc/grpc-schedule.json was left out

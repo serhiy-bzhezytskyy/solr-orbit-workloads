@@ -31,7 +31,6 @@ The `body` is much longer in the corpus and is shortened here.
 | `name`, `accession` | string with doc values | no operation |
 | `timestamp` | date | monthly facet, sorting, index sorting |
 | `pmid` | int | sorting |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 ### Operations
 

@@ -29,7 +29,6 @@ The id of a document is the row of its vector:
 | `id` | string | recall (compared with `neighbors`) |
 | `target_field` in `target_index` and `lucene_fp32_index` | `solr.DenseVectorField`, 128 dimensions, `euclidean`, HNSW, `hnswBeamWidth` 100 | all vector searches |
 | `target_field` in `lucene_sq_index` | `solr.BinaryQuantizedDenseVectorField`, otherwise the same | `prod-queries-lucene-sq` |
-| `_text_` | analysed text, a copy of every field (`copyField source="*"`) | no operation |
 
 The shipped config sets declare no filter attributes, no `partition_id` and no nested field. Those need a converted workload.
 

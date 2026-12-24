@@ -43,7 +43,6 @@ One configset, `configsets/elb_logs`.
 | `received_bytes`, `sent_bytes` | long with doc values | sums, grouping |
 | `client_ip`, `target_ip`, `elb`, `http_method`, `url_path`, `request`, `request_url`, `user_agent`, `trace_id`, `conn_trace_id` and others | string with doc values | grouping, distinct counts, regular expressions, sorting |
 | `request_creation_time` (date), `target_port`, `matched_rule_priority` (int) | | grouping or stored only |
-| `_text_` | analysed text, a copy of every field, not stored | |
 
 ## Operations
 

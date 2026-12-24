@@ -181,21 +181,6 @@
     "collection": "{{collection_name | default('big5')}}"
   },
   {
-    "name": "desc_sort_timestamp_no_can_match_shortcut",
-    "operation-type": "search",
-    "request-params": {
-      "pre_filter_shard_size": 100000
-    },
-    "body": {
-      "query": "process_name:kernel",
-      "sort": "@timestamp desc",
-      "params": {
-        "minExactCount": 1
-      }
-    },
-    "collection": "{{collection_name | default('big5')}}"
-  },
-  {
     "name": "asc_sort_timestamp_can_match_shortcut",
     "operation-type": "search",
     "body": {
@@ -208,38 +193,8 @@
     "collection": "{{collection_name | default('big5')}}"
   },
   {
-    "name": "asc_sort_timestamp_no_can_match_shortcut",
-    "operation-type": "search",
-    "request-params": {
-      "pre_filter_shard_size": 100000
-    },
-    "body": {
-      "query": "process_name:kernel",
-      "sort": "@timestamp asc",
-      "params": {
-        "minExactCount": 1
-      }
-    },
-    "collection": "{{collection_name | default('big5')}}"
-  },
-  {
     "name": "sort_keyword_can_match_shortcut",
     "operation-type": "search",
-    "body": {
-      "query": "process_name:kernel",
-      "sort": "aws_cloudwatch_log_stream asc",
-      "params": {
-        "minExactCount": 1
-      }
-    },
-    "collection": "{{collection_name | default('big5')}}"
-  },
-  {
-    "name": "sort_keyword_no_can_match_shortcut",
-    "operation-type": "search",
-    "request-params": {
-      "pre_filter_shard_size": 100000
-    },
     "body": {
       "query": "process_name:kernel",
       "sort": "aws_cloudwatch_log_stream asc",
@@ -704,7 +659,7 @@
     "body": {
       "query": "(message: monkey jackal bear)",
       "params": {
-        "df": "_text_"
+        "df": "message"
       }
     },
     "collection": "{{collection_name | default('big5')}}"
@@ -715,7 +670,7 @@
     "body": {
       "query": "+(@timestamp:[2023-01-03T00:00:00Z TO 2023-01-03T10:00:00Z}) +((message: monkey jackal bear))",
       "params": {
-        "df": "_text_"
+        "df": "message"
       }
     },
     "collection": "{{collection_name | default('big5')}}"
@@ -727,7 +682,7 @@
       "query": "+(@timestamp:[2023-01-03T00:00:00Z TO 2023-01-03T10:00:00Z}) +((message: monkey jackal bear))",
       "sort": "@timestamp asc",
       "params": {
-        "df": "_text_"
+        "df": "message"
       }
     },
     "collection": "{{collection_name | default('big5')}}"

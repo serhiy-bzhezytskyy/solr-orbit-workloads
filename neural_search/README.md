@@ -31,7 +31,6 @@ The workload also declares the ABO corpus of the multimodal procedures; no proce
 | `title` | analysed text | returned |
 | `_id` | string, kept next to Solr's `id` | returned |
 | `metadata_*` | string (dynamic) | returned |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 ### Operations
 

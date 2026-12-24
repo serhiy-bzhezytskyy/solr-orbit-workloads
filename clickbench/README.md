@@ -38,7 +38,6 @@ One configset, `configsets/clickbench`, with one field for each column of the da
 | `CounterID`, `AdvEngineID`, `RegionID`, `ResolutionWidth`, `IsRefresh` and the other integer columns | int or long with doc values | filters, grouping, sums and averages |
 | `UserID`, `WatchID`, `URLHash`, `RefererHash` | long with doc values | grouping, distinct counts, filters |
 | `EventDate`, `EventTime` | date with doc values | filters, sorting, minute buckets |
-| `_text_` | analysed text, a copy of every field, not stored | |
 
 ## Operations
 

@@ -31,7 +31,6 @@ The workload measures semantic search over Trec-Covid, a collection of 129,192 d
 | `text`, `title` | analysed text | returned (`text` is also embedded) |
 | `metadata_url`, `metadata_pubmed_id` (from `metadata.url`, `metadata.pubmed_id`) | analysed text | returned |
 | `_id` | string, kept next to Solr's `id` | returned |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 ### Operations
 

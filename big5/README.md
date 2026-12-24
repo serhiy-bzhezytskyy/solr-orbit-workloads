@@ -71,7 +71,6 @@ One configset, `configsets/big5`.
 | `message` | analysed text (standard tokenizer, stop words, lower case; synonyms at query time) | text queries, counts, the query of field collapsing |
 | `process_name`, `cloud_region`, `aws_cloudwatch_log_stream`, `log_file_path`, `host_*`, `agent_name`, `event_id` | string with doc values | term queries, terms facets, sorting, grouping, cardinality |
 | `metrics_size`, `metrics_tmin` | long with doc values | numeric ranges, sorting, statistics |
-| `_text_` | analysed text, a copy of every field, not stored | words of a query that name no field |
 | `event_ingested` (date), `tags` and the other `agent_*`, `aws_cloudwatch_*`, `data_stream_*`, `ecs_version`, `event_dataset`, `input_type`, `meta_file` (string) | | stored and indexed |
 
 ## Operations
@@ -83,8 +82,8 @@ The searches of the default procedure, grouped by the work they do.
 | `match-all`, `term`, `query-string-on-message`, `query-string-on-message-filtered`, `query-string-on-message-filtered-sorted-num` | returns documents: all, those of one log path, those that match a few words (also within a time window, also sorted by time) |
 | `high-frequency-and-count`, `high-frequency-or-count`, `prefix-count`, `wildcard-count`, `regexp-count` | counts the matches of two terms, a prefix, a wildcard and a regular expression on `message`, returns no documents |
 | `range`, `range-numeric`, `keyword-in-range`, `range_field_conjunction_big_range_big_term_query`, `range_field_disjunction_big_range_small_term_query`, `range_field_conjunction_small_range_small_term_query`, `range_field_conjunction_small_range_big_term_query`, `range_with_asc_sort`, `range_with_desc_sort` | date and number ranges, alone, with terms and with a sort |
-| `desc_sort_timestamp`, `asc_sort_timestamp`, `desc_sort_timestamp_can_match_shortcut`, `desc_sort_timestamp_no_can_match_shortcut`, `asc_sort_timestamp_can_match_shortcut`, `asc_sort_timestamp_no_can_match_shortcut` | sorts by time |
-| `sort_numeric_desc`, `sort_numeric_asc`, `sort_numeric_desc_with_match`, `sort_numeric_asc_with_match`, `sort_keyword_can_match_shortcut`, `sort_keyword_no_can_match_shortcut` | sorts by a number or a string |
+| `desc_sort_timestamp`, `asc_sort_timestamp`, `desc_sort_timestamp_can_match_shortcut`, `asc_sort_timestamp_can_match_shortcut` | sorts by time |
+| `sort_numeric_desc`, `sort_numeric_asc`, `sort_numeric_desc_with_match`, `sort_numeric_asc_with_match`, `sort_keyword_can_match_shortcut` | sorts by a number or a string |
 | `desc_sort_with_cursor_timestamp`, `asc_sort_with_cursor_timestamp`, `cursor_pagination` | returns the page after a given time with `cursorMark`; reads 25 pages of 1,000 documents |
 | `date_range_hourly_facet`, `date_range_hourly_with_filter_facet`, `date_range_minute_facet`, `composite-date_range-daily` | range facets on `@timestamp` by hour, minute and day |
 | `range-facet-1`, `range-facet-2`, `range-with-metrics` | range facets on `metrics_size`, the last one with statistics per range |
@@ -107,10 +106,8 @@ Left out:
 
 - The collection has one shard by default, as the upstream index. Set `num_shards` for more. Facet counts over several
   shards are approximate; `overrequest` and `refine` are what make each shard return more terms.
-- In the `query-string-on-message*` operations only the first word is searched in `message`. The other words search
-  `_text_`, which holds every field. The upstream index searches them in `message`.
-- Solr does not read `pre_filter_shard_size`. The `*_can_match_shortcut` and `*_no_can_match_shortcut` operations of a
-  pair therefore do the same work.
+- The upstream `*_no_can_match_shortcut` operations are left out: they turn off a shard pre-filter that Solr does not
+  have, so each would send the same request as its `can_match_shortcut` twin.
 - `relatedness()`, used by `intra-significant-terms-facet`, is a different measure from the one significant terms use
   upstream, so the term lists differ. Terms with a score of 0 or less can appear at the end.
 - `sql-terms-significant-1` and `sql-terms-significant-2` count pairs of values. They compute no significance score.
@@ -130,7 +127,7 @@ Left out:
 
 | Name | Description |
 |------|-------------|
-| `big5` (default) | Creates the collection, indexes the corpus, force-merges, then runs the 51 searches. |
+| `big5` (default) | Creates the collection, indexes the corpus, force-merges, then runs the 48 searches. |
 | `test` | The same setup, then `match-all` and `term`: a short run to check the setup. |
 | `sql` | The setup, then 44 requests in Solr SQL, streaming expressions and select requests. Needs `SOLR_MODULES=sql`. |
 | `sql-test` | The setup, then `select-default` only. |

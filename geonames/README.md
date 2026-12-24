@@ -35,7 +35,6 @@ The meaning of each field is described in the [GeoNames dump README](http://down
 | `elevation` | int | no operation |
 | `location` | spatial prefix tree (point) | distance scoring |
 | `location_lat`, `location_lon` | double, doc values only, filled from `location` at index time | expression and script scoring |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 ### Operations
 

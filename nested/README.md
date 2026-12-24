@@ -40,7 +40,6 @@ A date carries no zone and is read as UTC. A question with no answer has `"answe
 | `date` (on answers) | date: when the answer was written | block joins, sorting, monthly facet |
 | `answer_count` | int | no operation |
 | `_nest_path_` | nest path: marks the answers | telling questions from answers |
-| `_text_` | analysed text, a copy of every field | no operation |
 
 ### Operations
 
