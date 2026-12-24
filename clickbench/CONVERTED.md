@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `clickbench`
-- **Converted at**: `2026-12-24T08:55:32Z`
+- **Converted at**: `2026-12-24T09:32:10Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -87,7 +87,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - operation 'q40-traffic-source-analysis' is a PPL query written as a streaming expression over /export, which Solr runs without a module
 - operation 'q41-url-hash-date' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql
 - operation 'q42-window-client-dimensions' is a PPL query written as a streaming expression over /export, which Solr runs without a module
-- test_procedures/common/snapshot-ops.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 60 column 28 (char 1217)); copied verbatim
+- test_procedures/common/snapshot-ops.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 60 column 28 (char 1217)); converted as text, not as JSON
 - test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 5 (char 208)); copied verbatim
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - operation 'q01-count-all' is a PPL query written as a statement of Solr's SQL handler (/sql): start Solr with the module sql

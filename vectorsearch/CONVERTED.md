@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `vectorsearch`
-- **Converted at**: `2026-12-24T09:25:28Z`
+- **Converted at**: `2026-12-24T09:32:41Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -153,7 +153,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 - collection 'faiss_fp32_index' is not declared: only the faiss phases of the combined-engine procedure use it, and Solr does not have the faiss engine
 - collection 'faiss_sq_index' is not declared: only the faiss phases of the combined-engine procedure use it, and Solr does not have the faiss engine
 - configsets/target_index: the schema also names partition_id, which the documents carry and the index body, as converted, does not map
-- test_procedures/common/filter-percentage-sweep-schedule.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 6 column 1 (char 95)); copied verbatim
+- test_procedures/common/filter-percentage-sweep-schedule.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 6 column 1 (char 95)); converted as text, not as JSON
 - test_procedures/common/train-model-schedule.json: its Jinja2 conditions were decided by the parameters given to the conversion, so the branches those parameters do not take are not in the output
 - procedure 'cluster-settings' is left out: every task of it was left out
 - procedure 'cluster-settings' is left out: every task of it was left out

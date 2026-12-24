@@ -6,14 +6,14 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `eventdata`
-- **Converted at**: `2026-12-22T15:44:51Z`
+- **Converted at**: `2026-12-24T09:32:15Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Conversion Issues
 
 - create-collection: num_shards defaults to 1, as in solr-orbit-workloads; the OpenSearch Benchmark workload defaults number_of_shards to 5
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 11 (char 417)); copied verbatim
 - wait-for-transform: the streaming expression has returned when the target collection is written, so nothing is waited for
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 11 (char 417)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them

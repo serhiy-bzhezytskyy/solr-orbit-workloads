@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `nyc_taxis`
-- **Converted at**: `2026-12-23T07:32:42Z`
+- **Converted at**: `2026-12-24T09:32:33Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -33,16 +33,16 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 ## Conversion Issues
 
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 8 column 9 (char 437)); copied verbatim
-- test_procedures/longevity.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ':' delimiter: line 56 column 13 (char 1545)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 8 column 9 (char 437)); converted as text, not as JSON
 - POST /nyc_taxis/_refresh: written as a commit, which flushes to disk, where the original only reopens the reader, 1 client every 30 s
 - GET /_stats: written as the cluster state, without the index statistics of the original call, 1 client every 10 s
 - POST /nyc_taxis/_refresh: written as a commit, which flushes to disk, where the original only reopens the reader, 1 client every 30 s
 - GET /_stats: written as the cluster state, without the index statistics of the original call, 1 client every 10 s
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
-- test_procedures/searchable-snapshot.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 40 column 13 (char 1162)); copied verbatim
+- test_procedures/longevity.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ':' delimiter: line 56 column 13 (char 1545)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
+- test_procedures/searchable-snapshot.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 40 column 13 (char 1162)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - GET /_stats: written as the cluster state, without the index statistics of the original call, 1 client every 10 s

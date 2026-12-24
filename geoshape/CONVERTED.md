@@ -6,12 +6,12 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `geoshape`
-- **Converted at**: `2026-12-22T15:44:54Z`
+- **Converted at**: `2026-12-24T09:32:21Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Conversion Issues
 
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 9 column 9 (char 497)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 9 column 9 (char 497)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - cluster-health (cluster-health): target 'osm*' matches 3 collections and a Solr update request acts on the first one only, so it was pointed at 'osmlinestrings'; not covered: osmmultilinestrings, osmpolygons
 - create-collection: OpenSearch index settings dropped, Solr does not read them

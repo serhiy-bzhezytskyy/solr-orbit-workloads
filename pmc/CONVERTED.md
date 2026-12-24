@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `pmc`
-- **Converted at**: `2026-12-23T09:59:43Z`
+- **Converted at**: `2026-12-24T09:32:34Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -21,9 +21,9 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Conversion Issues
 
 - create-collection: num_shards defaults to 1, as in solr-orbit-workloads; the OpenSearch Benchmark workload defaults number_of_shards to 5
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 19 column 9 (char 754)); copied verbatim
-- test_procedures/indexing-querying.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ':' delimiter: line 56 column 9 (char 1315)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 19 column 9 (char 754)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
+- test_procedures/indexing-querying.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ':' delimiter: line 56 column 9 (char 1315)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them

@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `geonames`
-- **Converted at**: `2026-12-23T09:59:33Z`
+- **Converted at**: `2026-12-24T09:32:16Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -24,7 +24,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Conversion Issues
 
 - create-collection: num_shards defaults to 1, as in solr-orbit-workloads; the OpenSearch Benchmark workload defaults number_of_shards to 5
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 9 (char 459)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 9 (char 459)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them

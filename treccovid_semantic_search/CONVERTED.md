@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `treccovid_semantic_search`
-- **Converted at**: `2026-12-24T08:50:31Z`
+- **Converted at**: `2026-12-24T09:32:40Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -36,7 +36,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 - configsets/treccovid: the schema also names _id, metadata, title, which the documents carry and the index body, as converted, does not map
 - configsets/treccovid: documents are embedded by the model 'text-to-vector' of the collection's text-to-vector store (an update chain, from the ingest pipeline the index uses by default): start Solr with --solr-modules=language-models and upload that model to /schema/text-to-vector-model-store before indexing
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 52 column 9 (char 1454)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 52 column 9 (char 1454)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - workload.py: imports osbenchmark, which Solr Orbit cannot load, so the file is not copied; the operations that name its param sources or runners need a Solr Orbit version of it
 - create-collection: OpenSearch index settings dropped, Solr does not read them

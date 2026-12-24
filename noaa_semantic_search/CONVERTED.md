@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `noaa_semantic_search`
-- **Converted at**: `2026-12-23T07:32:41Z`
+- **Converted at**: `2026-12-24T09:32:31Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -37,9 +37,9 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 
 ## Conversion Issues
 
-- test_procedures/semantic-search-common/check-status-add-resources-no-index.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 14 column 3 (char 318)); copied verbatim
-- test_procedures/semantic-search-common/profiler-workflow.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 2 column 1 (char 11)); copied verbatim
-- test_procedures/semantic-search-common/search-with-sort.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 2 column 1 (char 11)); copied verbatim
+- test_procedures/semantic-search-common/check-status-add-resources-no-index.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 14 column 3 (char 318)); converted as text, not as JSON
+- test_procedures/semantic-search-common/profiler-workflow.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 2 column 1 (char 11)); converted as text, not as JSON
+- test_procedures/semantic-search-common/search-with-sort.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 2 column 1 (char 11)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them

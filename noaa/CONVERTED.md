@@ -6,7 +6,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Metadata
 
 - **Source workload**: `noaa`
-- **Converted at**: `2026-12-22T17:51:23Z`
+- **Converted at**: `2026-12-24T09:32:29Z`
 - **Converter version**: solr.conversion.workload_converter v1.0
 
 ## Skipped Operations
@@ -21,7 +21,7 @@ Solr Orbit format by `solrorbit.conversion.workload_converter`.
 ## Conversion Issues
 
 - operation 'last_max_temp_per_station_top_metrics_10_sort_by' orders the buckets of a terms aggregation by the last document of each: written as a streaming expression over /export, which returns those documents and reads every match
-- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 9 column 9 (char 553)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 9 column 9 (char 553)); converted as text, not as JSON
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
 - create-collection: OpenSearch index settings dropped, Solr does not read them
