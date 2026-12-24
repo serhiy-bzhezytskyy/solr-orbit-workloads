@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "TPC-H scale factor 100 (8 tables, 866,037,932 rows) run as PPL queries against the OpenSearch analytics engine",
+  "description": "TPC-H scale factor 100 (8 tables, 866,037,932 rows), the queries run as Solr streaming expressions",
   "collections": [
     { "name": "{{ collection_prefix | default('') }}lineitem", "configset-path": "configsets/lineitem" },
     { "name": "{{ collection_prefix | default('') }}orders",   "configset-path": "configsets/orders" },

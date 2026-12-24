@@ -1,7 +1,7 @@
 {% import "benchmark.helpers" as benchmark with context %}
 {
     "version": 2,
-    "description": "Benchmark vector search engine performance for different engine types like faiss, lucene and nmslib",
+    "description": "Benchmark vector search performance of Solr's dense vector fields",
     "collections": [
         {
             "name": "{{ target_index_name | default('target_index') }}",
